@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Language — OxyTrend — ADEV</title>
-<meta name="description" content="Changing the menu language.">
+<meta name="description" content="Changing the menu language on the ADEV OxyTrend.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ADEV instruction manuals">
 <meta property="og:title" content="Language — OxyTrend — ADEV">
-<meta property="og:description" content="Changing the menu language.">
+<meta property="og:description" content="Changing the menu language on the ADEV OxyTrend.">
 <meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/settings/">Settings</a><i>/</i>Language</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Settings</a><i>/</i>Language</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -42,19 +42,42 @@
       <div class="hero">
         <div class="eyebrow">Settings</div>
         <h1>Language</h1>
-        <p>Changing the menu language.</p>
+        <p>The language of the menus. The shortest page in this manual, and occasionally the most useful one when an instrument arrives set to a language nobody on site reads.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
-          </div>
-          <p><a href="../../oxytrend/settings/">Back to Settings</a></p>
+        <section id="how">
+          <h2>Changing it</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Settings</b>, then <b>Language</b>.</li>
+            <li>Choose with <kbd>UP</kbd> and <kbd>DOWN</kbd>, confirm with <kbd>RIGHT</kbd>. The asterisk <code>*</code> marks the language in force.</li>
+            <li><kbd>LEFT</kbd> leaves it alone.</li>
+          </ol>
         </section>
+
+        <section id="available">
+          <h2>Available languages</h2>
+          <p>English, Italian, French, German, Spanish.</p>
+          <p>Nothing else in the instrument changes with this setting. The measurement, the output and every stored value are unaffected.</p>
+        </section>
+
+        <section id="lost">
+          <h2>If the menu is in a language you cannot read</h2>
+          <p class="lede">The menu structure is identical in every language, so you can navigate by position.</p>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>On the main menu, move down to the <b>fourth</b> entry and press <kbd>RIGHT</kbd>. That is Settings.</li>
+            <li>Move down to the <b>second</b> entry and press <kbd>RIGHT</kbd>. That is Language.</li>
+            <li>Pick the language you want and press <kbd>RIGHT</kbd>.</li>
+          </ol>
+          <p>Over ModBus, holding register <b>6</b> carries the language: 0 English, 1 Italian, 2 French, 3 German, 4 Spanish.</p>
+        </section>
+        <div class="seq">
+          <a href="alarms.html"><div class="d">Previous</div><div class="t">Alarms</div></a>
+          <a href="damping.html"><div class="d">Next</div><div class="t">Damping</div></a>
+        </div>
+
       </main>
     </div>
   </div>

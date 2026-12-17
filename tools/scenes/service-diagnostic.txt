@@ -1,0 +1,10 @@
+TITLE=ADEV OxyTrend  -  Diagnostic
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=4 | key=RIGHT | d=90 | cap=Open Service, then Diagnostic.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=0 | key=RIGHT | d=80 | cap=Open Service, then Diagnostic.
+list | title=DIAGNOSTIC | tr=1/2 | rows=O2 uA:412.6;Out uA:9847;Out ppm:2.187;Temp C:21.4;Temp res.ohm:10842 | cur=0 | arrows=down | d=300 | cap=A dashboard, not a setting. Nothing here can be changed.
+list | title=DIAGNOSTIC | tr=1/2 | rows=O2 uA:412.6;Out uA:9847;Out ppm:2.187;Temp C:21.4;Temp res.ohm:10842 | cur=0 | arrows=down | d=250 | cap=O2 uA is the raw cell current, before any correction. On a ppm cell it should sit between 285 and 590 uA.
+list | title=DIAGNOSTIC | tr=1/2 | rows=O2 uA:412.6;Out uA:9847;Out ppm:2.187;Temp C:21.4;Temp res.ohm:10842 | cur=2 | key=DOWN | arrows=both | d=250 | cap=Out uA is what the loop is actually carrying, in microamps. 9847 means 9.847 mA.
+list | title=DIAGNOSTIC | tr=1/2 | rows=O2 uA:412.6;Out uA:9847;Out ppm:2.187;Temp C:21.4;Temp res.ohm:10842 | cur=4 | key=DOWN | arrows=down | d=70 | cap=Scroll to the second screen.
+list | title=DIAGNOSTIC | tr=2/2 | rows=Gain:1.004;O2 Sensor:A59002;Supply Voltage:23.8;ModBUS Link:Off;CALIB State:OK | cur=0 | arrows=up | d=300 | cap=The second screen names the cell type the instrument believes is fitted, and the supply voltage at its terminals.
+list | title=DIAGNOSTIC | tr=2/2 | rows=Gain:1.004;O2 Sensor:A59002;Supply Voltage:23.8;ModBUS Link:Off;CALIB State:OK | cur=4 | key=DOWN | arrows=up | d=280 | cap=CALIB State says whether the last zero and span calibrations succeeded. Photograph these two screens before calling support.

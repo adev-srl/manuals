@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay outputs — OxyTrend — ADEV</title>
+<meta name="description" content="What the eight relays on the ADEV 8RO4DI module can be assigned to, how they are configured and when they are needed.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="Relay outputs — OxyTrend — ADEV">
+<meta property="og:description" content="What the eight relays on the ADEV 8RO4DI module can be assigned to, how they are configured and when they are needed.">
+<meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root=".." data-page="oxytrend/relays.html">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../">Products</a><i>/</i><a href="./">OxyTrend</a><i>/</i>Relay outputs</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Reference</div>
+        <h1>Relay outputs</h1>
+        <p>The instrument on its own has one output, the 4-20 mA loop. Everything that needs a contact closure — alarms, a range indication, a calibration-in-progress signal — needs the external I/O board.</p>
+      </div>
+
+      <main>
+        <section id="needed">
+          <h2>When you need them</h2>
+          <p>OxyTrend can be interfaced with several types of I/O module and board, <b>each integrating 8 relay outputs and 4 digital inputs</b>. The boards are driven by the instrument, set as <a href="settings/modbus.html">ModBus master</a>, over the RS485 line.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Code</th><th>What it is</th></tr></thead>
+              <tbody>
+                <tr><td><b>A50045</b></td><td>DIN-rail I/O module</td></tr>
+                <tr><td><b>A44114</b></td><td>External I/O board, IP65, safe area</td></tr>
+                <tr><td><b>A44116</b></td><td>Ex-Proof I/O board, Zone 1 / 21</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The relays are 8 SPDT. Without one of these boards the alarm types below can be configured in the menu but nothing happens, because there is no contact to operate. The only two alarms that also work on a bare instrument are <b>HIGH</b> and <b>LOW</b>, which show as <b>H</b> and <b>L</b> on the display.</p>
+        </section>
+
+        <section id="assign">
+          <h2>What a relay can be assigned to</h2>
+          <p>Each of the eight relays is one of the eight alarms, configured under <a href="settings/alarms.html">Settings &rarr; Alarms</a>.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Type</th><th>The contact tells the supervision system that</th></tr></thead>
+              <tbody>
+                <tr><td><b>HIGH</b></td><td>oxygen has gone above the threshold you set</td></tr>
+                <tr><td><b>LOW</b></td><td>oxygen has gone below the threshold you set</td></tr>
+                <tr><td>PwrS&gt; / PwrS&lt;</td><td>the supply voltage is above or below its threshold</td></tr>
+                <tr><td>Temp &gt; / Temp &lt;</td><td>the temperature is above or below its threshold</td></tr>
+                <tr><td><b>On CAL</b></td><td>a calibration is in progress</td></tr>
+                <tr><td><b>StsERR</b></td><td>cumulative error: any one or more of the above has occurred</td></tr>
+                <tr><td><b>Range contact</b></td><td>which measuring range is currently selected. Can be assigned to one or more ranges.</td></tr>
+                <tr><td>Disabled</td><td>nothing. The alarm reads OFF permanently.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="params">
+          <h2>Timing and hysteresis</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Parameter</th><th>Meaning</th><th>Default</th></tr></thead>
+              <tbody>
+                <tr><td>Threshold</td><td>Trip value. Only for PwrS&gt;, PwrS&lt;, Temp&gt;, Temp&lt;, HIGH, LOW. Unit follows <a href="display/range.html">O2 Range Display</a>.</td><td>&mdash;</td></tr>
+                <tr><td>Hysteresis</td><td>As a percentage of the threshold entered. Stops a relay chattering on a reading sitting on the trip point.</td><td>5%</td></tr>
+                <tr><td>Attack</td><td>Relay pick-up delay, in units of 100 ms. Set it to ride through short excursions you do not want to act on.</td><td>0</td></tr>
+                <tr><td>Release</td><td>Relay drop-out delay, in units of 100 ms.</td><td>10, so 1 s</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rangecoding">
+          <h2>Range coding, and why it exists</h2>
+          <p>Each measuring range carries a code, R01 to R18, listed under <a href="ma-output/output-range.html">mA Output Range</a>. A relay assigned as a range contact tells the acquisition system <b>which range is currently selected</b>.</p>
+          <div class="note info">
+            <div class="tag">The reason</div>
+            <h4>Without it, 12 mA is ambiguous</h4>
+            <p>The 4-20 mA signal carries a percentage of full scale, not a concentration. On a 0-100 ppm range, 12 mA is 50 ppm; on a 0-1000 ppm range, the same 12 mA is 500 ppm. If anyone can change the range at the instrument, the control system needs to be told, or it will scale the current wrongly and report a confident, wrong number.</p>
+          </div>
+          <p>This is also what makes <b>AutoRange</b> usable. In AutoRange the instrument rescales the output dynamically to whichever range suits the current reading, so the control system cannot know the scaling unless relays tell it. The manual advises against AutoRange without one of the external I/O boards for exactly this reason.</p>
+          <p>At order time the AutoRange set can be limited to a chosen few ranges, for example 5 of the 18, so that a relay can be assigned to each and the acquisition system always knows which is in measurement. The set is recorded on the instrument certificate.</p>
+        </section>
+
+        <section id="oncal">
+          <h2>The On CAL contact</h2>
+          <p>Worth setting on any instrument wired into a plant that acts on the reading. It tells the supervision system that the analyser is being calibrated, so a reading that is about to change completely can be ignored rather than acted on.</p>
+          <p>It pairs with <a href="calibration/frozen.html">Frozen Output in CAL</a>, which holds the 4-20 mA steady through the same period. One tells the system to disregard, the other makes sure there is nothing alarming to disregard.</p>
+        </section>
+        <div class="seq">
+          <a href="gas-flow.html"><div class="d">Previous</div><div class="t">Gas connections and flow</div></a>
+          <a href="digital-inputs.html"><div class="d">Next</div><div class="t">Digital inputs</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — gas analysis instrumentation</span>
+    <span>Technical support: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Based on user manual mnOxyTrend rel. 2.4. These pages do not replace the official manual.</span>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

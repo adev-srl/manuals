@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Electrical connections — OxyTrend — ADEV</title>
-<meta name="description" content="The three wiring modes, terminal assignments and the maximum load resistance.">
+<meta name="description" content="Terminal blocks, supply voltage, loop resistance, cable glands, grounding and cable choice for the ADEV OxyTrend.">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ADEV instruction manuals">
 <meta property="og:title" content="Electrical connections — OxyTrend — ADEV">
-<meta property="og:description" content="The three wiring modes, terminal assignments and the maximum load resistance.">
+<meta property="og:description" content="Terminal blocks, supply voltage, loop resistance, cable glands, grounding and cable choice for the ADEV OxyTrend.">
 <meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../">Products</a><i>/</i><a href="../oxytrend/">OxyTrend</a><i>/</i><a href="../oxytrend/">Reference</a><i>/</i>Electrical connections</div>
+      <div class="crumbs"><a href="../">Products</a><i>/</i><a href="./">OxyTrend</a><i>/</i>Electrical connections</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -42,19 +42,105 @@
       <div class="hero">
         <div class="eyebrow">Reference</div>
         <h1>Electrical connections</h1>
-        <p>The three wiring modes, terminal assignments and the maximum load resistance.</p>
+        <p>One hardware, three ways of wiring it. Supply voltage, loop resistance and cable choice decide whether the installation works, and most of the field problems start here.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
+        <section id="access">
+          <h2>Reaching the terminals</h2>
+          <ol class="steps">
+            <li>Loosen the grub screw on the cover.</li>
+            <li>Unscrew the housing cover anticlockwise and remove it.</li>
+            <li>The PCB assembly is a push fit on two pins seated in the two pillars moulded into the housing base.</li>
+            <li>To free it, pull on the two flat sides of the stainless front plate, which are shaped to leave room for your fingers.</li>
+            <li>The assembly comes away and the terminal blocks on the back are accessible.</li>
+          </ol>
+          <div class="note crit">
+            <div class="tag">Before you open it</div>
+            <h4>Two warnings that are not formalities</h4>
+            <p>The PCB components are damaged by <b>electrostatic discharge</b>. Handle the board by its edges and earth yourself first.</p>
+            <p>In a classified area, make sure <b>no explosive atmosphere is present</b> during installation. Make all the electrical connections first, then close the housing, and only then apply power. The ring cast into the cover says the same thing: do not open under power.</p>
           </div>
-          <p><a href="../oxytrend/">Back to Reference</a></p>
         </section>
+
+        <section id="blocks">
+          <h2>The three terminal blocks</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Block</th><th>Purpose</th><th>Terminals</th></tr></thead>
+              <tbody>
+                <tr><td><code>J71 PWR</code></td><td>Supply and analog output</td><td><code>+</code> &nbsp; <code>&minus;</code> &nbsp; <code>W&minus;</code></td></tr>
+                <tr><td><code>J70 COM</code></td><td>RS485 ModBus serial output</td><td><code>Sh</code> &nbsp; <code>D&minus;</code> &nbsp; <code>D+</code></td></tr>
+                <tr><td><code>J108</code></td><td>Connection to the cell holder</td><td>factory wired</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Removable screw terminals, 5.08 mm pitch, conductors up to 2.5 mm². The drawings for each wiring type are on the <a href="diagrams.html">wiring diagrams</a> page.</p>
+        </section>
+
+        <section id="modes">
+          <h2>Three ways to wire it</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Mode</th><th>Wires</th><th>Connections</th></tr></thead>
+              <tbody>
+                <tr><td>4-20 mA current loop transmitter</td><td>2</td><td>Loop <code>+</code> to <code>+</code>, loop <code>&minus;</code> to <code>&minus;</code>. <code>W&minus;</code> unused.</td></tr>
+                <tr><td>RS485 serial output</td><td>4</td><td>Supply to <code>+</code> and <code>&minus;</code>, <b>plus a jumper between <code>&minus;</code> and <code>W&minus;</code></b>. Serial <code>&minus;</code> to <code>D&minus;</code>, serial <code>+</code> to <code>D+</code>.</td></tr>
+                <tr><td>4-20 mA and RS485 together</td><td>5</td><td><code>+</code>, <code>&minus;</code> and <code>W&minus;</code> all wired, <b>no jumper</b>. Serial <code>&minus;</code> to <code>D&minus;</code>, serial <code>+</code> to <code>D+</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note info">
+            <div class="tag">The jumper</div>
+            <h4>Serial-only installations need the link between &minus; and W&minus;</h4>
+            <p>It is the single most common wiring mistake on this instrument. In 4-wire mode the jumper must be there; in 5-wire mode it must not.</p>
+          </div>
+        </section>
+
+        <section id="supply">
+          <h2>Supply voltage and loop resistance</h2>
+          <p>The analyser needs between <b>16.5 and 30 VDC</b>, maximum current <b>23 mA</b>. The 4-20 mA output is part of the current loop and is <b>passive</b>: the loop supplies it.</p>
+          <p>Maximum load resistance depends on the applied voltage:</p>
+          <p><code>RL max = [(VDC &minus; 16.5) / 23] &times; 1000</code></p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Supply</th><th>Maximum loop resistance</th></tr></thead>
+              <tbody>
+                <tr><td>20 V</td><td>about 152 Ω</td></tr>
+                <tr><td>24 V</td><td>about 325 Ω</td></tr>
+                <tr><td>30 V</td><td>about 587 Ω</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Exceed it and the loop cannot reach 20 mA: the reading saturates below full scale and looks like an instrument fault. <a href="service/force-output.html">Force Output</a> at 20 mA is the quickest way to prove it. The supply voltage as the instrument sees it is on the <a href="service/diagnostic.html">Diagnostic</a> page, and the <b>P</b> alarm lights below 16 V or above 30 V.</p>
+        </section>
+
+        <section id="glands">
+          <h2>Cable entries and grounding</h2>
+          <p>The housing has <b>two 1/2" NPT-F threaded entries</b>. Fit glands with the matching thread, sized for the cable. If only one entry is used, the second must be closed with a plug of the same thread.</p>
+          <p>The instrument must be connected to a sound earth through the <b>earth screw on the side of the housing</b>.</p>
+          <p>It is recommended to earth the screen of the interconnecting cable at the acquisition system (PLC, DCS or other) <b>before</b> connecting the 4-20 mA.</p>
+          <div class="note crit">
+            <div class="tag">ATEX</div>
+            <h4>The Ex-Proof version needs certified glands</h4>
+            <p>Glands certified for the area classification, and specific installation procedures to prevent flame propagation from an explosion inside the housing. Marking is <code>II 2 G D Ex db IIC T6 Gb / Ex tb IIIC T70°C Db IP65</code>, certificate CESI 20 ATEX 010X.</p>
+          </div>
+        </section>
+
+        <section id="cables">
+          <h2>Choosing cable</h2>
+          <ul>
+            <li><b>Analog output alone:</b> no special requirement. Ordinary two-core cable, preferably screened and twisted.</li>
+            <li><b>Analog and serial taken at the same point, one cable:</b> a screened multicore with <b>twisted pairs</b> is important, to avoid generating interference.</li>
+            <li><b>Analog and serial taken at points far apart:</b> two separate cables are necessary. This is why the housing has two entries.</li>
+            <li><b>Classified area:</b> the same rules, but cable and glands must suit the area classification and the installation method.</li>
+          </ul>
+        </section>
+        <div class="seq">
+          <a href="menu-access.html"><div class="d">Previous</div><div class="t">Getting into the menu</div></a>
+          <a href="diagrams.html"><div class="d">Next</div><div class="t">Wiring diagrams</div></a>
+        </div>
+
       </main>
     </div>
   </div>

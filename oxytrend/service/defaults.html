@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Load Factory Defaults — OxyTrend — ADEV</title>
-<meta name="description" content="Returning the instrument to its factory configuration, and what you lose by doing it.">
+<meta name="description" content="Restoring the ADEV OxyTrend to the settings it was supplied with, and what that does and does not undo.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ADEV instruction manuals">
 <meta property="og:title" content="Load Factory Defaults — OxyTrend — ADEV">
-<meta property="og:description" content="Returning the instrument to its factory configuration, and what you lose by doing it.">
+<meta property="og:description" content="Restoring the ADEV OxyTrend to the settings it was supplied with, and what that does and does not undo.">
 <meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/service/">Service</a><i>/</i>Load Factory Defaults</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Service</a><i>/</i>Load Factory Defaults</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -42,19 +42,57 @@
       <div class="hero">
         <div class="eyebrow">Service</div>
         <h1>Load Factory Defaults</h1>
-        <p>Returning the instrument to its factory configuration, and what you lose by doing it.</p>
+        <p>Puts every setting back to what the instrument left the factory with, and restarts it. A clean way out of a configuration nobody can account for.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
-          </div>
-          <p><a href="../../oxytrend/service/">Back to Service</a></p>
+        <section id="how">
+          <h2>Doing it</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Service</b>, then <b>Load Factory Def.</b></li>
+            <li>Press <kbd>RIGHT</kbd> to confirm. A confirmation screen appears.</li>
+            <li><kbd>LEFT</kbd> leaves without doing anything.</li>
+          </ol>
+          <p>The instrument then <b>restarts</b>, loading all the default settings it was supplied with.</p>
         </section>
+
+        <section id="scope">
+          <h2>What comes back</h2>
+          <p>The defaults are the ones for <b>your instrument as ordered</b>, not generic ones. The output range, the cell type and the AutoRange set are what the factory configured against the order, and they are recorded on the instrument certificate.</p>
+          <div class="note info">
+            <div class="tag">Keep the certificate</div>
+            <h4>The certificate is the record of what default means for this unit</h4>
+            <p>If the certificate has been lost, note the settings down before restoring, because the restore is the only thing that knows them and it will not show you first.</p>
+          </div>
+          <p>Settings that go back to known values include the display contrast (15), the damping (30), the output error mode (NAMUR NE43), the output routing (automatic) and the ModBus parameters (38400, no parity, address 1 as slave).</p>
+        </section>
+
+        <section id="when">
+          <h2>When to reach for it</h2>
+          <ul>
+            <li>An instrument has been through several hands and nobody can say what has been changed.</li>
+            <li>A setting has been changed over ModBus and the effect is not understood. The manual notes that read and write registers let you exploit the instrument or compromise it, and that a factory restore always brings it back.</li>
+            <li>The display has been left unreadable through <a href="../display/contrast.html">Adjust Contrast</a> and you cannot see to correct it.</li>
+          </ul>
+          <p>It is not a repair. If the reading is wrong, the cause is the cell, the sampling system or the calibration, and a restore will not touch any of them.</p>
+        </section>
+
+        <section id="after">
+          <h2>After a restore</h2>
+          <ol class="steps">
+            <li>Check <a href="sensor-type.html">Sensor Type</a> matches the cell actually fitted, particularly if it was ever changed to a different family.</li>
+            <li>Check <a href="../ma-output/output-range.html">mA Output Range</a> is the range the control system expects, and re-enter any <a href="../ma-output/custom-range.html">custom range</a>, which is not a factory value.</li>
+            <li>Re-enter the <a href="../settings/alarms.html">alarm</a> thresholds.</li>
+            <li>Check the <a href="../settings/modbus.html">ModBUS</a> mode and address if the unit is on a network, since address 1 may now clash.</li>
+            <li>Calibrate.</li>
+          </ol>
+        </section>
+        <div class="seq">
+          <a href="force-output.html"><div class="d">Previous</div><div class="t">Force Output</div></a>
+          <a href="hw-info.html"><div class="d">Next</div><div class="t">HW Info</div></a>
+        </div>
+
       </main>
     </div>
   </div>

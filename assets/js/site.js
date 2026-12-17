@@ -14,8 +14,8 @@ var NAV = {
       title: 'Calibration', path: 'oxytrend/calibration/', items: [
         { title: 'Zero Calibration',     path: 'oxytrend/calibration/zero.html',    ready: true,  clip: true  },
         { title: 'Span Calibration',     path: 'oxytrend/calibration/span.html',    ready: true,  clip: true  },
-        { title: 'Sensor Life',          path: 'oxytrend/calibration/life.html',    ready: false, clip: false },
-        { title: 'Frozen Output in CAL', path: 'oxytrend/calibration/frozen.html',  ready: false, clip: false }
+        { title: 'Sensor Life',          path: 'oxytrend/calibration/life.html',    ready: true , clip: false },
+        { title: 'Frozen Output in CAL', path: 'oxytrend/calibration/frozen.html',  ready: true , clip: false }
       ]
     },
     {
@@ -37,27 +37,33 @@ var NAV = {
     },
     {
       title: 'Settings', path: 'oxytrend/settings/', items: [
-        { title: 'Alarms',   path: 'oxytrend/settings/alarms.html',   ready: false, clip: true  },
-        { title: 'Language', path: 'oxytrend/settings/language.html', ready: false, clip: false },
-        { title: 'Damping',  path: 'oxytrend/settings/damping.html',  ready: false, clip: false },
-        { title: 'ModBUS',   path: 'oxytrend/settings/modbus.html',   ready: false, clip: true  }
+        { title: 'Alarms',   path: 'oxytrend/settings/alarms.html',   ready: true , clip: true  },
+        { title: 'Language', path: 'oxytrend/settings/language.html', ready: true , clip: false },
+        { title: 'Damping',  path: 'oxytrend/settings/damping.html',  ready: true , clip: false },
+        { title: 'ModBUS',   path: 'oxytrend/settings/modbus.html',   ready: true , clip: true  }
       ]
     },
     {
       title: 'Service', path: 'oxytrend/service/', items: [
-        { title: 'Diagnostic',            path: 'oxytrend/service/diagnostic.html',   ready: false, clip: true  },
-        { title: 'Sensor Type',           path: 'oxytrend/service/sensor-type.html',  ready: false, clip: true  },
-        { title: 'Force Output',          path: 'oxytrend/service/force-output.html', ready: false, clip: false },
-        { title: 'Load Factory Defaults', path: 'oxytrend/service/defaults.html',     ready: false, clip: false },
-        { title: 'HW Info',               path: 'oxytrend/service/hw-info.html',      ready: false, clip: false }
+        { title: 'Diagnostic',            path: 'oxytrend/service/diagnostic.html',   ready: true , clip: true  },
+        { title: 'Sensor Type',           path: 'oxytrend/service/sensor-type.html',  ready: true , clip: true  },
+        { title: 'Force Output',          path: 'oxytrend/service/force-output.html', ready: true , clip: false },
+        { title: 'Load Factory Defaults', path: 'oxytrend/service/defaults.html',     ready: true , clip: false },
+        { title: 'HW Info',               path: 'oxytrend/service/hw-info.html',      ready: true , clip: false }
       ]
     }
   ],
   extra: {
     title: 'Reference', path: null, items: [
-      { title: 'Getting into the menu',  path: 'oxytrend/menu-access.html', ready: true,  clip: true  },
-      { title: 'Electrical connections', path: 'oxytrend/wiring.html',      ready: false, clip: false },
-      { title: 'Sensor cells',           path: 'oxytrend/cells.html',       ready: false, clip: false }
+      { title: 'Getting into the menu',   path: 'oxytrend/menu-access.html',      ready: true, clip: true  },
+      { title: 'Electrical connections',  path: 'oxytrend/wiring.html',           ready: true, clip: false },
+      { title: 'Wiring diagrams',         path: 'oxytrend/diagrams.html',         ready: true, clip: false },
+      { title: 'Gas connections and flow',path: 'oxytrend/gas-flow.html',         ready: true, clip: false },
+      { title: 'Relay outputs',           path: 'oxytrend/relays.html',           ready: true, clip: false },
+      { title: 'Digital inputs',          path: 'oxytrend/digital-inputs.html',   ready: true, clip: false },
+      { title: 'Sensor cells',            path: 'oxytrend/cells.html',            ready: true, clip: false },
+      { title: 'ModBus register map',     path: 'oxytrend/modbus-registers.html', ready: true, clip: false },
+      { title: 'Common questions',        path: 'oxytrend/faq.html',              ready: true, clip: false }
     ]
   }
 };

@@ -1,0 +1,11 @@
+TITLE=ADEV OxyTrend  -  ModBUS
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=3 | key=RIGHT | d=90 | cap=Open Settings, then ModBUS.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=0 | d=70 | cap=Open Settings, then ModBUS.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=3 | key=DOWN | d=70 | cap=Open Settings, then ModBUS.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=3 | key=RIGHT | d=70 | cap=Open Settings, then ModBUS.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=0 | star=0 | d=230 | cap=Three settings. The asterisk marks the one in force. Off is the factory setting on an instrument supplied without an external I/O board.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=1 | star=0 | key=DOWN | d=65 | cap=Slave is what you select to let a control system read the instrument.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=1 | star=0 | key=RIGHT | d=70 | cap=Slave is what you select to let a control system read the instrument.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=1 | star=1 | d=200 | cap=The asterisk moves. The instrument now answers a ModBus master at 38400 baud, no parity, address 1.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=2 | star=1 | key=DOWN | d=200 | cap=Master is not for a control system. It exists only to drive an ADEV external I/O board, and is the factory setting when one was supplied.

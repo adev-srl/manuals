@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common questions — OxyTrend — ADEV</title>
+<meta name="description" content="The questions that come up most often on the ADEV OxyTrend in the field, with the checks that settle each one.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="Common questions — OxyTrend — ADEV">
+<meta property="og:description" content="The questions that come up most often on the ADEV OxyTrend in the field, with the checks that settle each one.">
+<meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root=".." data-page="oxytrend/faq.html">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../">Products</a><i>/</i><a href="./">OxyTrend</a><i>/</i>Common questions</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Reference</div>
+        <h1>Common questions</h1>
+        <p>The complaints that actually arrive, and the check that separates the possible causes. Written from support cases rather than from the manual contents page.</p>
+      </div>
+
+      <main>
+        <section id="reading">
+          <h2>The reading looks wrong</h2>
+          <div class="qagroup">
+
+            <details class="qa"><summary>The reading is negative, and worse at night than in the daytime</summary>
+            <div class="ans">
+              <p>A reading that follows a daily cycle almost always follows temperature, and on this instrument temperature compensation comes from a thermistor <b>inside the cell holder</b>, not from the electronics board.</p>
+              <p>The test: photograph <a href="service/diagnostic.html">Service &rarr; Diagnostic</a> at night and again at midday, and compare the displayed temperature with an independent thermometer at the instrument.</p>
+              <ul>
+                <li>If the displayed temperature tracks reality, compensation is working and the cause is elsewhere: check for a leak that varies with temperature, which is common on compression fittings.</li>
+                <li>If it does not, suspect the thermistor or its connection through <code>J108</code>. <b>Replacing the cell will not fix this</b>, because the thermistor is in the holder, not in the cell. Check <code>Temp res. ohm</code>: about 10 kΩ at 25 °C for the 10k type.</li>
+              </ul>
+              <p>This is why a unit whose sensor and PCB have both already been changed can still show the fault.</p>
+            </div></details>
+
+            <details class="qa"><summary>The reading is stuck at full scale and will not come down</summary>
+            <div class="ans">
+              <p>First establish the output current, because <b>20.0 mA and 21.0 mA mean different things</b>. With the factory NAMUR NE43 setting, a genuine over-range is driven to a fixed <b>21 mA</b>, while 20.0 mA means the instrument believes it is reading exactly full scale.</p>
+              <ul>
+                <li><b>21 mA:</b> the reading is above the selected range. Either the oxygen really is high, or the range is too narrow. See <a href="ma-output/output-range.html">mA Output Range</a>.</li>
+                <li><b>Exactly 20.0 mA, unchanging:</b> check <a href="service/force-output.html">Force Output</a> and <a href="ma-output/manual-output.html">Manual Output</a>. Either will pin the output, and the measurement page shows <code>OUT LOCK</code> when they do.</li>
+                <li><b>Reading genuinely saturated:</b> check <code>O2 µA</code> under Diagnostic. A ppm cell well above its 285 to 590 µA band is seeing real oxygen; below the band points at a damaged cell.</li>
+              </ul>
+            </div></details>
+
+            <details class="qa"><summary>There is white powder in the sensor chamber and the cell is dead</summary>
+            <div class="ans">
+              <p>That is potassium hydroxide electrolyte from a ruptured cell membrane. The usual cause is a <b>pressure transient at the vent</b>: the manual warns specifically against blocking the outlet even momentarily, for example with a finger to check gas is flowing, because removing the restriction produces a pressure step that can break the membrane.</p>
+              <p>The leak then contaminates the gold-plated contacts in the cell holder, which is why a replacement cell fitted into an uncleaned holder fails too.</p>
+              <ol>
+                <li>Clean the cell holder contacts thoroughly before fitting anything.</li>
+                <li>Check the vent: largest practical tubing diameter, free to atmosphere, no valve downstream that can be closed.</li>
+                <li>Check for back pressure, which also shifts the reading by the partial pressure law.</li>
+              </ol>
+              <p>Detail on the <a href="gas-flow.html">gas connections and flow</a> page.</p>
+            </div></details>
+
+            <details class="qa"><summary>A new cell reads high and will not settle</summary>
+            <div class="ans">
+              <p>Probably normal. A ppm cell exposed to air for sixty seconds needs about <b>one hour</b> of nitrogen purge to read below 10 ppm again. A cell that was out of its packaging longer than that, or a system that was open to atmosphere, takes proportionally longer.</p>
+              <p>Wait before concluding anything, and before calibrating. If it still will not come down, look for a leak: at trace level the plumbing is the measurement.</p>
+            </div></details>
+
+            <details class="qa"><summary>The reading changed and nothing was touched</summary>
+            <div class="ans">
+              <p>Check pressure before calibration. The cell responds to the <b>partial pressure</b> of oxygen: pressure influence is ± 0.1% of reading per mbar. A sample reading 1000 ppm with a free vent reads 2000 ppm at 1 barg.</p>
+              <p>Anything that has added back pressure at the vent since commissioning will have scaled the reading, and no amount of recalibration will fix the cause.</p>
+            </div></details>
+
+          </div>
+        </section>
+
+        <section id="output">
+          <h2>The control system disagrees with the instrument</h2>
+          <div class="qagroup">
+
+            <details class="qa"><summary>The PLC shows a different value from the display</summary>
+            <div class="ans">
+              <p>Work through it in this order. Each step eliminates a whole class of cause.</p>
+              <ol>
+                <li><b>Is the output routed automatically?</b> Check <a href="ma-output/automatic-output.html">Automatic Output</a> has the asterisk. If the instrument is in <a href="ma-output/manual-output.html">Manual Output</a> it is emitting a fixed value and ignoring the measurement entirely. The manual is explicit that normal operation must always be Automatic Output.</li>
+                <li><b>Is it forced?</b> Check <a href="service/force-output.html">Force Output</a> is in Normal Mode.</li>
+                <li><b>Do both ends agree on the range?</b> This is the most common real cause. The loop carries a percentage of full scale, not a concentration.</li>
+                <li><b>Is the current reaching the PLC?</b> Compare <code>Out µA</code> under Diagnostic with what the PLC reports.</li>
+                <li><b>Is the loop resistance too high?</b> Maximum is about 325 Ω at 24 V. Too high and the loop cannot reach 20 mA.</li>
+              </ol>
+            </div></details>
+
+            <details class="qa"><summary>The customer asked for 0-3 ppm and we set 0-5 ppm. Does it matter?</summary>
+            <div class="ans">
+              <p>Yes, completely. The scaling factor is different, so every value the control system computes is wrong by the ratio of the two spans, 1.67&times;.</p>
+              <ul>
+                <li>0-5 ppm: <code>ppm = (mA &minus; 4) &times; 0.3125</code></li>
+                <li>0-3 ppm: <code>ppm = (mA &minus; 4) &times; 0.1875</code></li>
+              </ul>
+              <p>Set the <a href="ma-output/custom-range.html">custom range</a> to the value the customer asked for, and remember that <b>entering the values does not activate them</b>: you must then select Custom in mA Output Range.</p>
+              <p>Also check the cell. A59014 and A59013 are specified from <b>0-10 ppm</b>; a 3 or 5 ppm full scale needs an A59002 or A59003.</p>
+            </div></details>
+
+            <details class="qa"><summary>The PLC shows a negative value</summary>
+            <div class="ans">
+              <p>A current below 4 mA scaled by the PLC gives a negative concentration. Two common reasons:</p>
+              <ul>
+                <li>With NAMUR NE43 selected, an under-range condition drives the output to a fixed <b>3.6 mA</b>, deliberately below the live band. That is the instrument reporting a fault, not a measurement.</li>
+                <li>A genuine reading slightly below the start of scale on a range that starts above zero.</li>
+              </ul>
+              <p>Look for the <b>R</b> alarm and the warning triangle on the measurement page, which indicate out of range. See <a href="ma-output/output-error.html">mA Output Error</a>.</p>
+            </div></details>
+
+            <details class="qa"><summary>The range keeps changing on its own, or changing it at the display does nothing</summary>
+            <div class="ans">
+              <p>Two features override the local setting, and both are silent about it.</p>
+              <ul>
+                <li><b>AutoRange</b> rescales the output dynamically, and while it is active the <a href="digital-inputs.html">digital inputs</a> do nothing even if energised.</li>
+                <li>A <b>digital input</b> carrying 5 to 30 VDC overrides the range selected by hand. If more than one is energised, the highest range wins.</li>
+              </ul>
+              <p>Check both before suspecting a fault.</p>
+            </div></details>
+
+          </div>
+        </section>
+
+        <section id="install">
+          <h2>Installation and wiring</h2>
+          <div class="qagroup">
+
+            <details class="qa"><summary>How is the power connected?</summary>
+            <div class="ans">
+              <p>One hardware, three configurations. Full drawings on the <a href="diagrams.html">wiring diagrams</a> page.</p>
+              <ul>
+                <li><b>2 wires, 4-20 mA only:</b> loop <code>+</code> to <code>+</code>, loop <code>&minus;</code> to <code>&minus;</code>. <code>W&minus;</code> unused.</li>
+                <li><b>4 wires, RS485 only:</b> supply to <code>+</code> and <code>&minus;</code>, <b>plus a jumper between <code>&minus;</code> and <code>W&minus;</code></b>, serial to <code>D&minus;</code> and <code>D+</code>.</li>
+                <li><b>5 wires, both:</b> <code>+</code>, <code>&minus;</code> and <code>W&minus;</code> all wired, <b>no jumper</b>, serial to <code>D&minus;</code> and <code>D+</code>.</li>
+              </ul>
+              <p>16.5 to 30 VDC, maximum 23 mA. The missing jumper in the 4-wire case is the most common wiring mistake on this instrument.</p>
+            </div></details>
+
+            <details class="qa"><summary>The display is dark or blank</summary>
+            <div class="ans">
+              <p>Distinguish faint from dark, because they are different problems.</p>
+              <ul>
+                <li><b>Faint or washed out:</b> usually contrast, often after a large ambient temperature change. See <a href="display/contrast.html">Adjust Contrast</a>, or set holding register 7 over ModBus.</li>
+                <li><b>Dark or blank:</b> check the supply at the terminals first. The instrument needs 16.5 VDC minimum, and a loop that is marginal at 20 mA may be below that at the top of the range. Check the loop resistance against the formula.</li>
+                <li><b>Condensation inside the window:</b> a sealing problem, not a display problem. Check the cover O-ring.</li>
+              </ul>
+              <p>Spares: <b>A42363</b> display and front support assembly, <b>A30020</b> bare display, <b>A42302</b> PCB with display and support.</p>
+            </div></details>
+
+            <details class="qa"><summary>What flow should the sample be?</summary>
+            <div class="ans">
+              <ul>
+                <li>Safe area version: <b>500 to 1000 cc/min</b>.</li>
+                <li>Ex-Proof (ATEX) version: <b>maximum 500 cc/min</b> recommended.</li>
+                <li>Never above 2 l/min through the transmitter; 1 l/min suggested. Any flow may be set in an external bypass.</li>
+                <li>Sample pressure 30 to 200 kPa gauge (0.3 to 2 barg), vent free to atmosphere.</li>
+              </ul>
+              <p>At ppm level use AISI 316 tubing with double ferrule fittings. More on the <a href="gas-flow.html">gas connections and flow</a> page.</p>
+            </div></details>
+
+            <details class="qa"><summary>Can it be installed outdoors?</summary>
+            <div class="ans">
+              <p>Yes. The housing and cell holder assembly is IP65 and can be installed indoors or outdoors, provided the ambient temperature stays within <b>0 °C to +50 °C</b>.</p>
+              <p>Below 0 °C for standard cells, or below &minus;20 °C for acid stream cells, the electrolyte may crystallise. Above 50 °C it may partially evaporate. Either loses efficiency, shortens life, or both.</p>
+            </div></details>
+
+          </div>
+        </section>
+
+        <section id="cellq">
+          <h2>Cells and calibration</h2>
+          <div class="qagroup">
+
+            <details class="qa"><summary>Which cell for this application?</summary>
+            <div class="ans">
+              <ul>
+                <li><b>Trace, down to 0-10 ppm:</b> A59014, or A59013 for acid streams.</li>
+                <li><b>Trace, below 0-10 ppm:</b> A59002, or A59003 for acid streams. Minimum range 0-1 ppm.</li>
+                <li><b>Percent:</b> A59021, or A59022 for acid streams.</li>
+                <li><b>Both trace and percent, or regular air exposure:</b> the hybrid A59023.</li>
+                <li><b>Oxygen purity above 21%:</b> A59025.</li>
+                <li><b>Natural gas with H<sub>2</sub>S up to 500 ppm:</b> A59031.</li>
+              </ul>
+              <p>Acid stream means CO<sub>2</sub> above 0.1% or any acid component. Full table on the <a href="cells.html">sensor cells</a> page.</p>
+            </div></details>
+
+            <details class="qa"><summary>Do I need to do a zero calibration?</summary>
+            <div class="ans">
+              <p>Most installations never do. It is needed only for in-line analysers requiring extreme precision below about 5% of the two lowest ranges.</p>
+              <p>When it is needed: purge with pure nitrogen for about <b>24 hours</b>, and only proceed when the reading is stable and below 3 ppm. Maximum zero adjustment is 2 to 3 ppm; if you need more than that, the problem is a leak, the zero gas quality, or the cell, and the calibration will not fix it.</p>
+              <p>Do it once, on a new cell or after a change to the sampling system, and always <b>before</b> span.</p>
+            </div></details>
+
+            <details class="qa"><summary>A span calibration failed. Now what?</summary>
+            <div class="ans">
+              <p>The acceptance window is cell-specific and enforced automatically, so a failure means the cell output is outside what that cell type should give. The previous calibration is kept, and the <b>S</b> alarm appears with a warning triangle.</p>
+              <ol>
+                <li>Check <code>O2 µA</code> under Diagnostic against the band: 285 to 590 µA for a ppm cell, 28 to 74 µA for a percent cell. Below it, the cell is exhausted or poisoned.</li>
+                <li>Check <a href="service/sensor-type.html">Sensor Type</a> matches the cell actually fitted. A wrong type here is a common cause of calibration failure, because the families differ by an order of magnitude in output.</li>
+                <li>Check the calibration gas is what the certificate says, and that it has reached the cell. Allow for the purge time.</li>
+                <li>Check for a leak between the bottle and the cell.</li>
+              </ol>
+            </div></details>
+
+            <details class="qa"><summary>What do I do after changing a cell?</summary>
+            <div class="ans">
+              <ol>
+                <li>Clean the gold-plated contacts in the cell holder.</li>
+                <li>If the type changed, set it under <a href="service/sensor-type.html">Sensor Type</a>.</li>
+                <li>Zero the day counter under <a href="calibration/life.html">Sensor Life</a>. <b>It does not reset itself.</b></li>
+                <li>Check the range is one the new cell can deliver.</li>
+                <li>Purge, allow the recovery time, then calibrate.</li>
+              </ol>
+            </div></details>
+
+          </div>
+        </section>
+
+        <section id="comms">
+          <h2>Communication</h2>
+          <div class="qagroup">
+
+            <details class="qa"><summary>The PLC cannot read the instrument over ModBus</summary>
+            <div class="ans">
+              <ol>
+                <li>Check the <a href="settings/modbus.html">ModBUS</a> menu reads <b>Slave</b>. Master is only for driving an ADEV I/O board and will not answer a control system.</li>
+                <li>Check baud rate, parity and address match. Factory: 38400, none, address 1. <b>A change needs an instrument reset to take effect.</b></li>
+                <li>Check <code>D+</code> and <code>D&minus;</code> are not swapped, and the shield is earthed at one end only.</li>
+                <li>Look for the <b>RS</b> symbol on the measurement page.</li>
+                <li>Read input register <b>3</b>, the bit error rate counter, which measures line quality directly.</li>
+              </ol>
+            </div></details>
+
+            <details class="qa"><summary>Which registers do I actually need?</summary>
+            <div class="ans">
+              <ul>
+                <li><b>Input register 18</b>, float, two words: the oxygen reading in ppm.</li>
+                <li><b>Input register 24</b>, float, two words: the current actually being generated, in µA.</li>
+                <li><b>Input register 2</b>: the instrument status bits.</li>
+              </ul>
+              <p>Remember registers are 1-based, so register 18 is requested at offset 17, floats take two consecutive registers, and no more than 16 registers in one request. Full map on the <a href="modbus-registers.html">ModBus register map</a> page.</p>
+            </div></details>
+
+            <details class="qa"><summary>Do I need a termination resistor?</summary>
+            <div class="ans">
+              <p>Normally no. Over about 5 metres the line may need one: 120 Ω across the terminals of the <b>last</b> unit on the line only. If the cable is not impedance controlled, termination matters less. Try without it first.</p>
+            </div></details>
+
+          </div>
+        </section>
+
+        <section id="defaults">
+          <h2>Factory settings at a glance</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Setting</th><th>Factory value</th></tr></thead>
+              <tbody>
+                <tr><td>O2 Range Display</td><td>Auto ppm/%</td></tr>
+                <tr><td>Display Mode</td><td>Value</td></tr>
+                <tr><td>Temperature unit</td><td>°C</td></tr>
+                <tr><td>Display contrast</td><td>about 50% of the bar, register value 15</td></tr>
+                <tr><td>mA Output Range</td><td>per the order, recorded on the instrument certificate</td></tr>
+                <tr><td>mA Output Error</td><td>NAMUR NE43, that is 3.6 mA under and 21 mA over</td></tr>
+                <tr><td>Output routing</td><td><b>Automatic Output</b></td></tr>
+                <tr><td>Force Output</td><td>Normal Mode</td></tr>
+                <tr><td>Frozen Output in CAL</td><td>no, the output stays live</td></tr>
+                <tr><td>Damping</td><td>30, about 9.74 s to 63%</td></tr>
+                <tr><td>Sensor Type</td><td>per the cell ordered</td></tr>
+                <tr><td>ModBUS</td><td>Master with an I/O board, Off without. As slave: 38400, none, address 1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="symbols">
+          <h2>Display symbols at a glance</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><b>P</b></td><td>Supply voltage below 16 V or above 30 V</td></tr>
+                <tr><td><b>T</b></td><td>Temperature outside the operating range</td></tr>
+                <tr><td><b>H</b> / <b>L</b></td><td>Oxygen above / below the threshold you set</td></tr>
+                <tr><td><b>S</b></td><td>A span calibration has failed</td></tr>
+                <tr><td><b>RS</b></td><td>RS485 communication problem</td></tr>
+                <tr><td><b>R</b></td><td>Reading outside the selected range</td></tr>
+                <tr><td><code>OUT LOCK</code></td><td>The output is held: Force Output, Manual Output, or a calibration freeze</td></tr>
+                <tr><td>warning triangle</td><td>Status error, with one or more of the above</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="support">
+          <h2>What to send with a support request</h2>
+          <ol class="steps">
+            <li>Photographs of <b>both</b> <a href="service/diagnostic.html">Diagnostic</a> screens, taken while the fault is present.</li>
+            <li>A photograph of the measurement page showing any alarm symbols.</li>
+            <li>The serial number from <a href="service/hw-info.html">HW Info</a>, and the instrument certificate.</li>
+            <li>The cell type and how long it has been in service.</li>
+            <li>The application: gas, expected concentration, pressure, flow, and what changed before the fault appeared.</li>
+          </ol>
+          <p>Technical support: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a>.</p>
+        </section>
+        <div class="seq">
+          <a href="modbus-registers.html"><div class="d">Previous</div><div class="t">ModBus register map</div></a>
+          <a href="./"><div class="d">Back to</div><div class="t">OxyTrend overview</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — gas analysis instrumentation</span>
+    <span>Technical support: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Based on user manual mnOxyTrend rel. 2.4. These pages do not replace the official manual.</span>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

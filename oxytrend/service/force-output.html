@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Force Output — OxyTrend — ADEV</title>
-<meta name="description" content="Driving the analogue output to a chosen value for loop checking.">
+<meta name="description" content="Forcing the ADEV OxyTrend 4-20 mA output to a fixed value to test a loop, and restoring normal operation.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ADEV instruction manuals">
 <meta property="og:title" content="Force Output — OxyTrend — ADEV">
-<meta property="og:description" content="Driving the analogue output to a chosen value for loop checking.">
+<meta property="og:description" content="Forcing the ADEV OxyTrend 4-20 mA output to a fixed value to test a loop, and restoring normal operation.">
 <meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/service/">Service</a><i>/</i>Force Output</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Service</a><i>/</i>Force Output</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -42,19 +42,69 @@
       <div class="hero">
         <div class="eyebrow">Service</div>
         <h1>Force Output</h1>
-        <p>Driving the analogue output to a chosen value for loop checking.</p>
+        <p>Pins the output at 4 mA or 20 mA so you can prove the loop end to end. The most useful troubleshooting tool on the instrument, and the easiest one to leave switched on by mistake.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
+        <section id="what">
+          <h2>The three settings</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Setting</th><th>Output behaviour</th></tr></thead>
+              <tbody>
+                <tr><td><b>Normal Mode</b> <span style="color:#6b7280">factory</span></td><td>The output is proportional to the range and follows the measured oxygen dynamically.</td></tr>
+                <tr><td>Force 4 mA</td><td>The output is held at a fixed 4 mA regardless of the actual oxygen reading.</td></tr>
+                <tr><td>Force 20 mA</td><td>The output is held at a fixed 20 mA regardless of the actual oxygen reading.</td></tr>
+              </tbody>
+            </table>
           </div>
-          <p><a href="../../oxytrend/service/">Back to Service</a></p>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Service</b>, then <b>Force Output</b>.</li>
+            <li>Choose with <kbd>UP</kbd> and <kbd>DOWN</kbd>, confirm with <kbd>RIGHT</kbd>. The asterisk <code>*</code> marks the setting in force.</li>
+          </ol>
         </section>
+
+        <section id="why">
+          <h2>What it is for</h2>
+          <p>It proves the analog output works, and separates an instrument fault from everything downstream of it. Force 4 mA, then force 20 mA, and read what the control system shows at each.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>You force</th><th>Control system shows</th><th>Conclusion</th></tr></thead>
+              <tbody>
+                <tr><td>4 mA then 20 mA</td><td>4 mA then 20 mA</td><td>The output and the loop are sound. The disagreement is in scaling, or in the range the instrument is set to.</td></tr>
+                <tr><td>4 mA then 20 mA</td><td>no change, or nothing</td><td>The loop, the wiring or the input card. Measure the current at the terminals with a meter.</td></tr>
+                <tr><td>20 mA</td><td>a value well below 20 mA</td><td>Loop resistance too high for the supply voltage. Check it against the formula below.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Maximum loop resistance is <code>RL = [(VDC &minus; 16.5) / 23] &times; 1000</code>, which gives about 152 Ω at 20 V, 325 Ω at 24 V and 587 Ω at 30 V.</p>
+        </section>
+
+        <section id="restore">
+          <h2>Putting it back</h2>
+          <div class="note crit">
+            <div class="tag">Do not leave it</div>
+            <h4>After troubleshooting, set it back to Normal Mode</h4>
+            <p>Otherwise the output stays fixed. The instrument will go on measuring and displaying oxygen correctly while the control system sees a constant current, which is the most convincing way there is to look healthy and be wrong.</p>
+            <p>The instrument does tell you: the measurement page shows <code>OUT LOCK</code> while the output is forced.</p>
+          </div>
+        </section>
+
+        <section id="versus">
+          <h2>Not the same as Manual Output</h2>
+          <p>Two different menus can pin the output, and both display <code>OUT LOCK</code>.</p>
+          <ul>
+            <li><b>Force Output</b>, here, offers only 4 mA or 20 mA. It is a test tool.</li>
+            <li><a href="../ma-output/manual-output.html">Manual Output</a>, under mA Output, sets any value and is intended for using the instrument as a remote current generator driven over ModBus.</li>
+          </ul>
+          <p>When an output is stuck, check both before concluding anything. Over ModBus, holding register <b>250</b> carries the output routing: 0 manual, 1 automatic.</p>
+        </section>
+        <div class="seq">
+          <a href="sensor-type.html"><div class="d">Previous</div><div class="t">Sensor Type</div></a>
+          <a href="defaults.html"><div class="d">Next</div><div class="t">Load Factory Defaults</div></a>
+        </div>
+
       </main>
     </div>
   </div>

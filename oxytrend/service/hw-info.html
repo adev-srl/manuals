@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HW Info — OxyTrend — ADEV</title>
-<meta name="description" content="Firmware and hardware revision, the first thing support will ask for.">
+<meta name="description" content="The ADEV OxyTrend manufacturing data screen and the information to quote when contacting support.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ADEV instruction manuals">
 <meta property="og:title" content="HW Info — OxyTrend — ADEV">
-<meta property="og:description" content="Firmware and hardware revision, the first thing support will ask for.">
+<meta property="og:description" content="The ADEV OxyTrend manufacturing data screen and the information to quote when contacting support.">
 <meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/service/">Service</a><i>/</i>HW Info</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Service</a><i>/</i>HW Info</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -42,19 +42,42 @@
       <div class="hero">
         <div class="eyebrow">Service</div>
         <h1>HW Info</h1>
-        <p>Firmware and hardware revision, the first thing support will ask for.</p>
+        <p>A read-only screen with the manufacturing data and ADEV contact details. Small, but it is where the numbers support will ask for live.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
-          </div>
-          <p><a href="../../oxytrend/service/">Back to Service</a></p>
+        <section id="how">
+          <h2>Opening it</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Service</b>, then <b>HW Info</b>.</li>
+          </ol>
+          <p>Display only. There is nothing to set and nothing you can damage here.</p>
         </section>
+
+        <section id="support">
+          <h2>What to send with a support request</h2>
+          <p class="lede">Gathering these first turns a long exchange into a short one.</p>
+          <ol class="steps">
+            <li><b>From this screen:</b> the manufacturing data, including the serial number.</li>
+            <li><b>From the certificate:</b> the output range set at the factory, and the AutoRange set if one was specified.</li>
+            <li><b>From <a href="diagnostic.html">Diagnostic</a>:</b> photographs of both screens, taken while the fault is present.</li>
+            <li><b>From the measurement page:</b> a photograph showing any alarm symbols in the top right corner.</li>
+            <li><b>The application:</b> what gas, what concentration is expected, what pressure and flow, and whether anything changed before the fault appeared.</li>
+            <li><b>The cell:</b> its type and, from <a href="../calibration/life.html">Sensor Life</a>, how long it has been in service.</li>
+          </ol>
+          <p>Over ModBus, input register <b>1</b> carries the firmware and hardware version codes.</p>
+        </section>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>ADEV srl, gas analysis instrumentation. Technical support: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a>.</p>
+        </section>
+        <div class="seq">
+          <a href="defaults.html"><div class="d">Previous</div><div class="t">Load Factory Defaults</div></a>
+          <a href="./"><div class="d">Next</div><div class="t">Service</div></a>
+        </div>
+
       </main>
     </div>
   </div>

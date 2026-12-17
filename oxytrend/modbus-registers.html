@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModBus register map — OxyTrend — ADEV</title>
+<meta name="description" content="Complete ModBus RTU register map for the ADEV OxyTrend: input registers, holding registers, coils, data rate codes and exception handling.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="ModBus register map — OxyTrend — ADEV">
+<meta property="og:description" content="Complete ModBus RTU register map for the ADEV OxyTrend: input registers, holding registers, coils, data rate codes and exception handling.">
+<meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root=".." data-page="oxytrend/modbus-registers.html">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../">Products</a><i>/</i><a href="./">OxyTrend</a><i>/</i>ModBus register map</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Reference</div>
+        <h1>ModBus register map</h1>
+        <p>Every setting and every reading the instrument exposes over RS485. Registers are 1-based, so register 1 is requested at offset 0, and no more than 16 consecutive registers in one request.</p>
+      </div>
+
+      <main>
+        <section id="rules">
+          <h2>Before you read anything</h2>
+          <div class="grid c3">
+            <div class="card">
+              <div class="n">01</div>
+              <h3>1-based addressing</h3>
+              <p>Registers are listed 1-based. To reach register 1 the ModBus request asks for <b>offset 0</b>.</p>
+            </div>
+            <div class="card">
+              <div class="n">02</div>
+              <h3>Maximum 16 at a time</h3>
+              <p>Multi-register reads are limited to <b>16 consecutive registers</b>. Need 20? Split it, any way you like: 16 and 4, or two of 10.</p>
+            </div>
+            <div class="card">
+              <div class="n">03</div>
+              <h3>Floats take two registers</h3>
+              <p>A floating point value is IEEE 754 across <b>two</b> consecutive 16-bit registers. Reading one alone returns half a number.</p>
+            </div>
+          </div>
+          <p>The interface is standard half-duplex RS485. Set the instrument to <a href="settings/modbus.html">ModBUS Slave</a> first, or it will not answer. Wiring is on the <a href="diagrams.html">wiring diagrams</a> page.</p>
+        </section>
+
+        <section id="functions">
+          <h2>Supported function codes</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Code</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td><code>0x01</code></td><td>Read coil (single)</td></tr>
+                <tr><td><code>0x02</code></td><td>Read discrete input (single)</td></tr>
+                <tr><td><code>0x03</code></td><td>Read multiple holding registers</td></tr>
+                <tr><td><code>0x04</code></td><td>Read multiple input registers</td></tr>
+                <tr><td><code>0x05</code></td><td>Write coil (single)</td></tr>
+                <tr><td><code>0x06</code></td><td>Write holding register (single)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="interface">
+          <h2>Interface registers</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Addr</th><th>Type</th><th>Name</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td><b>1</b></td><td>Holding</td><td>ModBus DataRate Code</td><td>Speed and parity code, from the table below</td></tr>
+                <tr><td><b>2</b></td><td>Holding</td><td>ModBus Address</td><td>1 to 247</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>Both take effect only after the instrument is reset.</b></p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Baud</th><th>None</th><th>Odd</th><th>Even</th><th>Mark</th><th>Space</th></tr></thead>
+              <tbody>
+                <tr><td>4800</td><td><code>0x03</code></td><td><code>0x13</code></td><td><code>0x23</code></td><td><code>0x33</code></td><td><code>0x43</code></td></tr>
+                <tr><td>9600</td><td><code>0x04</code></td><td><code>0x14</code></td><td><code>0x24</code></td><td><code>0x34</code></td><td><code>0x44</code></td></tr>
+                <tr><td>14400</td><td><code>0x05</code></td><td><code>0x15</code></td><td><code>0x25</code></td><td><code>0x35</code></td><td><code>0x45</code></td></tr>
+                <tr><td>19200</td><td><code>0x06</code></td><td><code>0x16</code></td><td><code>0x26</code></td><td><code>0x36</code></td><td><code>0x46</code></td></tr>
+                <tr><td><b>38400</b></td><td><code><b>0x07</b></code> <span style="color:#6b7280">factory</span></td><td><code>0x17</code></td><td><code>0x27</code></td><td><code>0x37</code></td><td><code>0x47</code></td></tr>
+                <tr><td>57600</td><td><code>0x08</code></td><td><code>0x18</code></td><td><code>0x28</code></td><td><code>0x38</code></td><td><code>0x48</code></td></tr>
+                <tr><td>115200</td><td><code>0x09</code></td><td><code>0x19</code></td><td><code>0x29</code></td><td><code>0x39</code></td><td><code>0x49</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="input">
+          <h2>Read-only registers</h2>
+          <p class="lede">Input registers can be read freely with no risk of altering how the instrument works.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Addr</th><th>Type</th><th>Words</th><th>Name</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Input</td><td>1</td><td>FW/HW Version</td><td>MSB firmware version (&times;0.01), LSB hardware code</td></tr>
+                <tr><td><b>2</b></td><td>Input</td><td>1</td><td><b>Instrument Status</b></td><td>Bit array, see below</td></tr>
+                <tr><td>3</td><td>Input</td><td>1</td><td>BER Counter</td><td>Bit error rate counter, a direct measure of line quality</td></tr>
+                <tr><td>9</td><td>Input</td><td>1</td><td>Power Supply Monitor</td><td>Supply voltage [mV]</td></tr>
+                <tr><td>10</td><td>Float input</td><td>2</td><td>Cell Temperature</td><td></td></tr>
+                <tr><td>12</td><td>Float input</td><td>2</td><td>Cell NTC Resistance</td><td>[Ω]</td></tr>
+                <tr><td>14</td><td>DW input</td><td>2</td><td>Input Measure</td><td>Raw ADC value, 32-bit long</td></tr>
+                <tr><td>16</td><td>Float input</td><td>2</td><td>Input Measure (float)</td><td>[nA]</td></tr>
+                <tr><td><b>18</b></td><td>Float input</td><td>2</td><td><b>Input Linearized Measure</b></td><td><b>The oxygen reading in engineering units [ppm]</b></td></tr>
+                <tr><td><b>24</b></td><td>Float input</td><td>2</td><td><b>Analog Output Value</b></td><td><b>The current actually being generated [µA]</b></td></tr>
+                <tr><td>40</td><td>Input</td><td>1</td><td>Sensor Life</td><td>[hours]</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Registers <b>18</b> and <b>24</b> are the two most installations ever need.</p>
+          <h3>Instrument Status bits, register 2</h3>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Bit</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>7</td><td>Invalid data</td></tr>
+                <tr><td>6</td><td>Supply undervoltage</td></tr>
+                <tr><td>5</td><td>Supply overvoltage</td></tr>
+                <tr><td>4</td><td>No reply from slave</td></tr>
+                <tr><td>3</td><td>Temperature out of range</td></tr>
+                <tr><td>2</td><td>Input overrange</td></tr>
+                <tr><td>1</td><td>Input overload</td></tr>
+                <tr><td>0</td><td>Alarms cumulative</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="control">
+          <h2>Control register</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Addr</th><th>Type</th><th>Name</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Coil</td><td>Reset Instrument</td><td>Firmware reset. Does <b>not</b> erase settings. This is how you apply a change to registers 1 and 2.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="holding">
+          <h2>Setting registers</h2>
+          <div class="note crit">
+            <div class="tag">Read before writing</div>
+            <h4>These registers can compromise the instrument as easily as configure it</h4>
+            <p>The manual is explicit: read/write registers let you exploit the versatility of the instrument and also impair its operation. A <a href="service/defaults.html">factory restore</a> always brings the settings back.</p>
+          </div>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Addr</th><th>Words</th><th>Name</th><th>Values</th></tr></thead>
+              <tbody>
+                <tr><td>3</td><td>1</td><td>Fluid Type</td><td>0 O<sub>2</sub>, 1 H<sub>2</sub>O</td></tr>
+                <tr><td>4</td><td>1</td><td>PPM or PERCENT</td><td>0 ppm, 1 %, 2 auto ppm/% (switch threshold 5000 ppm)</td></tr>
+                <tr><td>5</td><td>1</td><td>Output Frozen in calibration</td><td>0 disabled, 1 30 s, 2 60 s, 3 2 min, 4 5 min</td></tr>
+                <tr><td>6</td><td>1</td><td>Menu Language</td><td>0 English, 1 Italian, 2 French, 3 German, 4 Spanish</td></tr>
+                <tr><td>7</td><td>1</td><td>Display Contrast</td><td>8 to 24, default 15</td></tr>
+                <tr><td>8</td><td>1</td><td>Opto Threshold</td><td>Optical key detection threshold</td></tr>
+                <tr><td>9</td><td>1</td><td>Opto Hysteresis</td><td>Optical key detection hysteresis</td></tr>
+                <tr><td><b>10</b></td><td>1</td><td><b>Sensor Type</b></td><td>0 A59014, 1 A59013, 2 A59021, 3 A59022, 4 A59023, 5 A59002, 6 A59003, 7 A59025, 8 A59031</td></tr>
+                <tr><td><b>11</b></td><td>1</td><td><b>Output Range</b></td><td>0 to 17 for the preset ranges in menu order, <b>18 Custom</b></td></tr>
+                <tr><td>12</td><td>1</td><td>Temp Unit</td><td>includes 2 for K</td></tr>
+                <tr><td>13</td><td>1</td><td>Communication Mode</td><td>0 off, 1 Slave, 2 Master</td></tr>
+                <tr><td>14</td><td>1</td><td>Output Error</td><td>1 none, 2 5%, 3 10%, 4 15%, 5 NAMUR NE43</td></tr>
+                <tr><td>15</td><td>1</td><td>Output Error Delay</td><td>[&times;10 ms]</td></tr>
+                <tr><td>16</td><td>1</td><td>Analog IIR Coefficient</td><td>Damping. Higher is more filtered.</td></tr>
+                <tr><td>17</td><td>1</td><td>Battery Operated</td><td>0 disabled, 1 enabled</td></tr>
+                <tr><td>18</td><td>1</td><td>Auto Shut Off Time</td><td>[minutes], battery mode</td></tr>
+                <tr><td>19</td><td>1</td><td>Output Autorange</td><td>0 disabled, 1 enabled. Thresholds rising 19000 µA, falling 5000 µA</td></tr>
+                <tr><td>20</td><td>1</td><td>Calibration Status</td><td>LSb zero uncal, LSb+1 span uncal</td></tr>
+                <tr><td>21</td><td>2</td><td>User Autorange Mask</td><td>Reserved. Access with ADEV Configurator.</td></tr>
+                <tr><td>23</td><td>1</td><td>Cell Holder NTC type</td><td>0 for 10 kΩ, 1 for 16 kΩ at 25 °C</td></tr>
+                <tr><td><b>73</b></td><td>2</td><td><b>Custom Out Range Begin</b></td><td>Float. The value at which the output is 4 mA.</td></tr>
+                <tr><td><b>75</b></td><td>2</td><td><b>Custom Out Range End</b></td><td>Float. The value at which the output is 20 mA.</td></tr>
+                <tr><td>81</td><td>2</td><td>Calibration Zero</td><td>Reserved</td></tr>
+                <tr><td>83</td><td>2</td><td>Calibration Span</td><td>Reserved</td></tr>
+                <tr><td><b>250</b></td><td>1</td><td><b>Output Routing</b></td><td>0 manual output, 1 automatic output</td></tr>
+                <tr><td><b>251</b></td><td>1</td><td><b>Manual Output Value</b></td><td>[µA]. Updates without resetting the instrument.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note info">
+            <div class="tag">Two that get confused</div>
+            <h4>Register 251 is what you asked for; register 24 is what is happening</h4>
+            <p>Holding register <b>251</b> holds the value set for the <a href="ma-output/manual-output.html">manual output</a>. Float input register <b>24</b> holds the current the instrument is <b>actually</b> generating, whether it is in automatic or manual mode. Reading 251 to check the loop tells you nothing.</p>
+          </div>
+          <p>Custom range values in registers 73 and 75 are only used for the conversion once <b>Custom</b> has been selected in register 11. Setting the values does not activate them.</p>
+        </section>
+
+        <section id="exceptions">
+          <h2>Exceptions</h2>
+          <p>The instrument replies with an exception when asked for a function code it does not support, an address that does not exist, or illegal data such as more than 16 registers in one request.</p>
+          <p>An exception causes no blocking or abnormal behaviour, on the OxyTrend or on any other unit on the network. It simply tells the master the request was malformed.</p>
+          <p class="fine">Example. Request <code>02 04 00 28 00 20 71 E9</code> asks unit 2 for 32 consecutive input registers from register 40. Thirty-two is above the limit of 16, so the reply is <code>02 84 03 F3 01</code>: function <code>0x04</code> with the high bit set, exception type <code>03</code>, Illegal Data Value.</p>
+        </section>
+
+        <section id="configurator">
+          <h2>The full set</h2>
+          <p>Access to the complete register set, including the linearisation table, the unit ID and the customisation strings, is through the <b>ADEV Configurator</b> software. Those are multi-register reads that are not expected to be done in the field.</p>
+        </section>
+        <div class="seq">
+          <a href="digital-inputs.html"><div class="d">Previous</div><div class="t">Digital inputs</div></a>
+          <a href="faq.html"><div class="d">Next</div><div class="t">Common questions</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — gas analysis instrumentation</span>
+    <span>Technical support: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Based on user manual mnOxyTrend rel. 2.4. These pages do not replace the official manual.</span>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

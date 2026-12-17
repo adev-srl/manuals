@@ -72,6 +72,26 @@
             <p>Below 4 mA the output is held at a fixed <b>3.6 mA</b>. Above 20 mA it is held at a fixed <b>21 mA</b>. Both values sit outside the 4-20 mA measuring band, which is the whole idea.</p>
           </div>
           <p>Leave it there unless the receiving system genuinely cannot accept a current outside 4-20 mA. If you do change it, make sure whoever maintains the control system knows, because an out-of-range condition will then be invisible to them.</p>
+          <p>Leave it there unless the receiving system genuinely cannot accept a current outside 4-20 mA. If you do change it, make sure whoever maintains the control system knows, because an out-of-range condition will then be invisible to them.</p>
+        </section>
+
+        <section id="options">
+          <h2>All five options</h2>
+          <p class="lede">The percentage options offset the output by that percentage of the endpoint, symmetrically. NAMUR NE43 is not symmetrical.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Option</th><th>Below range</th><th>Above range</th><th>ModBus value</th></tr></thead>
+              <tbody>
+                <tr><td>None</td><td>stays at 4 mA</td><td>stays at 20 mA</td><td>1</td></tr>
+                <tr><td>5%</td><td>3.8 mA</td><td>21 mA</td><td>2</td></tr>
+                <tr><td>10%</td><td>3.6 mA</td><td>22 mA</td><td>3</td></tr>
+                <tr><td>15%</td><td>3.4 mA</td><td>23 mA</td><td>4</td></tr>
+                <tr><td><b>NAMUR NE43</b> <span style="color:#6b7280">factory</span></td><td><b>3.6 mA</b></td><td><b>21 mA</b></td><td>5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Pick a percentage option only if the control system needs a specific fault current it can recognise. If the input card clamps or alarms above 21 mA, the 10% and 15% options will trip it on every over-range.</p>
+          <p>Holding register <b>14</b> carries the option; holding register <b>15</b> carries an error signalling delay in units of 10 ms. See the <a href="../modbus-registers.html">register map</a>.</p>
         </section>
 
         <section id="how">

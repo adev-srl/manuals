@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital inputs — OxyTrend — ADEV</title>
+<meta name="description" content="Selecting the ADEV OxyTrend measuring range remotely through the four digital inputs on the 8RO4DI module.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="Digital inputs — OxyTrend — ADEV">
+<meta property="og:description" content="Selecting the ADEV OxyTrend measuring range remotely through the four digital inputs on the 8RO4DI module.">
+<meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root=".." data-page="oxytrend/digital-inputs.html">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../">Products</a><i>/</i><a href="./">OxyTrend</a><i>/</i>Digital inputs</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Reference</div>
+        <h1>Digital inputs</h1>
+        <p>Four inputs on the external module that let a PLC switch the measuring range remotely. Useful on a process that moves between trace and percent, and it has three behaviours worth knowing before you rely on it.</p>
+      </div>
+
+      <main>
+        <section id="what">
+          <h2>What they do</h2>
+          <p>The external 8RO4DI module carries <b>4 digital inputs</b> alongside its eight relays. They allow the customer supervision system, a PLC or anything else, to select <b>four measuring ranges remotely</b>.</p>
+          <p>You choose which four, assigning each one to an input from the alarm menu.</p>
+        </section>
+
+        <section id="config">
+          <h2>Assigning the ranges</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Settings</b>, then <b>Alarms</b>.</li>
+            <li>Scroll to <b>Inputs</b>, on page <b>2/2</b> of the menu, and press <kbd>RIGHT</kbd>.</li>
+            <li>Choose the input to configure with <kbd>UP</kbd> and <kbd>DOWN</kbd>, press <kbd>RIGHT</kbd>.</li>
+            <li>The entry turns blue. Assign the range by selecting its code with <kbd>UP</kbd> and <kbd>DOWN</kbd>.</li>
+          </ol>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Input</th><th>Example assignment</th></tr></thead>
+              <tbody>
+                <tr><td>Digital input #1</td><td>R02, 0-20 ppm</td></tr>
+                <tr><td>Digital input #2</td><td>R06, 0-500 ppm</td></tr>
+                <tr><td>Digital input #3</td><td>R07, 0-1000 ppm</td></tr>
+                <tr><td>Digital input #4</td><td>disabled</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The full list of range codes is on the <a href="ma-output/output-range.html">mA Output Range</a> page.</p>
+        </section>
+
+        <section id="driving">
+          <h2>Driving them</h2>
+          <p>Once configured, apply <b>5 to 30 VDC</b> to the input you want and the analog output is scaled to the corresponding measuring range.</p>
+          <p>Which input is active is shown as a sequence such as <code>0001</code>, where the <code>1</code> marks the active input. In the example above that corresponds to input #1, so range R02.</p>
+          <p>With <b>no voltage on any input</b>, the range is whichever was set manually, or the factory default.</p>
+        </section>
+
+        <section id="rules">
+          <h2>Three rules that decide what actually happens</h2>
+          <div class="grid c3">
+            <div class="card">
+              <div class="n">01</div>
+              <h3>AutoRange wins by ignoring them</h3>
+              <p>If the instrument is set to <b>AutoRange</b>, the digital inputs do <b>not</b> change the range, even with voltage applied. Nothing is reported; the inputs simply have no effect.</p>
+            </div>
+            <div class="card">
+              <div class="n">02</div>
+              <h3>Remote beats local</h3>
+              <p>A range change commanded from a digital input <b>overrides</b> the setting made by hand at the display. Someone standing at the instrument can select a range and watch it be overruled.</p>
+            </div>
+            <div class="card">
+              <div class="n">03</div>
+              <h3>Two inputs at once, highest wins</h3>
+              <p>If voltage reaches more than one input at the same time, by mistake or otherwise, the <b>highest</b> of the selected ranges prevails.</p>
+            </div>
+          </div>
+          <div class="note crit">
+            <div class="tag">Worth checking first</div>
+            <h4>A range that will not stay put is usually one of these</h4>
+            <p>When a customer reports that the range keeps reverting, or that changing it at the display does nothing, check whether a digital input is energised and whether the instrument is in AutoRange, before suspecting the instrument.</p>
+          </div>
+        </section>
+
+        <section id="pairing">
+          <h2>Pair them with a range relay</h2>
+          <p>Switching the range changes what the 4-20 mA signal means. If the PLC is commanding the change it already knows, but anything else reading the loop does not.</p>
+          <p>Assign a <a href="relays.html">range contact relay</a> to each range in use, so the scaling is signalled back rather than assumed.</p>
+        </section>
+        <div class="seq">
+          <a href="relays.html"><div class="d">Previous</div><div class="t">Relay outputs</div></a>
+          <a href="modbus-registers.html"><div class="d">Next</div><div class="t">ModBus register map</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — gas analysis instrumentation</span>
+    <span>Technical support: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Based on user manual mnOxyTrend rel. 2.4. These pages do not replace the official manual.</span>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

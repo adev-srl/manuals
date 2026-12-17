@@ -1,0 +1,24 @@
+TITLE=ADEV OxyTrend  -  Alarms
+
+measure | ticks=0 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | d=150 | cap=Setting a high concentration alarm at 200 ppm.
+measure | ticks=1 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | key=DOWN | d=55 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+measure | ticks=2 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | key=LEFT | d=55 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+measure | ticks=3 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | key=RIGHT | d=55 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=3 | key=RIGHT | d=80 | cap=Open Settings, then Alarms.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=0 | key=RIGHT | d=80 | cap=Open Settings, then Alarms.
+list | title=ALARMS | tr=1/2 | rows=Alarm 1:OFF;Alarm 2:OFF;Alarm 3:OFF;Alarm 4:OFF;Alarm 5:OFF | cur=0 | arrows=down | d=180 | cap=Eight alarms over two screens. OFF here means the event has not occurred, or the alarm is not assigned to anything.
+list | title=ALARMS | tr=1/2 | rows=Alarm 1:OFF;Alarm 2:OFF;Alarm 3:OFF;Alarm 4:OFF;Alarm 5:OFF | cur=1 | key=DOWN | arrows=down | d=70 | cap=Pick alarm 2 and press RIGHT.
+list | title=ALARMS | tr=1/2 | rows=Alarm 1:OFF;Alarm 2:OFF;Alarm 3:OFF;Alarm 4:OFF;Alarm 5:OFF | cur=1 | key=RIGHT | arrows=down | d=70 | cap=Pick alarm 2 and press RIGHT.
+list | title=ALARM 2 | rows=Type:Disabled;Threshold:---;Hysteresis:5%;Attack:0;Release:10 | cur=0 | d=140 | cap=Four parameters. Press RIGHT on Type to start editing it.
+list | title=ALARM 2 | rows=Type:Disabled;Threshold:---;Hysteresis:5%;Attack:0;Release:10 | cur=0 | edit=0 | key=RIGHT | d=90 | cap=The label turns blue. Now UP and DOWN change the value.
+list | title=ALARM 2 | rows=Type:StsERR;Threshold:---;Hysteresis:5%;Attack:0;Release:10 | cur=0 | edit=0 | key=UP | d=55 | cap=The label turns blue. Now UP and DOWN change the value.
+list | title=ALARM 2 | rows=Type:LOW;Threshold:---;Hysteresis:5%;Attack:0;Release:10 | cur=0 | edit=0 | key=UP | d=55 | cap=The label turns blue. Now UP and DOWN change the value.
+list | title=ALARM 2 | rows=Type:HIGH;Threshold:0.000ppm;Hysteresis:5%;Attack:0;Release:10 | cur=0 | edit=0 | key=UP | d=120 | cap=HIGH and LOW are the only two types that also show on the display.
+list | title=ALARM 2 | rows=Type:HIGH;Threshold:0.000ppm;Hysteresis:5%;Attack:0;Release:10 | cur=0 | key=RIGHT | d=70 | cap=Press RIGHT again to release the field, then move down to Threshold.
+list | title=ALARM 2 | rows=Type:HIGH;Threshold:0.000ppm;Hysteresis:5%;Attack:0;Release:10 | cur=1 | key=DOWN | d=70 | cap=Press RIGHT again to release the field, then move down to Threshold.
+list | title=ALARM 2 | rows=Type:HIGH;Threshold:0.000ppm;Hysteresis:5%;Attack:0;Release:10 | cur=1 | edit=1 | key=RIGHT | d=70 | cap=Set the threshold to 200 ppm. The unit comes from the Display menu, it is not set here.
+list | title=ALARM 2 | rows=Type:HIGH;Threshold:63.400ppm;Hysteresis:5%;Attack:0;Release:10 | cur=1 | edit=1 | key=UP | d=50 | cap=Set the threshold to 200 ppm. The unit comes from the Display menu, it is not set here.
+list | title=ALARM 2 | rows=Type:HIGH;Threshold:181.200ppm;Hysteresis:5%;Attack:0;Release:10 | cur=1 | edit=1 | key=UP | d=50 | cap=Set the threshold to 200 ppm. The unit comes from the Display menu, it is not set here.
+list | title=ALARM 2 | rows=Type:HIGH;Threshold:200.000ppm;Hysteresis:5%;Attack:0;Release:10 | cur=1 | edit=1 | key=UP | d=130 | cap=Set the threshold to 200 ppm. The unit comes from the Display menu, it is not set here.
+list | title=ALARM 2 | rows=Type:HIGH;Threshold:200.000ppm;Hysteresis:5%;Attack:0;Release:10 | cur=1 | key=RIGHT | d=110 | cap=RIGHT releases the field. LEFT returns to the alarm list.
+list | title=ALARMS | tr=1/2 | rows=Alarm 1:OFF;Alarm 2:OFF;Alarm 3:OFF;Alarm 4:OFF;Alarm 5:OFF | cur=1 | key=LEFT | arrows=down | d=180 | cap=Alarm 2 reads OFF while oxygen stays below 200 ppm, and switches to ON above it.

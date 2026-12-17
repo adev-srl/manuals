@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ModBUS — OxyTrend — ADEV</title>
-<meta name="description" content="Serial address, speed and parity for RS485 ModBus RTU.">
+<meta name="description" content="Setting the ADEV OxyTrend RS485 interface to Off, Slave or Master, and what each mode is for.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ADEV instruction manuals">
 <meta property="og:title" content="ModBUS — OxyTrend — ADEV">
-<meta property="og:description" content="Serial address, speed and parity for RS485 ModBus RTU.">
+<meta property="og:description" content="Setting the ADEV OxyTrend RS485 interface to Off, Slave or Master, and what each mode is for.">
 <meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/settings/">Settings</a><i>/</i>ModBUS</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Settings</a><i>/</i>ModBUS</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -42,19 +42,88 @@
       <div class="hero">
         <div class="eyebrow">Settings</div>
         <h1>ModBUS</h1>
-        <p>Serial address, speed and parity for RS485 ModBus RTU.</p>
+        <p>Three settings, and picking the wrong one is a common reason an instrument will not answer a control system. Master does not mean what most people assume.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version, with a short animation of the instrument, as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
-          </div>
-          <p><a href="../../oxytrend/settings/">Back to Settings</a></p>
+        <section id="watch">
+          <h2>Watch it first</h2>
+          <figure class="clip">
+            <img src="../../assets/media/oxytrend-settings-modbus.gif"
+                 alt="Animation showing the ModBUS menu on the OxyTrend being set from Off to Slave."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Setting the interface to Slave.</b> Display and menus reproduced from user manual mnOxyTrend rel. 2.4, section 6.8.4.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../assets/media/oxytrend-settings-modbus.gif" download>Download this animation</a> to attach it to an email.</p>
         </section>
+
+        <section id="modes">
+          <h2>The three modes</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Mode</th><th>What it is for</th></tr></thead>
+              <tbody>
+                <tr><td><b>ModBUS Off</b></td><td>Leave it here if no remote unit is connected. Factory setting on an instrument supplied without an external I/O board.</td></tr>
+                <tr><td><b>ModBUS Slave</b></td><td>Select this when a master device is connected, so it can read the instrument registers. This is what a PLC or SCADA needs.</td></tr>
+                <tr><td><b>ModBUS Master</b></td><td>Exists <b>only</b> to drive an ADEV external I/O board. Factory setting when the instrument was supplied with one.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note crit">
+            <div class="tag">Common mistake</div>
+            <h4>Master is not the setting for a control system</h4>
+            <p>The word invites the wrong guess. If a customer wants their PLC to read the instrument, the instrument is the <b>Slave</b>. Master is for ADEV I/O boards and nothing else, and an instrument left in Master will not answer their master.</p>
+            <p>Equally, an instrument supplied <b>with</b> an I/O board is in Master so it can drive it. Switching it to Slave stops the relays working.</p>
+          </div>
+        </section>
+
+        <section id="how">
+          <h2>Setting it</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Settings</b>, then <b>ModBUS</b>.</li>
+            <li>Choose with <kbd>UP</kbd> and <kbd>DOWN</kbd>, confirm with <kbd>RIGHT</kbd>. The asterisk <code>*</code> marks the mode in force.</li>
+          </ol>
+        </section>
+
+        <section id="params">
+          <h2>Line settings</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th></th><th>As Slave (factory)</th><th>As Master, driving an ADEV I/O board</th></tr></thead>
+              <tbody>
+                <tr><td>Baud rate</td><td>38400</td><td>38400</td></tr>
+                <tr><td>Parity</td><td>None</td><td>None</td></tr>
+                <tr><td>Address</td><td>1</td><td>the board must be set to <b>20</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Baud rate and parity are changed through holding register <b>1</b>, the address through holding register <b>2</b>. Both take effect <b>after the instrument is reset</b>. The full table of rate and parity codes is on the <a href="../modbus-registers.html">register map</a> page.</p>
+          <p>On a network every instrument must share the same baud rate and parity, each must have a different address, and there must be exactly one master.</p>
+        </section>
+
+        <section id="wiring">
+          <h2>The physical line</h2>
+          <p>Half duplex RS485 on terminal block <code>J70</code>: <code>D+</code>, <code>D&minus;</code> and <code>Sh</code> for the shield. Up to 256 nodes, isolation 1.5 kVAC.</p>
+          <p>A termination resistor is normally not needed. Over about 5 metres the line may need one: 120 Ω, matching the characteristic impedance, fitted in parallel across the terminals of the <b>last</b> unit on the line. If the cable is not impedance controlled, termination matters less; try without it first.</p>
+          <p>Wiring detail is on the <a href="../wiring.html">electrical connections</a> page, with a drawing on the <a href="../diagrams.html">wiring diagrams</a> page.</p>
+        </section>
+
+        <section id="trouble">
+          <h2>When it will not communicate</h2>
+          <ol class="steps">
+            <li>Check this menu reads <b>Slave</b>, not Off and not Master.</li>
+            <li>Check the baud rate, parity and address match what the master is using. Remember a change needs a reset.</li>
+            <li>Check <code>D+</code> and <code>D&minus;</code> are not swapped, and that the shield is earthed at one end only.</li>
+            <li>Look for the <b>RS</b> symbol on the measurement page, which indicates a serial communication problem.</li>
+            <li>Input register <b>3</b> carries a bit error rate counter, which is a direct measure of line quality.</li>
+          </ol>
+        </section>
+        <div class="seq">
+          <a href="damping.html"><div class="d">Previous</div><div class="t">Damping</div></a>
+          <a href="./"><div class="d">Next</div><div class="t">Settings</div></a>
+        </div>
+
       </main>
     </div>
   </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostic — OxyTrend — ADEV</title>
-<meta name="description" content="The page to photograph before calling support: cell current, temperature and output in microamps.">
+<meta name="description" content="The ADEV OxyTrend diagnostic dashboard, what each value means and what a healthy instrument looks like.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ADEV instruction manuals">
 <meta property="og:title" content="Diagnostic — OxyTrend — ADEV">
-<meta property="og:description" content="The page to photograph before calling support: cell current, temperature and output in microamps.">
+<meta property="og:description" content="The ADEV OxyTrend diagnostic dashboard, what each value means and what a healthy instrument looks like.">
 <meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/service/">Service</a><i>/</i>Diagnostic</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Service</a><i>/</i>Diagnostic</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -42,19 +42,79 @@
       <div class="hero">
         <div class="eyebrow">Service</div>
         <h1>Diagnostic</h1>
-        <p>The page to photograph before calling support: cell current, temperature and output in microamps.</p>
+        <p>A read-only dashboard. Nothing here can be changed, and almost every remote fault diagnosis starts with a photograph of these two screens.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version, with a short animation of the instrument, as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
-          </div>
-          <p><a href="../../oxytrend/service/">Back to Service</a></p>
+        <section id="watch">
+          <h2>Watch it first</h2>
+          <figure class="clip">
+            <img src="../../assets/media/oxytrend-service-diagnostic.gif"
+                 alt="Animation showing the two Diagnostic screens on the OxyTrend."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>The diagnostic dashboard.</b> Display and menus reproduced from user manual mnOxyTrend rel. 2.4, section 6.9.1.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../assets/media/oxytrend-service-diagnostic.gif" download>Download this animation</a> to attach it to an email.</p>
         </section>
+
+        <section id="values">
+          <h2>What each line means</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Entry</th><th>Meaning</th><th>What good looks like</th></tr></thead>
+              <tbody>
+                <tr><td><b>O2 µA</b></td><td>Raw current out of the cell, with no normalisation applied.</td><td>ppm cells 285 to 590 µA; percent cells 28 to 74 µA. Below the band means an exhausted or poisoned cell.</td></tr>
+                <tr><td><b>Out µA</b></td><td>The current actually in the loop, in microamps.</td><td>4000 to 20000. Compare it with what the control system reports.</td></tr>
+                <tr><td>Out ppm</td><td>The oxygen reading. The same figure as the measurement page.</td><td></td></tr>
+                <tr><td>Temp</td><td>The temperature. The same figure as the measurement page.</td><td>Compare with an independent thermometer if you suspect compensation.</td></tr>
+                <tr><td><b>Temp res. ohm</b></td><td>Resistance of the compensation thermistor in the cell holder.</td><td>About 10 kΩ at 25 °C for the 10k type, 16 kΩ for the 16k type. An open or shorted reading condemns the thermistor or its connection.</td></tr>
+                <tr><td>Gain</td><td>Gain factor.</td><td></td></tr>
+                <tr><td><b>O2 Sensor</b></td><td>The cell type the instrument <b>believes</b> is fitted.</td><td>Must match the cell actually installed. See <a href="sensor-type.html">Sensor Type</a>.</td></tr>
+                <tr><td><b>Supply Voltage</b></td><td>Supply voltage currently applied.</td><td>16.5 to 30 VDC. Outside that, the <b>P</b> alarm lights.</td></tr>
+                <tr><td>ModBUS Link</td><td>The current ModBus setting.</td><td>Off, Slave or Master. See <a href="../settings/modbus.html">ModBUS</a>.</td></tr>
+                <tr><td><b>CALIB State</b></td><td>Whether the last zero and span calibrations succeeded.</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note info">
+            <div class="tag">Read the asterisks</div>
+            <h4>An asterisk beside a value marks an abnormal condition</h4>
+            <p>The instrument flags its own out-of-range values here. When a customer sends a photograph, look for them first.</p>
+          </div>
+        </section>
+
+        <section id="using">
+          <h2>Using it to separate causes</h2>
+          <p class="lede">Three readings on this page split most complaints into different problems.</p>
+          <div class="grid c3">
+            <div class="card">
+              <div class="n">01</div>
+              <h3>Reading looks wrong</h3>
+              <p>Check <b>O2 µA</b> against the band for the cell type. In band points away from the cell; below it points at the cell.</p>
+            </div>
+            <div class="card">
+              <div class="n">02</div>
+              <h3>Control system disagrees</h3>
+              <p>Compare <b>Out µA</b> with the current the control system reports. Agreement moves the problem into their scaling; disagreement into the loop.</p>
+            </div>
+            <div class="card">
+              <div class="n">03</div>
+              <h3>Reading drifts with time of day</h3>
+              <p>Check <b>Temp</b> and <b>Temp res. ohm</b> against an independent thermometer. A false temperature produces a false oxygen reading and nothing else.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="ask">
+          <h2>What to ask a customer for</h2>
+          <p>Before diagnosing anything remotely, ask for photographs of <b>both</b> diagnostic screens, taken at the time the fault is present. If the complaint varies with time of day or load, ask for both screens at each condition.</p>
+          <p>Add the serial number from <a href="hw-info.html">HW Info</a> and the instrument certificate, which records the range set at the factory.</p>
+        </section>
+        <div class="seq">
+          <a href="./"><div class="d">Previous</div><div class="t">Service</div></a>
+          <a href="sensor-type.html"><div class="d">Next</div><div class="t">Sensor Type</div></a>
+        </div>
+
       </main>
     </div>
   </div>
