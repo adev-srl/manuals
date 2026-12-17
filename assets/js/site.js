@@ -20,10 +20,10 @@ var NAV = {
     },
     {
       title: 'Display', path: 'oxytrend/display/', items: [
-        { title: 'Display Mode',      path: 'oxytrend/display/mode.html',     ready: false, clip: false },
-        { title: 'O2 Range Display',  path: 'oxytrend/display/range.html',    ready: false, clip: true  },
-        { title: 'Temp. Meas. Unit',  path: 'oxytrend/display/temp.html',     ready: false, clip: false },
-        { title: 'Adjust Contrast',   path: 'oxytrend/display/contrast.html', ready: false, clip: false }
+        { title: 'Display Mode',      path: 'oxytrend/display/mode.html',     ready: true , clip: false },
+        { title: 'O2 Range Display',  path: 'oxytrend/display/range.html',    ready: true , clip: true  },
+        { title: 'Temp. Meas. Unit',  path: 'oxytrend/display/temp.html',     ready: true , clip: false },
+        { title: 'Adjust Contrast',   path: 'oxytrend/display/contrast.html', ready: true , clip: false }
       ]
     },
     {

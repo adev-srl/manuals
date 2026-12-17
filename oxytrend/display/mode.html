@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Display Mode — OxyTrend — ADEV</title>
-<meta name="description" content="Choosing what the measurement page shows.">
+<meta name="description" content="Choosing between the numeric reading and the trend graph on the ADEV OxyTrend display.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ADEV instruction manuals">
 <meta property="og:title" content="Display Mode — OxyTrend — ADEV">
-<meta property="og:description" content="Choosing what the measurement page shows.">
+<meta property="og:description" content="Choosing between the numeric reading and the trend graph on the ADEV OxyTrend display.">
 <meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/display/">Display</a><i>/</i>Display Mode</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Display</a><i>/</i>Display Mode</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -42,19 +42,53 @@
       <div class="hero">
         <div class="eyebrow">Display</div>
         <h1>Display Mode</h1>
-        <p>Choosing what the measurement page shows.</p>
+        <p>Whether the measurement page shows a number or a graph over time. The graph is the only way to catch something the number hides.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
+        <section id="options">
+          <h2>The two ways of reading</h2>
+          <div class="grid c2">
+            <div class="card">
+              <div class="n">FACTORY SETTING</div>
+              <h3>Value</h3>
+              <p>The concentration as a large figure, with the temperature top left and the active range along the bottom. What you want on a stable process.</p>
+            </div>
+            <div class="card">
+              <div class="n">TREND</div>
+              <h3>Graph over time</h3>
+              <p>The reading plotted against time. The vertical axis is the full scale currently selected; the horizontal axis is a period you choose from the preset ones.</p>
+            </div>
           </div>
-          <p><a href="../../oxytrend/display/">Back to Display</a></p>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Display</b>, then <b>Display Mode</b>.</li>
+            <li>Pick with <kbd>UP</kbd> and <kbd>DOWN</kbd>, confirm with <kbd>RIGHT</kbd>. The asterisk <code>*</code> marks the mode in force.</li>
+          </ol>
         </section>
+
+        <section id="trend">
+          <h2>How the trend behaves</h2>
+          <p>The vertical axis follows the full scale set in <a href="../ma-output/output-range.html">mA Output Range</a>, so changing the range changes the shape of the graph.</p>
+          <p>When the selected period runs out, the plot <b>starts again from the left and overwrites the previous trace</b>. It is a rolling window, not a recorder: nothing is stored and nothing can be read back later. For a permanent record, log the 4-20 mA output or the ModBus registers in the control system.</p>
+          <div class="note info">
+            <div class="tag">When it earns its place</div>
+            <h4>A peak that the numeric display cannot show you</h4>
+            <p>A short oxygen excursion, the kind that comes from a valve operation or a bottle change, is over before anyone reads the number. On the trend it leaves a visible spike.</p>
+            <p>If a customer reports readings that are fine whenever anybody looks, put the instrument in trend mode and come back later.</p>
+          </div>
+        </section>
+
+        <section id="output">
+          <h2>It does not touch the output</h2>
+          <p>Display Mode changes nothing but the screen. The 4-20 mA output and the ModBus values are unaffected.</p>
+        </section>
+
+        <div class="seq">
+          <a href="./"><div class="d">Previous</div><div class="t">Display</div></a>
+          <a href="range.html"><div class="d">Next</div><div class="t">O2 Range Display</div></a>
+        </div>
+
       </main>
     </div>
   </div>

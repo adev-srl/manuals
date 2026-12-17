@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adjust Contrast — OxyTrend — ADEV</title>
-<meta name="description" content="Correcting a display that has become hard to read, often after a large temperature change.">
+<meta name="description" content="Correcting an ADEV OxyTrend display that has become hard to read, and the limits deliberately built into the adjustment.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ADEV instruction manuals">
 <meta property="og:title" content="Adjust Contrast — OxyTrend — ADEV">
-<meta property="og:description" content="Correcting a display that has become hard to read, often after a large temperature change.">
+<meta property="og:description" content="Correcting an ADEV OxyTrend display that has become hard to read, and the limits deliberately built into the adjustment.">
 <meta property="og:image" content="https://adev-srl.github.io/manuals/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/display/">Display</a><i>/</i>Adjust Contrast</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Display</a><i>/</i>Adjust Contrast</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -42,19 +42,60 @@
       <div class="hero">
         <div class="eyebrow">Display</div>
         <h1>Adjust Contrast</h1>
-        <p>Correcting a display that has become hard to read, often after a large temperature change.</p>
+        <p>For a screen gone faint or washed out, usually after a large change in ambient temperature. Adjust it gently: this is the one setting that can leave you unable to read the menu you are standing in.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
+        <section id="how">
+          <h2>Adjusting it</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Display</b>, then <b>Adjust Contrast</b>.</li>
+            <li><kbd>UP</kbd> and <kbd>DOWN</kbd> move the bar and the screen responds as you go. Confirm with <kbd>RIGHT</kbd>, or leave it alone with <kbd>LEFT</kbd>.</li>
+          </ol>
+          <div class="note crit">
+            <div class="tag">Go slowly</div>
+            <h4>Move it a little at a time, and do not confirm by accident</h4>
+            <p>The adjustment can be taken all the way to 100%, and at that end the display is close to unreadable. Confirming there leaves you trying to navigate a menu you cannot see.</p>
+            <p>Change it in small steps, look at the result, and only then press <kbd>RIGHT</kbd>.</p>
           </div>
-          <p><a href="../../oxytrend/display/">Back to Display</a></p>
         </section>
+
+        <section id="limits">
+          <h2>The limits</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Setting</th><th>Behaviour</th></tr></thead>
+              <tbody>
+                <tr><td>Factory</td><td>About 50% of the bar, which suits most installations.</td></tr>
+                <tr><td>Lower limit</td><td>The bar will not go below <b>25%</b>. This floor exists on purpose, so the display cannot be turned off entirely.</td></tr>
+                <tr><td>Upper limit</td><td>100% is allowed, but the display is nearly unreadable there.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="whenfaint">
+          <h2>Before you reach for this setting</h2>
+          <p>A display that has gone hard to read is often not a contrast problem.</p>
+          <ul>
+            <li><b>Large ambient temperature change.</b> Liquid crystal contrast shifts with temperature; this is the case the setting is for.</li>
+            <li><b>A display going dark or blank</b> rather than faint points at the supply or the display assembly, not the contrast. Check the loop voltage at the terminals first: the instrument needs 16.5 to 30 VDC.</li>
+            <li><b>Condensation on the inside of the window</b> looks like a failing display and is a sealing problem. Check the cover O-ring.</li>
+          </ul>
+          <p>If the contrast has to be reset repeatedly on the same unit, that is worth reporting rather than correcting each time.</p>
+        </section>
+
+        <section id="modbus">
+          <h2>Over ModBus</h2>
+          <p>Holding register <b>7</b> carries the display contrast, valid range 8 to 24, factory value 15. Useful for restoring a unit whose display has been left unreadable, without opening anything.</p>
+        </section>
+
+        <div class="seq">
+          <a href="temp.html"><div class="d">Previous</div><div class="t">Temp. Meas. Unit</div></a>
+          <a href="./"><div class="d">Next</div><div class="t">Display</div></a>
+        </div>
+
       </main>
     </div>
   </div>
