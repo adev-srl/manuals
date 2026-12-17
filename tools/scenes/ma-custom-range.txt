@@ -1,0 +1,38 @@
+TITLE=ADEV OxyTrend  -  Setting a 0-5 ppm custom range
+
+measure | ticks=0 | val=2.187 | range=0-100ppm | pct=2 | d=160 | cap=The bottom line shows the range tied to the 4-20 mA output. Here it is 0-100 ppm, far too wide for a 0-5 ppm process.
+measure | ticks=1 | val=2.187 | range=0-100ppm | pct=2 | key=DOWN | d=60 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+measure | ticks=2 | val=2.187 | range=0-100ppm | pct=2 | key=LEFT | d=60 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+measure | ticks=3 | val=2.187 | range=0-100ppm | pct=2 | key=RIGHT | d=60 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=0 | d=70 | cap=Move down to mA output and press RIGHT.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=1 | key=DOWN | d=50 | cap=Move down to mA output and press RIGHT.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | key=DOWN | d=70 | cap=Move down to mA output and press RIGHT.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | key=RIGHT | d=70 | cap=Move down to mA output and press RIGHT.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | d=70 | cap=Open Custom Range, the third entry.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=1 | key=DOWN | d=50 | cap=Open Custom Range, the third entry.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=2 | key=DOWN | d=70 | cap=Open Custom Range, the third entry.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=2 | key=RIGHT | d=70 | cap=Open Custom Range, the third entry.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:0.00;;Meas. unit:ppm | cur=0 | d=150 | cap=Two values to set. Range BEGIN is the concentration that gives 4 mA, Range END the one that gives 20 mA.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:0.00;;Meas. unit:ppm | cur=1 | key=DOWN | d=70 | cap=Range BEGIN stays at zero. Move to Range END and press RIGHT to edit it.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:0.00;;Meas. unit:ppm | cur=1 | key=RIGHT | d=70 | cap=Range BEGIN stays at zero. Move to Range END and press RIGHT to edit it.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:1.00;;Meas. unit:ppm | edit=1 | key=UP | d=45 | cap=The label is highlighted while the value is being edited. Hold UP to reach 5.00 ppm.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:2.00;;Meas. unit:ppm | edit=1 | key=UP | d=45 | cap=The label is highlighted while the value is being edited. Hold UP to reach 5.00 ppm.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:3.00;;Meas. unit:ppm | edit=1 | key=UP | d=45 | cap=The label is highlighted while the value is being edited. Hold UP to reach 5.00 ppm.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:4.00;;Meas. unit:ppm | edit=1 | key=UP | d=45 | cap=The label is highlighted while the value is being edited. Hold UP to reach 5.00 ppm.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:5.00;;Meas. unit:ppm | edit=1 | key=UP | d=140 | cap=The label is highlighted while the value is being edited. Hold UP to reach 5.00 ppm.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:5.00;;Meas. unit:ppm | cur=1 | key=RIGHT | d=80 | cap=RIGHT stores the value. The highlight clears.
+list | title=Custom Range | rows=Range BEGIN:0.00;Range END:5.00;;Meas. unit:ppm | cur=1 | key=LEFT | d=70 | cap=This is the step most people miss. Defining the range does not select it. Go back and choose it in mA Output Range.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=2 | d=60 | cap=This is the step most people miss. Defining the range does not select it. Go back and choose it in mA Output Range.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=1 | key=UP | d=50 | cap=Move up to mA Output Range and press RIGHT.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | key=UP | d=70 | cap=Move up to mA Output Range and press RIGHT.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | key=RIGHT | d=70 | cap=Move up to mA Output Range and press RIGHT.
+list | title=mA Output Range | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=3 | arrows=down | d=140 | cap=The list runs over four screens of five. The asterisk marks the range in use, today 0-100 ppm.
+list | title=mA Output Range | tr=2/4 | rows=0-500ppm:R06;0-1000ppm:R07;0-2000ppm:R08;0-5000ppm:R09;0-1%:R10 | cur=0 | arrows=both | key=DOWN | d=60 | cap=Hold DOWN to page through to the last screen.
+list | title=mA Output Range | tr=3/4 | rows=0-2%:R11;0-5%:R12;0-10%:R13;0-21%:R14;0-25%:R15 | cur=0 | arrows=both | key=DOWN | d=60 | cap=Hold DOWN to page through to the last screen.
+list | title=mA Output Range | tr=4/4 | rows=0-50%:R16;0-100%:R17;90-100%:R18;Custom:R19;AutoRange (user) | cur=0 | arrows=up | key=DOWN | d=120 | cap=Hold DOWN to page through to the last screen.
+list | title=mA Output Range | tr=4/4 | rows=0-50%:R16;0-100%:R17;90-100%:R18;Custom:R19;AutoRange (user) | cur=1 | arrows=up | key=DOWN | d=50 | cap=Custom R19 is the fourth row of the last screen.
+list | title=mA Output Range | tr=4/4 | rows=0-50%:R16;0-100%:R17;90-100%:R18;Custom:R19;AutoRange (user) | cur=2 | arrows=up | key=DOWN | d=50 | cap=Custom R19 is the fourth row of the last screen.
+list | title=mA Output Range | tr=4/4 | rows=0-50%:R16;0-100%:R17;90-100%:R18;Custom:R19;AutoRange (user) | cur=3 | arrows=up | key=DOWN | d=120 | cap=Custom R19 is the fourth row of the last screen.
+list | title=mA Output Range | tr=4/4 | rows=0-50%:R16;0-100%:R17;90-100%:R18;Custom:R19;AutoRange (user) | cur=3 | arrows=up | key=RIGHT | d=80 | cap=Press RIGHT. The asterisk moves onto Custom, and only now is the new range active.
+list | title=mA Output Range | tr=4/4 | rows=0-50%:R16;0-100%:R17;90-100%:R18;Custom:R19;AutoRange (user) | cur=3 | star=3 | arrows=up | d=190 | cap=Press RIGHT. The asterisk moves onto Custom, and only now is the new range active.
+measure | ticks=0 | val=2.187 | range=0-5ppm | pct=44 | d=230 | cap=Back on the measurement page the bottom line confirms the change. 4 mA is 0 ppm and 20 mA is 5 ppm.

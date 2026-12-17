@@ -1,0 +1,18 @@
+TITLE=ADEV OxyTrend  -  Zero Calibration
+
+measure | ticks=0 | val=0.032 | range=0-10ppm | pct=0.3 | d=170 | cap=Before you start: the sensor must have been purged with pure nitrogen for about 24 hours, and the reading must be stable and below 3 ppm.
+measure | ticks=1 | val=0.032 | range=0-10ppm | pct=0.3 | key=DOWN | d=60 | cap=From the measurement page press DOWN, LEFT, RIGHT. A tick appears for each key.
+measure | ticks=2 | val=0.032 | range=0-10ppm | pct=0.3 | key=LEFT | d=60 | cap=From the measurement page press DOWN, LEFT, RIGHT. A tick appears for each key.
+measure | ticks=3 | val=0.032 | range=0-10ppm | pct=0.3 | key=RIGHT | d=60 | cap=From the measurement page press DOWN, LEFT, RIGHT. A tick appears for each key.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=0 | d=110 | cap=Calibration is the first entry. Press RIGHT to open it.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=0 | key=RIGHT | d=70 | cap=Calibration is the first entry. Press RIGHT to open it.
+list | title=CALIBRATION | rows=Zero Calibration;Span Calibration;Sensor Life;Frozen Output in CAL | cur=0 | d=140 | cap=Four entries. Zero Calibration is the first. Press RIGHT.
+list | title=CALIBRATION | rows=Zero Calibration;Span Calibration;Sensor Life;Frozen Output in CAL | cur=0 | key=RIGHT | d=70 | cap=Four entries. Zero Calibration is the first. Press RIGHT.
+bigval | title=Zero Calibration | val=0.032 | unit=ppm | hint=Up/down to change | sl=< Return | sr=Set > | d=170 | cap=The current reading on zero gas. With pure nitrogen flowing it should already be very close to zero.
+bigval | title=Zero Calibration | val=0.024 | unit=ppm | hint=Up/down to change | sl=< Return | sr=Set > | key=DOWN | d=45 | cap=Hold DOWN to bring the value to zero. A single tap moves one digit, holding the key moves faster.
+bigval | title=Zero Calibration | val=0.016 | unit=ppm | hint=Up/down to change | sl=< Return | sr=Set > | key=DOWN | d=45 | cap=Hold DOWN to bring the value to zero. A single tap moves one digit, holding the key moves faster.
+bigval | title=Zero Calibration | val=0.008 | unit=ppm | hint=Up/down to change | sl=< Return | sr=Set > | key=DOWN | d=45 | cap=Hold DOWN to bring the value to zero. A single tap moves one digit, holding the key moves faster.
+bigval | title=Zero Calibration | val=0.000 | unit=ppm | hint=Up/down to change | sl=< Return | sr=Set > | key=DOWN | d=130 | cap=Hold DOWN to bring the value to zero. A single tap moves one digit, holding the key moves faster.
+bigval | title=Zero Calibration | val=0.000 | unit=ppm | hint=Up/down to change | sl=< Return | sr=Set > | key=RIGHT | d=70 | cap=RIGHT confirms. LEFT would leave the calibration unchanged.
+msg | title=Zero Calibration | msg=CALIBRATION;SAVED | d=210 | cap=The instrument accepts the correction. If the offset asked for is too large it answers CALIBRATION FAILED and keeps the previous calibration.
+list | title=CALIBRATION | rows=Zero Calibration;Span Calibration;Sensor Life;Frozen Output in CAL | cur=0 | d=140 | cap=Either way the instrument returns here. Zero calibration is done once, on a new sensor. Span calibration comes next.

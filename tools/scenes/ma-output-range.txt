@@ -1,0 +1,19 @@
+TITLE=ADEV OxyTrend  -  Selecting the mA output range
+
+measure | ticks=0 | val=2.187 | range=0-100ppm | pct=2 | d=170 | cap=The bottom line shows the range the 4-20 mA output is scaled on. Here 20 mA means 100 ppm.
+measure | ticks=1 | val=2.187 | range=0-100ppm | pct=2 | key=DOWN | d=60 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+measure | ticks=2 | val=2.187 | range=0-100ppm | pct=2 | key=LEFT | d=60 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+measure | ticks=3 | val=2.187 | range=0-100ppm | pct=2 | key=RIGHT | d=60 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | d=90 | cap=Open mA output, then mA Output Range.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | key=RIGHT | d=70 | cap=Open mA output, then mA Output Range.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | d=80 | cap=Open mA output, then mA Output Range.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | key=RIGHT | d=70 | cap=Open mA output, then mA Output Range.
+list | title=mA Output Range | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=3 | arrows=down | d=190 | cap=Five rows per screen, four screens. The asterisk marks the range in use, today 0-100 ppm on R04.
+list | title=mA Output Range | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=3 | arrows=down | key=DOWN | d=55 | cap=UP and DOWN move the cursor. Past the last row the list pages to the next screen.
+list | title=mA Output Range | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=1 | star=3 | arrows=down | key=DOWN | d=55 | cap=UP and DOWN move the cursor. Past the last row the list pages to the next screen.
+list | title=mA Output Range | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=3 | arrows=down | key=UP | d=140 | cap=For a process that never exceeds a few ppm, 0-10 ppm on R01 gives sixteen milliamps across the whole working span instead of a fraction of one.
+list | title=mA Output Range | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=3 | arrows=down | key=RIGHT | d=80 | cap=Press RIGHT. The asterisk moves onto the new range, and that is what makes it active.
+list | title=mA Output Range | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=0 | arrows=down | d=190 | cap=Press RIGHT. The asterisk moves onto the new range, and that is what makes it active.
+list | title=mA Output Range | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=0 | arrows=down | key=LEFT | d=70 | cap=LEFT twice returns to the measurement page.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | key=LEFT | d=70 | cap=LEFT twice returns to the measurement page.
+measure | ticks=0 | val=2.187 | range=0-10ppm | pct=22 | d=230 | cap=The bottom line confirms the change. Remember to rescale the PLC to the same end points, or every value on the HMI will be wrong.

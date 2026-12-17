@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting into the menu — OxyTrend — ADEV</title>
-<meta name="description" content="The DOWN - LEFT - RIGHT entry sequence, the optical keys, and how to move around without opening the housing.">
+<meta name="description" content="How to open the configuration menu of the ADEV OxyTrend oxygen transmitter through the glass, using the four optical keys.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../">Products</a><i>/</i><a href="../oxytrend/">OxyTrend</a><i>/</i><a href="../oxytrend/">Reference</a><i>/</i>Getting into the menu</div>
+      <div class="crumbs"><a href="../">Products</a><i>/</i><a href="./">OxyTrend</a><i>/</i>Getting into the menu</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -32,19 +32,82 @@
       <div class="hero">
         <div class="eyebrow">Getting started</div>
         <h1>Getting into the menu</h1>
-        <p>The DOWN - LEFT - RIGHT entry sequence, the optical keys, and how to move around without opening the housing.</p>
+        <p>Every setting on the OxyTrend is reached the same way, and the housing never has to be opened to do it. Start here before any other procedure.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version, with a short animation of the instrument, as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
-          </div>
-          <p><a href="../oxytrend/">Back to Reference</a></p>
+
+        <section id="watch">
+          <h2>Watch it first</h2>
+          <figure class="clip">
+            <img src="../assets/media/oxytrend-menu-access.gif"
+                 alt="Animation showing the DOWN, LEFT, RIGHT entry sequence on the OxyTrend, the three confirmation ticks, and how to move through the menu."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Opening the menu and moving around in it.</b> Display reproduced from user manual mnOxyTrend rel. 2.4, section 6.3.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../assets/media/oxytrend-menu-access.gif" download>Download this animation</a> to attach it to an email.</p>
         </section>
+
+        <section id="keys">
+          <h2>The four keys</h2>
+          <p>The keys are optical. They sit behind the glass and respond to a finger or to the supplied stylus held against the window, so the cover stays closed and the enclosure stays sealed. On an Ex-Proof unit this matters: nothing may be opened in a classified area with the instrument energised.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Key</th><th>In the menu</th><th>While editing a value</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>LEFT</kbd></td><td>Goes back one level. This is the escape key.</td><td>Leaves the value unchanged.</td></tr>
+                <tr><td><kbd>RIGHT</kbd></td><td>Opens the entry under the cursor. This is the enter key.</td><td>Confirms and stores the value.</td></tr>
+                <tr><td><kbd>UP</kbd></td><td>Moves the cursor up the list.</td><td>Raises the figure. Hold it to move faster.</td></tr>
+                <tr><td><kbd>DOWN</kbd></td><td>Moves the cursor down the list.</td><td>Lowers the figure. Hold it to move faster.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note info">
+            <div class="tag">Accessory</div>
+            <h4>The stylus is a supplied part, not an optional extra</h4>
+            <p>Part number <code>A46016</code>, stainless steel AISI 316. It gives a cleaner key press than a gloved finger, which is the usual reason the keys appear not to respond.</p>
+          </div>
+        </section>
+
+        <section id="sequence">
+          <h2>The entry sequence</h2>
+          <p class="lede">Three keys, in this order. The order is deliberate: it stops the menu being opened by accident.</p>
+          <p class="path">DOWN &nbsp;&rarr;&nbsp; LEFT &nbsp;&rarr;&nbsp; RIGHT</p>
+          <ol class="steps">
+            <li>With the measurement page showing, press <kbd>DOWN</kbd>. A small tick appears in the top left corner of the display.</li>
+            <li>Press <kbd>LEFT</kbd>. A second tick appears beside the first.</li>
+            <li>Press <kbd>RIGHT</kbd>. The third tick completes the sequence and the main menu opens.</li>
+          </ol>
+          <p>The ticks are the feedback that matters. If a tick does not appear, that key press was not registered: clean the glass over the keys and press again, holding contact for about a second. The sequence has to be completed without a long pause.</p>
+        </section>
+
+        <section id="mainmenu">
+          <h2>What you find there</h2>
+          <p class="lede">Five entries, the same five on every OxyTrend.</p>
+          <ul class="menu">
+            <li><a href="calibration/"><span class="nm">Calibration</span><span class="ds">Zero, span, sensor life, output behaviour during calibration.</span></a></li>
+            <li><a href="display/"><span class="nm">Display</span><span class="ds">What the screen shows. Does not affect the 4-20 mA output.</span></a></li>
+            <li><a href="ma-output/"><span class="nm">mA Output</span><span class="ds">Range, error behaviour, custom scale, manual and automatic output.</span></a></li>
+            <li><a href="settings/"><span class="nm">Settings</span><span class="ds">Alarms, language, damping, ModBUS.</span></a></li>
+            <li><a href="service/"><span class="nm">Service</span><span class="ds">Diagnostics, sensor type, forced output, factory defaults, revisions.</span></a></li>
+          </ul>
+        </section>
+
+        <section id="leaving">
+          <h2>Getting back out</h2>
+          <p>Press <kbd>LEFT</kbd> repeatedly. Each press climbs one level, and from the main menu it returns to the measurement page.</p>
+          <div class="note info">
+            <div class="tag">Timeout</div>
+            <h4>Ten minutes without a key press and it leaves on its own</h4>
+            <p>The instrument returns to the measurement page by itself after ten minutes of inactivity, so a menu left open does not stay open. Calibration is the exception: it is not interrupted by the timeout.</p>
+          </div>
+        </section>
+
+        <div class="seq">
+          <a href="./"><div class="d">Up</div><div class="t">OxyTrend</div></a>
+          <a href="calibration/"><div class="d">Next</div><div class="t">Calibration</div></a>
+        </div>
+
       </main>
     </div>
   </div>

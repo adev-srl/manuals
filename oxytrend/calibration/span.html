@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Span Calibration — OxyTrend — ADEV</title>
-<meta name="description" content="Setting the reading against a known span gas, and what to do when the instrument refuses the calibration.">
+<meta name="description" content="How to carry out a span calibration on the ADEV OxyTrend oxygen transmitter with a certified gas, and what to do when the instrument refuses it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/calibration/">Calibration</a><i>/</i>Span Calibration</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Calibration</a><i>/</i>Span Calibration</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -32,19 +32,81 @@
       <div class="hero">
         <div class="eyebrow">Calibration</div>
         <h1>Span Calibration</h1>
-        <p>Setting the reading against a known span gas, and what to do when the instrument refuses the calibration.</p>
+        <p>The routine one. You feed the cell a gas of known concentration and tell the instrument what that concentration is.</p>
       </div>
 
       <main>
-        <section>
+
+        <section id="before">
+          <h2>Before you start</h2>
+          <ul>
+            <li>Use a <b>certified gas</b> and work from the figure on the certificate, not from the nominal value printed on the cylinder shoulder.</li>
+            <li>Choose a concentration in the upper part of the range in use. The example below is 2000 ppm O<sub>2</sub> in nitrogen.</li>
+            <li>Let the flow settle and <b>wait for the reading to become stable</b> before entering the menu. A reading still climbing will be written in as the span point.</li>
+            <li>If a <a href="zero.html">zero calibration</a> is going to be done at all, it must be done <b>first</b>.</li>
+          </ul>
           <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version, with a short animation of the instrument, as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
+            <div class="tag">Recovery time</div>
+            <h4>A cell that has seen air needs time before it can be calibrated</h4>
+            <p>A ppm cell exposed to air for about a minute needs roughly <b>one hour of nitrogen purge</b> before it reads below 10 ppm again. Opening the line, changing a fitting or swapping a cylinder all count as exposure.</p>
           </div>
-          <p><a href="../../oxytrend/calibration/">Back to Calibration</a></p>
         </section>
+
+        <section id="watch">
+          <h2>The procedure</h2>
+          <figure class="clip">
+            <img src="../../assets/media/oxytrend-cal-span.gif"
+                 alt="Animation of a span calibration on the OxyTrend, setting the display to 2000 ppm and confirming."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Span calibration with a 2000 ppm gas.</b> Display and menus reproduced from user manual mnOxyTrend rel. 2.4, section 6.5.2.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../assets/media/oxytrend-cal-span.gif" download>Download this animation</a> to attach it to an email.</p>
+
+          <ol class="steps">
+            <li>With the span gas flowing and the reading settled, press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd> from the measurement page.</li>
+            <li>Open <b>Calibration</b> with <kbd>RIGHT</kbd>.</li>
+            <li>Move to <b>Span Calibration</b> with <kbd>DOWN</kbd> and press <kbd>RIGHT</kbd>.</li>
+            <li>The screen shows what the instrument reads now. Use <kbd>UP</kbd> and <kbd>DOWN</kbd> to bring that figure to the certified concentration of the gas. A single tap moves one digit; holding the key moves faster.</li>
+            <li>Press <kbd>RIGHT</kbd> to confirm, or <kbd>LEFT</kbd> to leave the calibration untouched.</li>
+          </ol>
+        </section>
+
+        <section id="window">
+          <h2>When the keys stop responding</h2>
+          <div class="note info">
+            <div class="tag">By design</div>
+            <h4>Each cell has its own acceptance window, and the instrument knows it</h4>
+            <p>At some point <kbd>UP</kbd> and <kbd>DOWN</kbd> simply stop changing the figure. That is not a fault and not a stuck key: you have reached the limit of correction the fitted cell allows.</p>
+            <p>If the certified value lies outside that window, the cell is no longer able to measure it. Check the remaining life under <a href="life.html">Sensor Life</a> and plan a replacement. Forcing the reading is not available, deliberately.</p>
+          </div>
+        </section>
+
+        <section id="result">
+          <h2>What the instrument answers</h2>
+          <div class="grid c2">
+            <div class="card">
+              <div class="n">ACCEPTED</div>
+              <h3>CALIBRATION SAVED</h3>
+              <p>The new span is stored and the reading now matches the gas. The instrument returns to the Calibration menu.</p>
+            </div>
+            <div class="card">
+              <div class="n">REFUSED</div>
+              <h3>CALIBRATION FAILED</h3>
+              <p>The previous calibration is kept. Alarm <b>S</b> and a warning triangle appear on the measurement page, and stay there as a reminder that the last attempt did not succeed.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="output">
+          <h2>The output while you work</h2>
+          <p>By factory setting the 4-20 mA output <b>stays live</b> during calibration, so the control system sees the figure moving as you change it. On a plant where that would raise an alarm, freeze it first: see <a href="frozen.html">Frozen Output in CAL</a>.</p>
+        </section>
+
+        <div class="seq">
+          <a href="zero.html"><div class="d">Previous</div><div class="t">Zero Calibration</div></a>
+          <a href="life.html"><div class="d">Next</div><div class="t">Sensor Life</div></a>
+        </div>
+
       </main>
     </div>
   </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Custom Range — OxyTrend — ADEV</title>
-<meta name="description" content="Defining your own start and end of scale, and activating it afterwards.">
+<meta name="description" content="How to define a custom 4-20 mA range on the ADEV OxyTrend oxygen transmitter and, just as important, how to activate it afterwards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/ma-output/">mA Output</a><i>/</i>Custom Range</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">mA Output</a><i>/</i>Custom Range</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -32,19 +32,103 @@
       <div class="hero">
         <div class="eyebrow">4-20 mA output</div>
         <h1>Custom Range</h1>
-        <p>Defining your own start and end of scale, and activating it afterwards.</p>
+        <p>When none of the nineteen preset ranges matches what the control system expects, you define your own start and end of scale here.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version, with a short animation of the instrument, as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
-          </div>
-          <p><a href="../../oxytrend/ma-output/">Back to mA Output</a></p>
+
+        <section id="watch">
+          <h2>Watch it first</h2>
+          <p class="lede">A worked example: a customer needs 0 to 5 ppm on the 4-20 mA output.</p>
+          <figure class="clip">
+            <img src="../../assets/media/oxytrend-ma-custom-range.gif"
+                 alt="Animation showing every key press needed to define a 0-5 ppm custom range on the OxyTrend and then activate it."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Setting and activating a 0-5 ppm custom range.</b> Display and menus reproduced from user manual mnOxyTrend rel. 2.4, sections 6.3, 6.7.1 and 6.7.3.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../assets/media/oxytrend-ma-custom-range.gif" download>Download this animation</a> to attach it to an email.</p>
         </section>
+
+        <section id="define">
+          <h2>Defining the range</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Move to <b>mA output</b> and press <kbd>RIGHT</kbd>.</li>
+            <li>Move to <b>Custom Range</b>, the third entry, and press <kbd>RIGHT</kbd>.</li>
+            <li>Select <b>Range BEGIN</b> and press <kbd>RIGHT</kbd> to edit it. This is the concentration that will give 4 mA, normally zero.</li>
+            <li>Select <b>Range END</b> and press <kbd>RIGHT</kbd>. This is the concentration that will give 20 mA. Hold <kbd>UP</kbd> to reach the figure you want, then press <kbd>RIGHT</kbd> to store it.</li>
+          </ol>
+          <div class="lcdrow">
+            <div class="lcd">
+              <div class="bar">Custom Range</div>
+              <div class="rows">
+                <div class="r"><span class="cur"></span><span class="lb">Range BEGIN</span><span class="vl">0.00</span></div>
+                <div class="r sel"><span class="cur"></span><span class="lb">Range END</span><span class="vl">5.00</span></div>
+                <div class="r"><span class="cur"></span><span class="lb">&nbsp;</span><span class="vl"></span></div>
+                <div class="r"><span class="cur"></span><span class="lb">Meas. unit</span><span class="vl">ppm</span></div>
+              </div>
+            </div>
+          </div>
+          <p>While a value is being edited the <b>label</b> is highlighted, not the whole row. That is the cue that the keys are now changing a number rather than moving a cursor.</p>
+        </section>
+
+        <section id="activate">
+          <h2>Activating it</h2>
+          <div class="note crit">
+            <div class="tag">The step most people miss</div>
+            <h4>Defining the range does not select it</h4>
+            <p>After setting BEGIN and END, the output is still on whatever range it was on before. You have written a definition; you have not chosen it.</p>
+            <p>Go back to <a href="output-range.html">mA Output Range</a>, page to screen <b>4/4</b>, put the cursor on <b>Custom R19</b> and press <kbd>RIGHT</kbd>. The asterisk <code>*</code> moves onto it. Only now is the new range in use, and the bottom line of the measurement page will show it.</p>
+          </div>
+        </section>
+
+        <section id="scaling">
+          <h2>Matching the control system</h2>
+          <p>The output is linear between the two ends you set. For a range of 0 to <em>FS</em>:</p>
+          <p class="path">ppm = (mA &minus; 4) &times; FS / 16</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Custom range</th><th>Multiplier</th><th>At 12 mA</th></tr></thead>
+              <tbody>
+                <tr><td>0-3 ppm</td><td>(mA &minus; 4) &times; 0.1875</td><td>1.5 ppm</td></tr>
+                <tr><td>0-5 ppm</td><td>(mA &minus; 4) &times; 0.3125</td><td>2.5 ppm</td></tr>
+                <tr><td>0-25 ppm</td><td>(mA &minus; 4) &times; 1.5625</td><td>12.5 ppm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Scale the PLC to exactly the same two end points. A transmitter sending 0-5 ppm into a loop scaled 0-3 ppm produces readings wrong by a factor of 1.67, and nothing on either screen looks obviously broken.</p>
+        </section>
+
+        <section id="cell">
+          <h2>Check the cell can do it</h2>
+          <div class="note crit">
+            <div class="tag">Hardware limit</div>
+            <h4>A narrow range is set in software but delivered by the cell</h4>
+            <p>Cells <code>A59014</code> and <code>A59013</code> are specified from a minimum range of <b>0-10 ppm</b>. Entering 5.00 as Range END on one of those is accepted by the menu, but the measurement underneath will not support it.</p>
+            <p>Full scales of a few ppm need <code>A59002</code> or <code>A59003</code>, specified from 0-1 ppm. Check what is fitted, and that <a href="../service/sensor-type.html">Service &rarr; Sensor Type</a> matches it.</p>
+          </div>
+        </section>
+
+        <section id="modbus">
+          <h2>Over ModBus</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Register</th><th>Type</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>HR 73</td><td>Float, 2 words</td><td>Custom range begin</td></tr>
+                <tr><td>HR 75</td><td>Float, 2 words</td><td>Custom range end</td></tr>
+                <tr><td>HR 11</td><td>Integer</td><td>Output range selector. Write <b>18</b> to select Custom.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The same trap applies: writing 73 and 75 without writing 11 changes nothing.</p>
+        </section>
+
+        <div class="seq">
+          <a href="output-error.html"><div class="d">Previous</div><div class="t">mA Output Error</div></a>
+          <a href="manual-output.html"><div class="d">Next</div><div class="t">Manual Output</div></a>
+        </div>
+
       </main>
     </div>
   </div>

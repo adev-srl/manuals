@@ -1,0 +1,18 @@
+TITLE=ADEV OxyTrend  -  Getting into the menu
+
+measure | ticks=0 | pct=2 | range=0-100ppm | d=150 | cap=This is the measurement page. The menu is reached with three keys pressed in a fixed order, through the glass.
+measure | ticks=1 | key=DOWN | d=70 | cap=Press DOWN. One tick appears in the top left corner, confirming the first key.
+measure | ticks=1 | d=45 | cap=Press DOWN. One tick appears in the top left corner, confirming the first key.
+measure | ticks=2 | key=LEFT | d=70 | cap=Press LEFT. A second tick appears beside the first.
+measure | ticks=2 | d=45 | cap=Press LEFT. A second tick appears beside the first.
+measure | ticks=3 | key=RIGHT | d=70 | cap=Press RIGHT. The third tick completes the sequence and the main menu opens.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=0 | d=150 | cap=The main menu. Five entries, the same five on every OxyTrend.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=1 | key=DOWN | d=55 | cap=UP and DOWN move the cursor through the list.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | key=DOWN | d=55 | cap=UP and DOWN move the cursor through the list.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | d=50 | cap=UP and DOWN move the cursor through the list.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | key=RIGHT | d=70 | cap=RIGHT opens the entry under the cursor. RIGHT is the enter key.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | d=150 | cap=RIGHT opens the entry under the cursor. RIGHT is the enter key.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | key=LEFT | d=70 | cap=LEFT goes back one level. LEFT is the escape key.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | d=120 | cap=LEFT goes back one level. LEFT is the escape key.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | key=LEFT | d=70 | cap=LEFT again returns to the measurement page. The instrument also returns on its own after ten minutes without a key press.
+measure | ticks=0 | pct=2 | range=0-100ppm | d=200 | cap=LEFT again returns to the measurement page. The instrument also returns on its own after ten minutes without a key press.

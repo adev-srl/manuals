@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero Calibration — OxyTrend — ADEV</title>
-<meta name="description" content="When a zero calibration is justified, how to prepare for it, and how to carry it out without making the reading worse.">
+<meta name="description" content="When a zero calibration on the ADEV OxyTrend is justified, how to prepare for it, and how to carry it out without making the reading worse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/calibration/">Calibration</a><i>/</i>Zero Calibration</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Calibration</a><i>/</i>Zero Calibration</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -32,19 +32,93 @@
       <div class="hero">
         <div class="eyebrow">Calibration</div>
         <h1>Zero Calibration</h1>
-        <p>When a zero calibration is justified, how to prepare for it, and how to carry it out without making the reading worse.</p>
+        <p>The procedure is short. Deciding whether to run it at all is the part that takes judgement, and getting that wrong is the usual way a good instrument starts reading badly.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version, with a short animation of the instrument, as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
+
+        <section id="whether">
+          <h2>Read this before you start</h2>
+          <div class="note crit">
+            <div class="tag">Most installations never need it</div>
+            <h4>Zero calibration is not part of routine maintenance</h4>
+            <p>It is justified only for in-line analysers that need extreme precision in the bottom few percent of the two lowest ranges, for example around 0.5 ppm on a 0-10 ppm scale. Everywhere else the factory zero is better than anything a field calibration will produce.</p>
+            <p>Run it <b>once</b>, when a new sensor is installed or after the sampling system has been changed. Repeating it regularly accumulates error rather than removing it.</p>
           </div>
-          <p><a href="../../oxytrend/calibration/">Back to Calibration</a></p>
+          <p>A reading that will not come down to zero is usually not a zero-point problem. Before calibrating, rule out the four things that actually cause it:</p>
+          <ul>
+            <li><b>Micro-leaks in the pneumatic connections.</b> By far the most common cause. Air is drawn in at fittings under slight negative pressure.</li>
+            <li><b>The quality of the zero gas itself.</b> A nitrogen bottle with a few ppm of residual oxygen cannot produce a zero reading.</li>
+            <li><b>Dissolved oxygen in the cell electrolyte</b>, which takes time to purge out of a newly fitted sensor.</li>
+            <li><b>The tolerance of the analyser electronics</b>, which is what a zero calibration is actually there to correct.</li>
+          </ul>
         </section>
+
+        <section id="prep">
+          <h2>Preparation</h2>
+          <ol class="steps">
+            <li>Purge the sampling line and the cell with <b>pure nitrogen for about 24 hours</b>. This is not a round figure chosen for convenience: a cell that has seen air needs that long to come down.</li>
+            <li>Check that the reading is <b>stable and below 3 ppm</b>. If it is drifting, or sitting higher than that, stop and find the leak. Calibrating on an unstable reading writes the leak into the instrument.</li>
+            <li>Decide what the output should do while you work. By factory setting the 4-20 mA output stays live during calibration and will follow what you do on screen. If the control system must not see it, freeze it first in <a href="frozen.html">Frozen Output in CAL</a>.</li>
+          </ol>
+        </section>
+
+        <section id="watch">
+          <h2>The procedure</h2>
+          <figure class="clip">
+            <img src="../../assets/media/oxytrend-cal-zero.gif"
+                 alt="Animation of a zero calibration on the OxyTrend, from the measurement page through the Calibration menu to the confirmation message."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Zero calibration, start to finish.</b> Display and menus reproduced from user manual mnOxyTrend rel. 2.4, section 6.5.1.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../assets/media/oxytrend-cal-zero.gif" download>Download this animation</a> to attach it to an email.</p>
+
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>. See <a href="../menu-access.html">Getting into the menu</a>.</li>
+            <li><b>Calibration</b> is the first entry of the main menu. Press <kbd>RIGHT</kbd>.</li>
+            <li><b>Zero Calibration</b> is the first entry. Press <kbd>RIGHT</kbd>.</li>
+            <li>The screen shows the present reading on zero gas. Use <kbd>UP</kbd> and <kbd>DOWN</kbd> to bring it to zero. A single tap moves one digit; holding the key moves faster.</li>
+            <li>Press <kbd>RIGHT</kbd> to confirm, or <kbd>LEFT</kbd> to leave without changing anything.</li>
+          </ol>
+
+          <div class="note info">
+            <div class="tag">Resolution</div>
+            <h4>An exact 0.000 is hard to hit, and you do not need it</h4>
+            <p>On the lowest ranges the display carries three decimals, so the last digit is difficult to land on. Settling at the first or at most the second decimal is normal practice and makes no practical difference to the measurement.</p>
+          </div>
+        </section>
+
+        <section id="result">
+          <h2>What the instrument answers</h2>
+          <div class="grid c2">
+            <div class="card">
+              <div class="n">ACCEPTED</div>
+              <h3>CALIBRATION SAVED</h3>
+              <p>The correction is stored and the instrument returns to the Calibration menu.</p>
+            </div>
+            <div class="card">
+              <div class="n">REFUSED</div>
+              <h3>CALIBRATION FAILED</h3>
+              <p>The correction asked for was outside what the instrument accepts. The previous calibration is kept and it returns to the Calibration menu just the same.</p>
+            </div>
+          </div>
+          <div class="note crit">
+            <div class="tag">The limit</div>
+            <h4>About 2 to 3 ppm is the most the zero can be moved</h4>
+            <p>If the instrument refuses the correction, it is telling you the offset is too large to be an electronics tolerance. That is a leak, a contaminated zero gas or a cell that has not finished purging. Fix the cause; do not look for a way to force the figure through.</p>
+          </div>
+        </section>
+
+        <section id="after">
+          <h2>Afterwards</h2>
+          <p>Zero calibration must be done <b>before</b> span calibration, never after it. Once the zero is set, move on to <a href="span.html">Span Calibration</a> with a certified gas.</p>
+        </section>
+
+        <div class="seq">
+          <a href="./"><div class="d">Up</div><div class="t">Calibration</div></a>
+          <a href="span.html"><div class="d">Next</div><div class="t">Span Calibration</div></a>
+        </div>
+
       </main>
     </div>
   </div>

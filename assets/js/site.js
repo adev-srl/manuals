@@ -12,8 +12,8 @@ var NAV = {
   groups: [
     {
       title: 'Calibration', path: 'oxytrend/calibration/', items: [
-        { title: 'Zero Calibration',     path: 'oxytrend/calibration/zero.html',    ready: false, clip: true },
-        { title: 'Span Calibration',     path: 'oxytrend/calibration/span.html',    ready: false, clip: true },
+        { title: 'Zero Calibration',     path: 'oxytrend/calibration/zero.html',    ready: true , clip: true },
+        { title: 'Span Calibration',     path: 'oxytrend/calibration/span.html',    ready: true , clip: true },
         { title: 'Sensor Life',          path: 'oxytrend/calibration/life.html',    ready: false, clip: false },
         { title: 'Frozen Output in CAL', path: 'oxytrend/calibration/frozen.html',  ready: false, clip: false }
       ]
@@ -30,7 +30,7 @@ var NAV = {
       title: 'mA Output', path: 'oxytrend/ma-output/', items: [
         { title: 'mA Output Range',  path: 'oxytrend/ma-output/output-range.html',    ready: true,  clip: true  },
         { title: 'mA Output Error',  path: 'oxytrend/ma-output/output-error.html',    ready: false, clip: false },
-        { title: 'Custom Range',     path: 'oxytrend/ma-output/custom-range.html',    ready: false, clip: true  },
+        { title: 'Custom Range',     path: 'oxytrend/ma-output/custom-range.html',    ready: true , clip: true  },
         { title: 'Manual Output',    path: 'oxytrend/ma-output/manual-output.html',   ready: false, clip: true  },
         { title: 'Automatic Output', path: 'oxytrend/ma-output/automatic-output.html',ready: false, clip: false }
       ]
@@ -55,7 +55,7 @@ var NAV = {
   ],
   extra: {
     title: 'Reference', items: [
-      { title: 'Getting into the menu', path: 'oxytrend/menu-access.html', ready: false, clip: true  },
+      { title: 'Getting into the menu', path: 'oxytrend/menu-access.html', ready: true , clip: true  },
       { title: 'Sensor cells',          path: 'oxytrend/cells.html',       ready: false, clip: false },
       { title: 'Electrical connections',path: 'oxytrend/wiring.html',      ready: false, clip: false }
     ]
