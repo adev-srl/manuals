@@ -266,3 +266,236 @@ var NAV = {
     if (f) { e.preventDefault(); if (side) side.classList.add('open'); f.focus(); f.select(); }
   });
 })();
+
+/* ------------------------------------------------------------------
+   Ask box.
+
+   Full-text search over a prebuilt index of every page, run entirely
+   in the browser. It matches words, it does not understand questions:
+   there is no model and no server behind it. Italian query terms are
+   mapped onto the English the pages are written in, so either language
+   works for the vocabulary that matters.
+
+   Rebuild the index with:  perl tools/build-search-index.pl
+   ------------------------------------------------------------------ */
+(function () {
+  var body = document.body;
+  var root = body.getAttribute('data-root') || '.';
+  var bar = document.querySelector('.masthead .in');
+  if (!bar) return;
+
+  /* Italian -> English, for the words people actually type */
+  var IT = {
+    allarme:'alarm', allarmi:'alarm', alimentazione:'supply power voltage',
+    ampere:'ma current', calibrazione:'calibration', calibrare:'calibration',
+    cavo:'cable', cavi:'cable', cella:'cell sensor', celle:'cell sensor',
+    collegamenti:'connections wiring', collegamento:'connection wiring',
+    contrasto:'contrast', corrente:'current ma', custom:'custom',
+    diagnostica:'diagnostic', display:'display', errore:'error',
+    fondoscala:'full scale', ingressi:'inputs', ingresso:'input',
+    installazione:'installation', lettura:'reading', lingua:'language',
+    morsetti:'terminals', morsettiera:'terminal block',
+    negativo:'negative', ossigeno:'oxygen', perdita:'leak',
+    portata:'flow', pressione:'pressure', range:'range',
+    relè:'relay', rele:'relay', registri:'registers', registro:'register',
+    scarico:'vent outlet', schema:'diagram wiring', schemi:'diagrams wiring',
+    schermo:'screen shield', seriale:'serial rs485',
+    smorzamento:'damping filter', soglia:'threshold',
+    sostituzione:'replacing replacement', sostituire:'replacing',
+    temperatura:'temperature', tensione:'voltage supply',
+    uscita:'output', valore:'value', ventilazione:'vent',
+    vita:'life', zero:'zero', span:'span', flusso:'flow',
+    azoto:'nitrogen', fuoriscala:'out of range', guasto:'fault',
+    tastiera:'keys', tasti:'keys', menu:'menu', menù:'menu',
+    pressione:'pressure', elettrolita:'electrolyte',
+    congelata:'frozen', bloccata:'frozen locked', fabbrica:'factory',
+    ripristino:'restore defaults', percento:'percent', ppm:'ppm'
+  };
+  var STOP = {the:1,a:1,an:1,of:1,to:1,is:1,it:1,in:1,on:1,and:1,or:1,for:1,
+    with:1,how:1,do:1,i:1,my:1,me:1,what:1,why:1,does:1,che:1,come:1,si:1,
+    il:1,lo:1,la:1,le:1,un:1,una:1,di:1,da:1,del:1,della:1,per:1,non:1,
+    cosa:1,quando:1,se:1,ho:1,mi:1,e:1,ed:1,al:1,alla:1,sul:1,sulla:1};
+
+  function norm(s) {
+    return s.toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .split(/\s+/).filter(Boolean);
+  }
+  function terms(q) {
+    var out = [], seen = {};
+    norm(q).forEach(function (w) {
+      var list = IT[w] ? IT[w].split(' ') : [w];
+      list.push(w);
+      list.forEach(function (t) {
+        if (t.length < 2 || STOP[t] || seen[t]) return;
+        seen[t] = 1; out.push(t);
+      });
+    });
+    return out;
+  }
+
+  var idx = null, loading = false;
+  function load(cb) {
+    if (idx) { cb(); return; }
+    if (loading) return;
+    loading = true;
+    var x = new XMLHttpRequest();
+    x.open('GET', root + '/assets/search-index.json', true);
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return;
+      loading = false;
+      if (x.status >= 200 && x.status < 400) {
+        try { idx = JSON.parse(x.responseText); } catch (e) { idx = []; }
+      } else { idx = []; }
+      cb();
+    };
+    x.send();
+  }
+
+  function countIn(hay, t) {
+    var n = 0, i = hay.indexOf(t);
+    while (i !== -1 && n < 5) { n++; i = hay.indexOf(t, i + t.length); }
+    return n;
+  }
+
+  function search(q) {
+    var ts = terms(q);
+    if (!ts.length || !idx) return [];
+    var out = [];
+    for (var i = 0; i < idx.length; i++) {
+      var r = idx[i];
+      var H = (r.h || '').toLowerCase(), T = (r.t || '').toLowerCase(),
+          S = (r.s || '').toLowerCase(), X = (r.x || '').toLowerCase();
+      var score = 0, hitCount = 0;
+      for (var j = 0; j < ts.length; j++) {
+        var t = ts[j], had = 0;
+        if (H.indexOf(t) !== -1) { score += 9; had = 1; }
+        if (T.indexOf(t) !== -1) { score += 5; had = 1; }
+        if (S.indexOf(t) !== -1) { score += 3; had = 1; }
+        var c = countIn(X, t);
+        if (c) { score += Math.min(c, 4); had = 1; }
+        hitCount += had;
+      }
+      if (!score) continue;
+      if (hitCount === ts.length && ts.length > 1) score *= 1.8;
+      out.push({ r: r, s: score, ts: ts });
+    }
+    out.sort(function (a, b) { return b.s - a.s; });
+    return out.slice(0, 8);
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function snippet(txt, ts) {
+    var low = txt.toLowerCase(), at = -1;
+    for (var i = 0; i < ts.length && at === -1; i++) at = low.indexOf(ts[i]);
+    if (at === -1) at = 0;
+    var from = Math.max(0, at - 90), to = Math.min(txt.length, from + 230);
+    var cut = txt.slice(from, to);
+    if (from > 0) cut = cut.replace(/^\S*\s/, '…');
+    if (to < txt.length) cut = cut.replace(/\s\S*$/, ' …');
+    var html = esc(cut);
+    ts.forEach(function (t) {
+      if (t.length < 3) return;
+      html = html.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi'), '<mark>$1</mark>');
+    });
+    return html;
+  }
+
+  /* markup */
+  var wrap = document.createElement('div');
+  wrap.className = 'askwrap';
+  wrap.innerHTML =
+    '<span class="ico"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></span>' +
+    '<input class="askbox" type="search" autocomplete="off" spellcheck="false" ' +
+    'placeholder="Ask the manual — e.g. why is the PLC reading negative?" aria-label="Search the manual">' +
+    '<span class="kbdhint">/</span>' +
+    '<div class="askres" role="listbox"></div>';
+  var tog = bar.querySelector('.navtoggle');
+  if (tog) bar.insertBefore(wrap, tog); else bar.appendChild(wrap);
+
+  var inp = wrap.querySelector('.askbox');
+  var panel = wrap.querySelector('.askres');
+  var sel = -1, hits = [];
+
+  function render(q) {
+    if (!q.trim()) { panel.classList.remove('on'); panel.innerHTML = ''; return; }
+    hits = search(q); sel = -1;
+    var h = '';
+    if (!hits.length) {
+      h = '<div class="none">Nothing in the manual matches <b>' + esc(q) + '</b>.' +
+          '<br>Try a term from the instrument itself, such as a menu entry, a terminal name or an alarm letter. ' +
+          'Or open <a href="' + root + '/oxytrend/faq.html">Common questions</a>.</div>';
+    } else {
+      h = '<div class="hd">' + hits.length + (hits.length === 1 ? ' passage' : ' passages') + ' in the manual</div>';
+      hits.forEach(function (o) {
+        var r = o.r;
+        var href = root + '/' + r.p + (r.a ? '#' + r.a : '');
+        var crumb = esc(r.t) + (r.s && r.s !== r.t ? ' &middot; ' + esc(r.s) : '');
+        h += '<a class="hit" href="' + href + '">' +
+             '<div class="crumb">' + crumb + '</div>' +
+             '<div class="ttl">' + esc(r.h || r.t) + '</div>' +
+             '<div class="snip">' + snippet(r.x || '', o.ts) + '</div></a>';
+      });
+      h += '<div class="ft">Word search across all ' +
+           '31 pages. It finds passages, it does not write answers.</div>';
+    }
+    panel.innerHTML = h;
+    panel.classList.add('on');
+  }
+
+  function move(d) {
+    var as = panel.querySelectorAll('a.hit');
+    if (!as.length) return;
+    if (sel >= 0) as[sel].classList.remove('sel');
+    sel = (sel + d + as.length) % as.length;
+    as[sel].classList.add('sel');
+    as[sel].scrollIntoView({ block: 'nearest' });
+  }
+
+  inp.addEventListener('focus', function () { load(function () {}); });
+  inp.addEventListener('input', function () {
+    var q = inp.value;
+    load(function () { render(q); });
+    if (idx) render(q);
+  });
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') {
+      var as = panel.querySelectorAll('a.hit');
+      if (as.length) { e.preventDefault(); (as[sel >= 0 ? sel : 0]).click(); }
+    } else if (e.key === 'Escape') { inp.value = ''; panel.classList.remove('on'); inp.blur(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!wrap.contains(e.target)) panel.classList.remove('on');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+      e.preventDefault(); inp.focus();
+    }
+  });
+})();
+
+/* Open and reveal a question when the page is reached by its anchor,
+   either from the ask box or from a link someone was sent. */
+(function () {
+  function reveal() {
+    var h = location.hash;
+    if (!h || h.length < 2) return;
+    var el;
+    try { el = document.querySelector(h); } catch (e) { return; }
+    if (!el) return;
+    if (el.tagName === 'DETAILS') {
+      el.open = true;
+      el.scrollIntoView({ block: 'center' });
+      el.classList.add('flash');
+      setTimeout(function () { el.classList.remove('flash'); }, 1600);
+    }
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', reveal);
+  } else { reveal(); }
+})();

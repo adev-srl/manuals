@@ -50,7 +50,7 @@
           <h2>The reading looks wrong</h2>
           <div class="qagroup">
 
-            <details class="qa"><summary>The reading is negative, and worse at night than in the daytime</summary>
+            <details class="qa" id="q-the-reading-is-negative-and-worse"><summary>The reading is negative, and worse at night than in the daytime</summary>
             <div class="ans">
               <p>A reading that follows a daily cycle almost always follows temperature, and on this instrument temperature compensation comes from a thermistor <b>inside the cell holder</b>, not from the electronics board.</p>
               <p>The test: photograph <a href="service/diagnostic.html">Service &rarr; Diagnostic</a> at night and again at midday, and compare the displayed temperature with an independent thermometer at the instrument.</p>
@@ -61,7 +61,7 @@
               <p>This is why a unit whose sensor and PCB have both already been changed can still show the fault.</p>
             </div></details>
 
-            <details class="qa"><summary>The reading is stuck at full scale and will not come down</summary>
+            <details class="qa" id="q-the-reading-is-stuck-at-full"><summary>The reading is stuck at full scale and will not come down</summary>
             <div class="ans">
               <p>First establish the output current, because <b>20.0 mA and 21.0 mA mean different things</b>. With the factory NAMUR NE43 setting, a genuine over-range is driven to a fixed <b>21 mA</b>, while 20.0 mA means the instrument believes it is reading exactly full scale.</p>
               <ul>
@@ -71,7 +71,7 @@
               </ul>
             </div></details>
 
-            <details class="qa"><summary>There is white powder in the sensor chamber and the cell is dead</summary>
+            <details class="qa" id="q-there-is-white-powder-in-the"><summary>There is white powder in the sensor chamber and the cell is dead</summary>
             <div class="ans">
               <p>That is potassium hydroxide electrolyte from a ruptured cell membrane. The usual cause is a <b>pressure transient at the vent</b>: the manual warns specifically against blocking the outlet even momentarily, for example with a finger to check gas is flowing, because removing the restriction produces a pressure step that can break the membrane.</p>
               <p>The leak then contaminates the gold-plated contacts in the cell holder, which is why a replacement cell fitted into an uncleaned holder fails too.</p>
@@ -83,13 +83,13 @@
               <p>Detail on the <a href="gas-flow.html">gas connections and flow</a> page.</p>
             </div></details>
 
-            <details class="qa"><summary>A new cell reads high and will not settle</summary>
+            <details class="qa" id="q-a-new-cell-reads-high-and"><summary>A new cell reads high and will not settle</summary>
             <div class="ans">
               <p>Probably normal. A ppm cell exposed to air for sixty seconds needs about <b>one hour</b> of nitrogen purge to read below 10 ppm again. A cell that was out of its packaging longer than that, or a system that was open to atmosphere, takes proportionally longer.</p>
               <p>Wait before concluding anything, and before calibrating. If it still will not come down, look for a leak: at trace level the plumbing is the measurement.</p>
             </div></details>
 
-            <details class="qa"><summary>The reading changed and nothing was touched</summary>
+            <details class="qa" id="q-the-reading-changed-and-nothing-was"><summary>The reading changed and nothing was touched</summary>
             <div class="ans">
               <p>Check pressure before calibration. The cell responds to the <b>partial pressure</b> of oxygen: pressure influence is ± 0.1% of reading per mbar. A sample reading 1000 ppm with a free vent reads 2000 ppm at 1 barg.</p>
               <p>Anything that has added back pressure at the vent since commissioning will have scaled the reading, and no amount of recalibration will fix the cause.</p>
@@ -102,7 +102,7 @@
           <h2>The control system disagrees with the instrument</h2>
           <div class="qagroup">
 
-            <details class="qa"><summary>The PLC shows a different value from the display</summary>
+            <details class="qa" id="q-the-plc-shows-a-different-value"><summary>The PLC shows a different value from the display</summary>
             <div class="ans">
               <p>Work through it in this order. Each step eliminates a whole class of cause.</p>
               <ol>
@@ -114,7 +114,7 @@
               </ol>
             </div></details>
 
-            <details class="qa"><summary>The customer asked for 0-3 ppm and we set 0-5 ppm. Does it matter?</summary>
+            <details class="qa" id="q-the-customer-asked-for-0-3"><summary>The customer asked for 0-3 ppm and we set 0-5 ppm. Does it matter?</summary>
             <div class="ans">
               <p>Yes, completely. The scaling factor is different, so every value the control system computes is wrong by the ratio of the two spans, 1.67&times;.</p>
               <ul>
@@ -125,7 +125,7 @@
               <p>Also check the cell. A59014 and A59013 are specified from <b>0-10 ppm</b>; a 3 or 5 ppm full scale needs an A59002 or A59003.</p>
             </div></details>
 
-            <details class="qa"><summary>The PLC shows a negative value</summary>
+            <details class="qa" id="q-the-plc-shows-a-negative-value"><summary>The PLC shows a negative value</summary>
             <div class="ans">
               <p>A current below 4 mA scaled by the PLC gives a negative concentration. Two common reasons:</p>
               <ul>
@@ -135,7 +135,7 @@
               <p>Look for the <b>R</b> alarm and the warning triangle on the measurement page, which indicate out of range. See <a href="ma-output/output-error.html">mA Output Error</a>.</p>
             </div></details>
 
-            <details class="qa"><summary>The range keeps changing on its own, or changing it at the display does nothing</summary>
+            <details class="qa" id="q-the-range-keeps-changing-on-its"><summary>The range keeps changing on its own, or changing it at the display does nothing</summary>
             <div class="ans">
               <p>Two features override the local setting, and both are silent about it.</p>
               <ul>
@@ -152,7 +152,7 @@
           <h2>Installation and wiring</h2>
           <div class="qagroup">
 
-            <details class="qa"><summary>How is the power connected?</summary>
+            <details class="qa" id="q-how-is-the-power-connected"><summary>How is the power connected?</summary>
             <div class="ans">
               <p>One hardware, three configurations. Full drawings on the <a href="diagrams.html">wiring diagrams</a> page.</p>
               <ul>
@@ -163,7 +163,7 @@
               <p>16.5 to 30 VDC, maximum 23 mA. The missing jumper in the 4-wire case is the most common wiring mistake on this instrument.</p>
             </div></details>
 
-            <details class="qa"><summary>The display is dark or blank</summary>
+            <details class="qa" id="q-the-display-is-dark-or-blank"><summary>The display is dark or blank</summary>
             <div class="ans">
               <p>Distinguish faint from dark, because they are different problems.</p>
               <ul>
@@ -174,7 +174,7 @@
               <p>Spares: <b>A42363</b> display and front support assembly, <b>A30020</b> bare display, <b>A42302</b> PCB with display and support.</p>
             </div></details>
 
-            <details class="qa"><summary>What flow should the sample be?</summary>
+            <details class="qa" id="q-what-flow-should-the-sample-be"><summary>What flow should the sample be?</summary>
             <div class="ans">
               <ul>
                 <li>Safe area version: <b>500 to 1000 cc/min</b>.</li>
@@ -185,7 +185,7 @@
               <p>At ppm level use AISI 316 tubing with double ferrule fittings. More on the <a href="gas-flow.html">gas connections and flow</a> page.</p>
             </div></details>
 
-            <details class="qa"><summary>Can it be installed outdoors?</summary>
+            <details class="qa" id="q-can-it-be-installed-outdoors"><summary>Can it be installed outdoors?</summary>
             <div class="ans">
               <p>Yes. The housing and cell holder assembly is IP65 and can be installed indoors or outdoors, provided the ambient temperature stays within <b>0 °C to +50 °C</b>.</p>
               <p>Below 0 °C for standard cells, or below &minus;20 °C for acid stream cells, the electrolyte may crystallise. Above 50 °C it may partially evaporate. Either loses efficiency, shortens life, or both.</p>
@@ -198,7 +198,7 @@
           <h2>Cells and calibration</h2>
           <div class="qagroup">
 
-            <details class="qa"><summary>Which cell for this application?</summary>
+            <details class="qa" id="q-which-cell-for-this-application"><summary>Which cell for this application?</summary>
             <div class="ans">
               <ul>
                 <li><b>Trace, down to 0-10 ppm:</b> A59014, or A59013 for acid streams.</li>
@@ -211,14 +211,14 @@
               <p>Acid stream means CO<sub>2</sub> above 0.1% or any acid component. Full table on the <a href="cells.html">sensor cells</a> page.</p>
             </div></details>
 
-            <details class="qa"><summary>Do I need to do a zero calibration?</summary>
+            <details class="qa" id="q-do-i-need-to-do-a"><summary>Do I need to do a zero calibration?</summary>
             <div class="ans">
               <p>Most installations never do. It is needed only for in-line analysers requiring extreme precision below about 5% of the two lowest ranges.</p>
               <p>When it is needed: purge with pure nitrogen for about <b>24 hours</b>, and only proceed when the reading is stable and below 3 ppm. Maximum zero adjustment is 2 to 3 ppm; if you need more than that, the problem is a leak, the zero gas quality, or the cell, and the calibration will not fix it.</p>
               <p>Do it once, on a new cell or after a change to the sampling system, and always <b>before</b> span.</p>
             </div></details>
 
-            <details class="qa"><summary>A span calibration failed. Now what?</summary>
+            <details class="qa" id="q-a-span-calibration-failed-now-what"><summary>A span calibration failed. Now what?</summary>
             <div class="ans">
               <p>The acceptance window is cell-specific and enforced automatically, so a failure means the cell output is outside what that cell type should give. The previous calibration is kept, and the <b>S</b> alarm appears with a warning triangle.</p>
               <ol>
@@ -229,7 +229,7 @@
               </ol>
             </div></details>
 
-            <details class="qa"><summary>What do I do after changing a cell?</summary>
+            <details class="qa" id="q-what-do-i-do-after-changing"><summary>What do I do after changing a cell?</summary>
             <div class="ans">
               <ol>
                 <li>Clean the gold-plated contacts in the cell holder.</li>
@@ -247,7 +247,7 @@
           <h2>Communication</h2>
           <div class="qagroup">
 
-            <details class="qa"><summary>The PLC cannot read the instrument over ModBus</summary>
+            <details class="qa" id="q-the-plc-cannot-read-the-instrument"><summary>The PLC cannot read the instrument over ModBus</summary>
             <div class="ans">
               <ol>
                 <li>Check the <a href="settings/modbus.html">ModBUS</a> menu reads <b>Slave</b>. Master is only for driving an ADEV I/O board and will not answer a control system.</li>
@@ -258,7 +258,7 @@
               </ol>
             </div></details>
 
-            <details class="qa"><summary>Which registers do I actually need?</summary>
+            <details class="qa" id="q-which-registers-do-i-actually-need"><summary>Which registers do I actually need?</summary>
             <div class="ans">
               <ul>
                 <li><b>Input register 18</b>, float, two words: the oxygen reading in ppm.</li>
@@ -268,7 +268,7 @@
               <p>Remember registers are 1-based, so register 18 is requested at offset 17, floats take two consecutive registers, and no more than 16 registers in one request. Full map on the <a href="modbus-registers.html">ModBus register map</a> page.</p>
             </div></details>
 
-            <details class="qa"><summary>Do I need a termination resistor?</summary>
+            <details class="qa" id="q-do-i-need-a-termination-resistor"><summary>Do I need a termination resistor?</summary>
             <div class="ans">
               <p>Normally no. Over about 5 metres the line may need one: 120 Ω across the terminals of the <b>last</b> unit on the line only. If the cable is not impedance controlled, termination matters less. Try without it first.</p>
             </div></details>
