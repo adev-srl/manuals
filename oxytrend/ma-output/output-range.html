@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mA Output Range — OxyTrend — ADEV</title>
+<meta name="description" content="How to select the 4-20 mA output range on an ADEV OxyTrend oxygen transmitter, and how to match it to the control system scaling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body data-root="../.." data-page="oxytrend/ma-output/output-range.html">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">mA Output</a><i>/</i>mA Output Range</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">4-20 mA output</div>
+        <h1>mA Output Range</h1>
+        <p>This is the setting that decides what 4 mA and 20 mA mean. Nineteen ranges are selectable, plus one you define yourself.</p>
+      </div>
+
+      <main>
+
+        <section id="watch">
+          <h2>Watch it first</h2>
+          <p class="lede">The whole sequence, from the measurement page to the range becoming active. About one minute.</p>
+          <figure class="clip">
+            <img src="../../assets/media/oxytrend-ma-output-custom-range.gif"
+                 alt="Animation of the OxyTrend front panel showing every key press needed to set and activate a 0-5 ppm custom output range."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Setting a 0-5 ppm custom range.</b> Display and menus reproduced from user manual mnOxyTrend rel. 2.4, sections 6.3, 6.7.1 and 6.7.3.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../assets/media/oxytrend-ma-output-custom-range.gif" download>Download this animation</a> to attach it to an email.</p>
+        </section>
+
+        <section id="select">
+          <h2>Selecting a range</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd> in that order. A tick appears top left for each correct key, and the main menu opens on the third.</li>
+            <li>Scroll to <b>mA output</b> and press <kbd>RIGHT</kbd>.</li>
+            <li>Select <b>mA Output Range</b> and press <kbd>RIGHT</kbd>. The list runs over four screens of five rows; the screen number is in the title bar.</li>
+            <li>Scroll to the range you want and press <kbd>RIGHT</kbd>. The asterisk <code>*</code> moves onto it, which is what makes it the active range.</li>
+            <li>Press <kbd>LEFT</kbd> twice to return to the measurement page. The bottom line now shows the new range.</li>
+          </ol>
+          <div class="lcdrow">
+            <div class="lcd">
+              <div class="bar">mA Output Range &nbsp; 3/4</div>
+              <div class="rows">
+                <div class="r"><span class="cur"></span><span class="lb">0-2%</span><span class="vl">R11</span></div>
+                <div class="r"><span class="cur">&gt;</span><span class="lb">0-5%</span><span class="vl">R12</span></div>
+                <div class="r"><span class="cur"></span><span class="lb">0-10%</span><span class="vl">R13</span></div>
+                <div class="r"><span class="cur"></span><span class="lb">0-21%</span><span class="vl">R14</span></div>
+                <div class="r"><span class="cur"></span><span class="lb">0-25%</span><span class="vl">R15</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="list">
+          <h2>The nineteen ranges</h2>
+          <p class="lede">Five per screen, four screens. The custom range is the fourth row of the last screen.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Screen</th><th>Ranges</th></tr></thead>
+              <tbody>
+                <tr><td>1/4</td><td>0-10, 0-20, 0-50, 0-100, 0-200 ppm &nbsp;(R01-R05)</td></tr>
+                <tr><td>2/4</td><td>0-500, 0-1000, 0-2000, 0-5000 ppm, 0-1% &nbsp;(R06-R10)</td></tr>
+                <tr><td>3/4</td><td>0-2%, 0-5%, 0-10%, 0-21%, 0-25% &nbsp;(R11-R15)</td></tr>
+                <tr><td>4/4</td><td>0-50%, 0-100%, 90-100%, <b>Custom</b>, AutoRange &nbsp;(R16-R19)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>If none of the preset ranges matches what the control system expects, define your own on the <a href="custom-range.html">Custom Range</a> page, then come back here and put the asterisk on <b>Custom R19</b>.</p>
+        </section>
+
+        <section id="scaling">
+          <h2>Matching the control system</h2>
+          <p>The output is linear between the two ends of the range, so for a range of 0 to <em>FS</em>:</p>
+          <p class="path">ppm = (mA &minus; 4) &times; FS / 16</p>
+          <p>The range in the analyser and the scaling in the PLC have to describe the same thing. If the instrument sends 0-5 ppm and the PLC is scaled 0-3 ppm, every value on the HMI is wrong by a factor of 1.67, and nothing on either screen looks obviously broken.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Range</th><th>4 mA</th><th>12 mA</th><th>20 mA</th></tr></thead>
+              <tbody>
+                <tr><td>0-3 ppm</td><td>0 ppm</td><td>1.5 ppm</td><td>3 ppm</td></tr>
+                <tr><td>0-5 ppm</td><td>0 ppm</td><td>2.5 ppm</td><td>5 ppm</td></tr>
+                <tr><td>0-100 ppm</td><td>0 ppm</td><td>50 ppm</td><td>100 ppm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note info">
+            <div class="tag">Out of range</div>
+            <h4>Beyond the ends of the scale</h4>
+            <p>With the factory setting <b>NAMUR NE43</b>, the output goes to <b>21 mA</b> above full scale and just under 4 mA below zero. On a narrow range this happens easily, and a PLC scaling a current below 4 mA linearly will display a small negative value. See <a href="output-error.html">mA Output Error</a>.</p>
+          </div>
+        </section>
+
+        <section id="cell">
+          <h2>Before choosing a narrow range</h2>
+          <div class="note crit">
+            <div class="tag">Check the cell</div>
+            <h4>A few ppm of full scale needs an ultra-low cell</h4>
+            <p>Cells <code>A59014</code> and <code>A59013</code> are specified from a minimum range of <b>0-10 ppm</b>. A full scale of 3 or 5 ppm is below their specified minimum. Ranges that narrow need <code>A59002</code> or <code>A59003</code>, specified from 0-1 ppm.</p>
+            <p>Confirm the part number fitted, and that <a href="../service/sensor-type.html">Service &rarr; Sensor Type</a> is set to the same code. The full table is on the <a href="../cells.html">Sensor cells</a> page.</p>
+          </div>
+        </section>
+
+        <section id="modbus">
+          <h2>Over ModBus</h2>
+          <p class="lede">In Slave mode the range is one register write.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Register</th><th>Type</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>HR 11</td><td>Integer</td><td>Output range, 0-18. <b>18</b> selects Custom.</td></tr>
+                <tr><td>HR 73</td><td>Float (2 words)</td><td>Custom range begin</td></tr>
+                <tr><td>HR 75</td><td>Float (2 words)</td><td>Custom range end</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Writing 73 and 75 without writing 11 changes nothing, exactly as in the menu.</p>
+        </section>
+
+        <div class="seq">
+          <a href="./"><div class="d">Up</div><div class="t">mA Output</div></a>
+          <a href="output-error.html"><div class="d">Next</div><div class="t">mA Output Error</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — gas analysis instrumentation</span>
+    <span>Technical support: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Based on user manual mnOxyTrend rel. 2.4. These pages do not replace the official manual.</span>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

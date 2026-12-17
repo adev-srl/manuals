@@ -4,121 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OxyTrend — Instruction manual — ADEV</title>
-<meta name="description" content="Illustrated instruction manual for the ADEV OxyTrend electrochemical oxygen transmitter: installation, wiring, menu navigation, mA output ranges, calibration, ModBus and cell replacement.">
+<meta name="description" content="Illustrated instruction manual for the ADEV OxyTrend electrochemical oxygen transmitter, organised exactly like the instrument's own menu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body>
+<body data-root=".." data-page="oxytrend/">
 
 <header class="masthead">
   <div class="in">
     <a class="brand" href="../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
-    <nav>
-      <a href="../">Products</a>
-      <a href="./" aria-current="page">OxyTrend</a>
-    </nav>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="crumbs"><a href="../">Products</a><span>/</span>OxyTrend</div>
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../">Products</a><i>/</i>OxyTrend</div>
+      <div class="tools" id="tools"></div>
+    </div>
 
-  <div class="hero">
-    <div class="eyebrow">Electrochemical oxygen transmitter</div>
-    <h1>OxyTrend</h1>
-    <p>Trace ppm to 100% oxygen, loop-powered 4-20 mA and RS485 ModBus RTU, with optical through-the-glass keys so the housing never has to be opened to change a setting. Pick the procedure you need below.</p>
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Electrochemical oxygen transmitter</div>
+        <h1>OxyTrend</h1>
+        <p>Trace ppm to 100% oxygen, loop-powered 4-20 mA and RS485 ModBus RTU, with optical keys that work through the glass so the housing never has to be opened to change a setting.</p>
+      </div>
+
+      <main>
+        <section>
+          <h2>The menu, page by page</h2>
+          <p class="lede">This manual is laid out exactly like the instrument. Find the entry on the screen in front of you, open the same entry here.</p>
+          <ul class="menu">
+            <li><a href="calibration/"><span class="nm">Calibration</span><span class="ds">Zero, span, sensor life, output behaviour during calibration.</span></a></li>
+            <li><a href="display/"><span class="nm">Display</span><span class="ds">What the screen shows and how it reads. Does not affect the output.</span></a></li>
+            <li><a href="ma-output/"><span class="nm">mA Output</span><span class="ds">Range, error behaviour, custom scale, manual and automatic output.</span></a></li>
+            <li><a href="settings/"><span class="nm">Settings</span><span class="ds">Alarms, language, damping, ModBUS.</span></a></li>
+            <li><a href="service/"><span class="nm">Service</span><span class="ds">Diagnostics, sensor type, forced output, factory defaults, revisions.</span></a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Before the menu</h2>
+          <p class="lede">Three things that are not menu entries but that every installation needs.</p>
+          <ul class="menu">
+            <li><a href="menu-access.html"><span class="nm">Getting into the menu</span><span class="ds">The DOWN - LEFT - RIGHT sequence and how to move around.</span><span class="tag">In preparation</span></a></li>
+            <li><a href="wiring.html"><span class="nm">Electrical connections</span><span class="ds">The three wiring modes and the maximum load resistance.</span><span class="tag">In preparation</span></a></li>
+            <li><a href="cells.html"><span class="nm">Sensor cells</span><span class="ds">Which cell for which application, and the lowest range each one supports.</span><span class="tag">In preparation</span></a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Three things worth knowing first</h2>
+          <div class="grid c3">
+            <div class="card">
+              <div class="n">OUTPUT</div>
+              <h3>The display and the output are separate</h3>
+              <p>The screen always shows the true oxygen value. What the control system receives depends on the mA Output settings. When the two disagree, start there.</p>
+            </div>
+            <div class="card">
+              <div class="n">CELL</div>
+              <h3>The cell sets the lowest usable range</h3>
+              <p>A full scale of a few ppm needs an ultra-low cell. Standard trace cells are specified from 0-10 ppm and will not do it.</p>
+            </div>
+            <div class="card">
+              <div class="n">ZERO</div>
+              <h3>Zero calibration is usually the wrong move</h3>
+              <p>It is needed only for extremely low ranges, after 24 hours of nitrogen purge, and only once. Done early it makes the reading worse.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
-
-  <main>
-    <section>
-      <h2>Procedures</h2>
-      <p class="lede">Each page is self-contained and includes a short animation of the instrument.</p>
-      <div class="grid c2">
-
-        <a class="card" href="ma-output-range.html">
-          <div class="n">4-20 mA OUTPUT</div>
-          <h3>Setting the output range, including a custom range</h3>
-          <p>Choose one of the 19 preset ranges or define your own begin and end of scale, then activate it. Includes the step most people miss.</p>
-          <span class="tag ready">Available</span>
-        </a>
-
-        <div class="card">
-          <div class="n">GETTING STARTED</div>
-          <h3>Menu access and navigation</h3>
-          <p>The <kbd>DOWN</kbd> <kbd>LEFT</kbd> <kbd>RIGHT</kbd> entry sequence, the optical keys, and how to move around the menu tree.</p>
-          <span class="tag soon">In preparation</span>
-        </div>
-
-        <div class="card">
-          <div class="n">INSTALLATION</div>
-          <h3>Sample system and gas connections</h3>
-          <p>Flow rate, vent to atmosphere, pressure limits and the mounting orientation of the cell holder.</p>
-          <span class="tag soon">In preparation</span>
-        </div>
-
-        <div class="card">
-          <div class="n">WIRING</div>
-          <h3>Power supply and electrical connections</h3>
-          <p>The three wiring modes, terminal assignments and how to work out the maximum load resistance.</p>
-          <span class="tag soon">In preparation</span>
-        </div>
-
-        <div class="card">
-          <div class="n">CALIBRATION</div>
-          <h3>Span and zero calibration</h3>
-          <p>How to span the instrument in air, and why a zero calibration is almost never the right thing to do.</p>
-          <span class="tag soon">In preparation</span>
-        </div>
-
-        <div class="card">
-          <div class="n">MAINTENANCE</div>
-          <h3>Replacing the sensor cell</h3>
-          <p>Cell removal and fitting, O-ring selection, the gold-plated contact pins and the purge time before the reading settles.</p>
-          <span class="tag soon">In preparation</span>
-        </div>
-
-        <div class="card">
-          <div class="n">SERIAL</div>
-          <h3>RS485 ModBus RTU</h3>
-          <p>Bus wiring, interface settings and the register map for reading the measurement and changing configuration remotely.</p>
-          <span class="tag soon">In preparation</span>
-        </div>
-
-        <div class="card">
-          <div class="n">TROUBLESHOOTING</div>
-          <h3>Alarms and unexpected readings</h3>
-          <p>What the display alarm letters mean, and how to tell an instrument fault from a sample system or scaling problem.</p>
-          <span class="tag soon">In preparation</span>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="cells">
-      <h2>Sensor cells</h2>
-      <p class="lede">The cell fitted sets the lowest range the instrument can work on. Choosing a full scale below the cell's minimum range is the most common configuration mistake.</p>
-      <table>
-        <thead><tr><th>Code</th><th>Type</th><th>Minimum range / span</th><th>Stream</th><th>T90</th></tr></thead>
-        <tbody>
-          <tr><td>A59014</td><td>Trace ppm</td><td>0-10 ppm</td><td>Non-acid</td><td>13 s</td></tr>
-          <tr><td>A59013</td><td>Trace ppm</td><td>0-10 ppm</td><td>Acid (CO<sub>2</sub> &gt; 0.1%)</td><td>13 s</td></tr>
-          <tr><td>A59002</td><td>Ultra-low ppm</td><td>0-1 ppm</td><td>Non-acid</td><td>7 s</td></tr>
-          <tr><td>A59003</td><td>Ultra-low ppm</td><td>0-1 ppm</td><td>Acid (CO<sub>2</sub> &gt; 0.1%)</td><td>7 s</td></tr>
-          <tr><td>A59021</td><td>Percent</td><td>0-100%, LDL 1000 ppm</td><td>Non-acid</td><td>7 s</td></tr>
-          <tr><td>A59022</td><td>Percent</td><td>0-100%, LDL 1000 ppm</td><td>Acid (CO<sub>2</sub> &gt; 0.1%)</td><td>13 s</td></tr>
-          <tr><td>A59023</td><td>Hybrid</td><td>40 ppm to 25%</td><td>Cycling ppm / air</td><td>13 s</td></tr>
-          <tr><td>A59025</td><td>Purity</td><td>21-100%</td><td>Oxygen purity</td><td>13 s</td></tr>
-          <tr><td>A59031</td><td>Trace ppm</td><td>0-1 ppm</td><td>Natural gas, H<sub>2</sub>S up to 500 ppm</td><td>7 s</td></tr>
-        </tbody>
-      </table>
-      <div class="note info">
-        <div class="tag">Check</div>
-        <p>After changing a cell, set <b>Service &rarr; Sensor Type</b> to the code of the cell actually fitted. If the selected type does not match the hardware the linearisation is wrong and the readings cannot be trusted.</p>
-      </div>
-    </section>
-  </main>
 </div>
 
 <footer>
@@ -129,5 +91,6 @@
   </div>
 </footer>
 
+<script src="../assets/js/site.js"></script>
 </body>
 </html>
