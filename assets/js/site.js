@@ -305,6 +305,23 @@ var NAV = {
     temperatura:'temperature', tensione:'voltage supply',
     uscita:'output', valore:'value', ventilazione:'vent',
     vita:'life', zero:'zero', span:'span', flusso:'flow',
+    ponticello:'jumper', ponte:'jumper', resistenza:'resistor resistance',
+    polvere:'powder', bianca:'white', bianco:'white',
+    sfiato:'vent outlet', tubo:'tubing', tubi:'tubing',
+    raccordi:'fittings', raccordo:'fitting', valvola:'valve',
+    contatti:'contacts', dorati:'gold-plated', pulizia:'cleaning',
+    rumore:'noise', deriva:'drift', risposta:'response',
+    lenta:'slow', lento:'slow', aria:'air', ossido:'oxide',
+    spento:'dark off', buio:'dark blank', acceso:'on lit',
+    terminazione:'termination', scheda:'board', schede:'boards',
+    modulo:'module', isteresi:'hysteresis', ritardo:'delay attack release',
+    membrana:'membrane', guarnizione:'o-ring seal', ghiera:'ring',
+    purezza:'purity', tracce:'trace', traccia:'trace',
+    fuga:'leak', fughe:'leak', bombola:'cylinder bottle',
+    taratura:'calibration', campione:'sample', misura:'measurement reading',
+    schermatura:'screen shield', terra:'earth ground',
+    cablaggio:'wiring cable', manutenzione:'maintenance',
+    ricambi:'spare parts', ricambio:'spare part', codice:'part code',
     azoto:'nitrogen', fuoriscala:'out of range', guasto:'fault',
     tastiera:'keys', tasti:'keys', menu:'menu', menù:'menu',
     pressione:'pressure', elettrolita:'electrolyte',
@@ -327,7 +344,10 @@ var NAV = {
       var list = IT[w] ? IT[w].split(' ') : [w];
       list.push(w);
       list.forEach(function (t) {
-        if (t.length < 2 || STOP[t] || seen[t]) return;
+        /* One-character terms are kept: the alarm letters P, H, L, S, R, T
+           and the terminal W are all one character, and whole-word
+           matching makes them safe. */
+        if (!t.length || STOP[t] || seen[t]) return;
         seen[t] = 1; out.push(t);
       });
     });
@@ -352,15 +372,33 @@ var NAV = {
     x.send();
   }
 
-  function countIn(hay, t) {
-    var n = 0, i = hay.indexOf(t);
-    while (i !== -1 && n < 5) { n++; i = hay.indexOf(t, i + t.length); }
+  /* A query term matches a whole word when it is short, or the start of
+     a word when it is longer. Plain substring matching was wrong: the
+     unit "mA" matched "manual", "may" and "normal", and swamped the
+     real hits. Group 2 of the regex is always the matched word, so the
+     same expression serves for scoring and for highlighting. */
+  function rx(t) {
+    var e = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(
+      t.length <= 3
+        ? '(^|[^a-z0-9])(' + e + ')(?=[^a-z0-9]|$)'
+        : '(^|[^a-z0-9])(' + e + '[a-z0-9]*)',
+      'g');
+  }
+  function countIn(hay, re) {
+    re.lastIndex = 0;
+    var n = 0, m;
+    while (n < 5 && (m = re.exec(hay)) !== null) {
+      n++;
+      if (re.lastIndex <= m.index) re.lastIndex = m.index + 1;
+    }
     return n;
   }
 
   function search(q) {
     var ts = terms(q);
     if (!ts.length || !idx) return [];
+    var res = ts.map(rx);
     var out = [];
     for (var i = 0; i < idx.length; i++) {
       var r = idx[i];
@@ -368,11 +406,11 @@ var NAV = {
           S = (r.s || '').toLowerCase(), X = (r.x || '').toLowerCase();
       var score = 0, hitCount = 0;
       for (var j = 0; j < ts.length; j++) {
-        var t = ts[j], had = 0;
-        if (H.indexOf(t) !== -1) { score += 9; had = 1; }
-        if (T.indexOf(t) !== -1) { score += 5; had = 1; }
-        if (S.indexOf(t) !== -1) { score += 3; had = 1; }
-        var c = countIn(X, t);
+        var re = res[j], had = 0;
+        if (countIn(H, re)) { score += 9; had = 1; }
+        if (countIn(T, re)) { score += 5; had = 1; }
+        if (countIn(S, re)) { score += 3; had = 1; }
+        var c = countIn(X, re);
         if (c) { score += Math.min(c, 4); had = 1; }
         hitCount += had;
       }
@@ -387,19 +425,43 @@ var NAV = {
   function esc(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
+
+  /* Collect every match as a character range first, merge the ranges,
+     then build the HTML in one pass. Highlighting term by term on a
+     string that already holds <mark> tags lets a later term match
+     inside a tag and corrupt it. */
   function snippet(txt, ts) {
-    var low = txt.toLowerCase(), at = -1;
-    for (var i = 0; i < ts.length && at === -1; i++) at = low.indexOf(ts[i]);
-    if (at === -1) at = 0;
-    var from = Math.max(0, at - 90), to = Math.min(txt.length, from + 230);
-    var cut = txt.slice(from, to);
-    if (from > 0) cut = cut.replace(/^\S*\s/, '…');
-    if (to < txt.length) cut = cut.replace(/\s\S*$/, ' …');
-    var html = esc(cut);
+    var low = txt.toLowerCase(), marks = [];
     ts.forEach(function (t) {
-      if (t.length < 3) return;
-      html = html.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi'), '<mark>$1</mark>');
+      var re = rx(t); re.lastIndex = 0;
+      var m;
+      while ((m = re.exec(low)) !== null) {
+        var lead = m[1] ? m[1].length : 0;
+        marks.push([m.index + lead, m.index + lead + m[2].length]);
+        if (re.lastIndex <= m.index) re.lastIndex = m.index + 1;
+      }
     });
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var merged = [];
+    marks.forEach(function (r) {
+      var last = merged[merged.length - 1];
+      if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+      else merged.push([r[0], r[1]]);
+    });
+
+    var at = merged.length ? merged[0][0] : 0;
+    var from = Math.max(0, at - 90), to = Math.min(txt.length, from + 230);
+    var html = '', pos = from;
+    merged.forEach(function (r) {
+      if (r[1] <= from || r[0] >= to) return;
+      var s = Math.max(r[0], from), e = Math.min(r[1], to);
+      if (s < pos) return;
+      html += esc(txt.slice(pos, s)) + '<mark>' + esc(txt.slice(s, e)) + '</mark>';
+      pos = e;
+    });
+    html += esc(txt.slice(pos, to));
+    if (from > 0) html = '… ' + html;
+    if (to < txt.length) html = html + ' …';
     return html;
   }
 

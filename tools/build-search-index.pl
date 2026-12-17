@@ -16,7 +16,8 @@ sub strip {
   my ($s) = @_;
   $s =~ s/<script\b.*?<\/script>//gis;
   $s =~ s/<style\b.*?<\/style>//gis;
-  $s =~ s/<figcaption\b.*?<\/figcaption>//gis;
+  # Captions are kept: on this site they carry real content, not just
+  # a label (the fig. 3.12 caption explains the earthing, for instance).
   $s =~ s/<[^>]+>/ /gs;
   $s =~ s/&nbsp;/ /g; $s =~ s/&minus;/-/g; $s =~ s/&mdash;/-/g; $s =~ s/&rarr;/->/g;
   $s =~ s/&amp;/&/g; $s =~ s/&lt;/</g; $s =~ s/&gt;/>/g; $s =~ s/&sub\d;//g;
