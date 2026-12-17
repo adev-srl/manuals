@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual Output — OxyTrend — ADEV</title>
-<meta name="description" content="Forcing a fixed current to check the loop and the receiving system, and how to get back out of it.">
+<meta name="description" content="What Manual Output does on the ADEV OxyTrend, when it is legitimate to use it, and how to get back out of it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/ma-output/">mA Output</a><i>/</i>Manual Output</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">mA Output</a><i>/</i>Manual Output</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -32,19 +32,88 @@
       <div class="hero">
         <div class="eyebrow">4-20 mA output</div>
         <h1>Manual Output</h1>
-        <p>Forcing a fixed current to check the loop and the receiving system, and how to get back out of it.</p>
+        <p>Manual Output disconnects the current from the measurement and holds it at a fixed value. It is a commissioning tool, and it is the single most common cause of a reading that will not match the instrument.</p>
       </div>
 
       <main>
-        <section>
-          <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version, with a short animation of the instrument, as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
+
+        <section id="warning">
+          <h2>Read this first</h2>
+          <div class="note crit">
+            <div class="tag">Do not leave it here</div>
+            <h4>For normal operation the setting must always be Automatic Output</h4>
+            <p>This is the manufacturer's instruction, not a preference. While Manual Output is selected, the transmitter keeps measuring and the display keeps showing the truth, but the 4-20 mA loop carries a fixed figure that has nothing to do with the gas.</p>
+            <p>Nothing on the measurement page announces it. The display looks completely normal. The only indication is the asterisk in the mA Output menu.</p>
           </div>
-          <p><a href="../../oxytrend/ma-output/">Back to mA Output</a></p>
         </section>
+
+        <section id="where">
+          <h2>Where the setting lives</h2>
+          <p>Manual Output and Automatic Output are not sub-menus. They are the last two rows of the <b>mA Output</b> menu itself, and the asterisk <code>*</code> marks whichever one is in force. Pressing <kbd>RIGHT</kbd> on a row selects it.</p>
+          <div class="lcdrow">
+            <div class="lcd">
+              <div class="bar">mA OUTPUT</div>
+              <div class="rows">
+                <div class="r"><span class="cur"></span><span class="lb">mA Output Range</span><span class="vl"></span></div>
+                <div class="r"><span class="cur"></span><span class="lb">mA Output Error</span><span class="vl"></span></div>
+                <div class="r"><span class="cur"></span><span class="lb">Custom Range</span><span class="vl"></span></div>
+                <div class="r"><span class="cur"></span><span class="lb">Manual Output</span><span class="vl">*</span></div>
+                <div class="r"><span class="cur">&gt;</span><span class="lb">Automatic Output</span><span class="vl"></span></div>
+              </div>
+            </div>
+          </div>
+          <p>In the screen above the asterisk is on <b>Manual Output</b>. That instrument is not sending its measurement anywhere.</p>
+        </section>
+
+        <section id="use">
+          <h2>When it is the right tool</h2>
+          <ul>
+            <li><b>Proving the loop.</b> Force a known current and confirm the control system displays the matching concentration. It separates a wiring or scaling problem from a measurement problem in one step.</li>
+            <li><b>Checking the receiving instrument.</b> Verify that a recorder or indicator is reading the loop correctly without waiting for the process to move.</li>
+            <li><b>Holding the loop steady during work</b> that would otherwise trip alarms downstream.</li>
+          </ul>
+          <p>In all three cases, put it back to Automatic Output the moment you are finished. If the work is a calibration rather than a loop test, use <a href="../calibration/frozen.html">Frozen Output in CAL</a> instead, which comes back on its own.</p>
+        </section>
+
+        <section id="watch">
+          <h2>Getting back to Automatic</h2>
+          <figure class="clip">
+            <img src="../../assets/media/oxytrend-ma-automatic-output.gif"
+                 alt="Animation showing the asterisk being moved from Manual Output to Automatic Output in the mA Output menu of the OxyTrend."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Finding the asterisk on Manual Output and moving it back.</b> Display and menus reproduced from user manual mnOxyTrend rel. 2.4, section 6.7.4.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../assets/media/oxytrend-ma-automatic-output.gif" download>Download this animation</a> to attach it to an email.</p>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>mA output</b> with <kbd>RIGHT</kbd>.</li>
+            <li>Look at the last two rows and note where the asterisk is.</li>
+            <li>Move the cursor onto <b>Automatic Output</b> and press <kbd>RIGHT</kbd>. The asterisk moves.</li>
+            <li>Press <kbd>LEFT</kbd> twice to return to the measurement page. The loop now follows the measurement.</li>
+          </ol>
+        </section>
+
+        <section id="diagnose">
+          <h2>Diagnosing it from a distance</h2>
+          <p class="lede">If you cannot get to the instrument, these two checks separate Manual Output from the other causes.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Observation</th><th>What it points to</th></tr></thead>
+              <tbody>
+                <tr><td>The control system value never moves, whatever the process does</td><td>Manual Output, or a broken loop. Check this page first.</td></tr>
+                <tr><td>The value moves but is wrong by a constant factor</td><td>A range mismatch between the transmitter and the PLC scaling. See <a href="output-range.html">mA Output Range</a>.</td></tr>
+                <tr><td>The value is negative or pinned high</td><td>Out of range. See <a href="output-error.html">mA Output Error</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Over ModBus the state can be read directly: holding register <b>250</b> carries the output routing, and <b>251</b> the value held for manual output. Register 251 updates without resetting the instrument.</p>
+        </section>
+
+        <div class="seq">
+          <a href="custom-range.html"><div class="d">Previous</div><div class="t">Custom Range</div></a>
+          <a href="automatic-output.html"><div class="d">Next</div><div class="t">Automatic Output</div></a>
+        </div>
+
       </main>
     </div>
   </div>

@@ -32,7 +32,7 @@
       <div class="hero">
         <div class="eyebrow">4-20 mA output</div>
         <h1>mA Output Range</h1>
-        <p>This is the setting that decides what 4 mA and 20 mA mean. Nineteen ranges are selectable, plus one you define yourself.</p>
+        <p>This is the setting that decides what 4 mA and 20 mA mean. Eighteen preset ranges, plus a custom range you define yourself and an automatic mode.</p>
       </div>
 
       <main>
@@ -52,10 +52,10 @@
         <section id="select">
           <h2>Selecting a range</h2>
           <ol class="steps">
-            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd> in that order. A tick appears top left for each correct key, and the main menu opens on the third.</li>
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd> in that order. A tick appears for each correct key, and the main menu opens on the third.</li>
             <li>Scroll to <b>mA output</b> and press <kbd>RIGHT</kbd>.</li>
             <li>Select <b>mA Output Range</b> and press <kbd>RIGHT</kbd>. The list runs over four screens of five rows; the screen number is in the title bar.</li>
-            <li>Scroll to the range you want and press <kbd>RIGHT</kbd>. The asterisk <code>*</code> moves onto it, which is what makes it the active range.</li>
+            <li>Scroll to the range you want with <kbd>UP</kbd> and <kbd>DOWN</kbd>, then press <kbd>RIGHT</kbd>. The asterisk <code>*</code> moves onto it, which is what makes it the active range.</li>
             <li>Press <kbd>LEFT</kbd> twice to return to the measurement page. The bottom line now shows the new range.</li>
           </ol>
           <div class="lcdrow">
@@ -70,23 +70,69 @@
               </div>
             </div>
           </div>
+          <div class="note info">
+            <div class="tag">Where it came from</div>
+            <h4>The range your instrument arrived with is on its certificate</h4>
+            <p>The default range is set at the factory to the figure given on the order, and it is recorded on the certificate supplied with the instrument. You can change it at any time; the certificate stays the record of what was agreed.</p>
+          </div>
         </section>
 
         <section id="list">
-          <h2>The nineteen ranges</h2>
-          <p class="lede">Five per screen, four screens. The custom range is the fourth row of the last screen.</p>
+          <h2>The ranges</h2>
+          <p class="lede">Five rows per screen, four screens. Custom is the fourth row of the last screen.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Screen</th><th>Ranges</th></tr></thead>
+              <thead><tr><th>Screen</th><th>Rows</th></tr></thead>
               <tbody>
-                <tr><td>1/4</td><td>0-10, 0-20, 0-50, 0-100, 0-200 ppm &nbsp;(R01-R05)</td></tr>
-                <tr><td>2/4</td><td>0-500, 0-1000, 0-2000, 0-5000 ppm, 0-1% &nbsp;(R06-R10)</td></tr>
-                <tr><td>3/4</td><td>0-2%, 0-5%, 0-10%, 0-21%, 0-25% &nbsp;(R11-R15)</td></tr>
-                <tr><td>4/4</td><td>0-50%, 0-100%, 90-100%, <b>Custom</b>, AutoRange &nbsp;(R16-R19)</td></tr>
+                <tr><td>1/4</td><td>0-10 <b>R01</b> &middot; 0-20 <b>R02</b> &middot; 0-50 <b>R03</b> &middot; 0-100 <b>R04</b> &middot; 0-200 ppm <b>R05</b></td></tr>
+                <tr><td>2/4</td><td>0-500 <b>R06</b> &middot; 0-1000 <b>R07</b> &middot; 0-2000 <b>R08</b> &middot; 0-5000 ppm <b>R09</b> &middot; 0-1% <b>R10</b></td></tr>
+                <tr><td>3/4</td><td>0-2% <b>R11</b> &middot; 0-5% <b>R12</b> &middot; 0-10% <b>R13</b> &middot; 0-21% <b>R14</b> &middot; 0-25% <b>R15</b></td></tr>
+                <tr><td>4/4</td><td>0-50% <b>R16</b> &middot; 0-100% <b>R17</b> &middot; 90-100% <b>R18</b> &middot; <b>Custom R19</b> &middot; AutoRange</td></tr>
               </tbody>
             </table>
           </div>
-          <p>If none of the preset ranges matches what the control system expects, define your own on the <a href="custom-range.html">Custom Range</a> page, then come back here and put the asterisk on <b>Custom R19</b>.</p>
+          <p>If none of the presets matches what the control system expects, define your own on the <a href="custom-range.html">Custom Range</a> page, then come back here and put the asterisk on <b>Custom R19</b>.</p>
+        </section>
+
+        <section id="choosing">
+          <h2>Choosing the right one</h2>
+          <p>The <b>display</b> always shows the true oxygen value, whatever it is, even outside the selected range. Only the output is bounded. So the range is chosen for the benefit of the control system, not the operator at the instrument.</p>
+          <div class="grid c2">
+            <div class="card">
+              <div class="n">TOO NARROW</div>
+              <h3>The reading exceeds full scale</h3>
+              <p>The output saturates and is driven to the error value. Move to a wider range.</p>
+            </div>
+            <div class="card">
+              <div class="n">TOO WIDE</div>
+              <h3>The reading sits far below full scale</h3>
+              <p>The whole process occupies a fraction of a milliamp and resolution is wasted. Move to a narrower range.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="codes">
+          <h2>Why the ranges are coded</h2>
+          <p>Each range carries a code, R01 to R19. With the external <b>8RO4DI</b> I/O module fitted, a relay can be assigned to a range code so the acquisition system is told which range is currently selected. Without that module the codes are simply labels.</p>
+        </section>
+
+        <section id="autorange">
+          <h2>AutoRange</h2>
+          <p>With AutoRange selected the transmitter rescales the 4-20 mA output dynamically, choosing the range it judges best for the present reading. The control system therefore receives a current whose meaning changes over time.</p>
+          <div class="note crit">
+            <div class="tag">Use with care</div>
+            <h4>AutoRange is not advisable without an external I/O board</h4>
+            <p>Unless the acquisition system is told which range is in use, through relays on one of the external I/O boards, a given current cannot be interpreted. 12 mA might be half of 10 ppm or half of 100%.</p>
+          </div>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Mode</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>AutoRange (full)</td><td>Active across all the ranges in the menu.</td></tr>
+                <tr><td>AutoRange (user)</td><td>Active only on a limited set of ranges, chosen and configured when the instrument was ordered. Which ones they are is stated on the certificate supplied with the instrument.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section id="scaling">
@@ -107,7 +153,7 @@
           <div class="note info">
             <div class="tag">Out of range</div>
             <h4>Beyond the ends of the scale</h4>
-            <p>With the factory setting <b>NAMUR NE43</b>, the output goes to <b>21 mA</b> above full scale and just under 4 mA below zero. On a narrow range this happens easily, and a PLC scaling a current below 4 mA linearly will display a small negative value. See <a href="output-error.html">mA Output Error</a>.</p>
+            <p>With the factory setting <b>NAMUR NE43</b>, the output is driven to a fixed <b>21 mA</b> above full scale and a fixed <b>3.6 mA</b> below zero, and alarm <b>R</b> appears on the measurement page. See <a href="output-error.html">mA Output Error</a>.</p>
           </div>
         </section>
 
@@ -123,14 +169,13 @@
 
         <section id="modbus">
           <h2>Over ModBus</h2>
-          <p class="lede">In Slave mode the range is one register write.</p>
           <div class="wrap-x">
             <table>
               <thead><tr><th>Register</th><th>Type</th><th>Value</th></tr></thead>
               <tbody>
-                <tr><td>HR 11</td><td>Integer</td><td>Output range, 0-18. <b>18</b> selects Custom.</td></tr>
-                <tr><td>HR 73</td><td>Float (2 words)</td><td>Custom range begin</td></tr>
-                <tr><td>HR 75</td><td>Float (2 words)</td><td>Custom range end</td></tr>
+                <tr><td>HR 11</td><td>Integer</td><td>Output range selector. <b>18</b> selects Custom.</td></tr>
+                <tr><td>HR 73</td><td>Float, 2 words</td><td>Custom range begin</td></tr>
+                <tr><td>HR 75</td><td>Float, 2 words</td><td>Custom range end</td></tr>
               </tbody>
             </table>
           </div>

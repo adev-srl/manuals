@@ -29,10 +29,10 @@ var NAV = {
     {
       title: 'mA Output', path: 'oxytrend/ma-output/', items: [
         { title: 'mA Output Range',  path: 'oxytrend/ma-output/output-range.html',    ready: true,  clip: true  },
-        { title: 'mA Output Error',  path: 'oxytrend/ma-output/output-error.html',    ready: false, clip: false },
+        { title: 'mA Output Error',  path: 'oxytrend/ma-output/output-error.html',    ready: true , clip: false },
         { title: 'Custom Range',     path: 'oxytrend/ma-output/custom-range.html',    ready: true , clip: true  },
-        { title: 'Manual Output',    path: 'oxytrend/ma-output/manual-output.html',   ready: false, clip: true  },
-        { title: 'Automatic Output', path: 'oxytrend/ma-output/automatic-output.html',ready: false, clip: false }
+        { title: 'Manual Output',    path: 'oxytrend/ma-output/manual-output.html',   ready: true , clip: true  },
+        { title: 'Automatic Output', path: 'oxytrend/ma-output/automatic-output.html',ready: true , clip: false }
       ]
     },
     {

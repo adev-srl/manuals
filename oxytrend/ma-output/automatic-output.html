@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automatic Output — OxyTrend — ADEV</title>
-<meta name="description" content="Returning the output to following the measurement. The single most common cause of an output that does not match the reading.">
+<meta name="description" content="Automatic Output is the normal operating state of the ADEV OxyTrend 4-20 mA loop. How to confirm it is selected and why it matters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
   <nav class="sidebar" id="sidebar"></nav>
   <div class="content">
     <div class="topbar">
-      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../../oxytrend/">OxyTrend</a><i>/</i><a href="../../oxytrend/ma-output/">mA Output</a><i>/</i>Automatic Output</div>
+      <div class="crumbs"><a href="../../">Products</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">mA Output</a><i>/</i>Automatic Output</div>
       <div class="tools" id="tools"></div>
     </div>
 
@@ -32,19 +32,64 @@
       <div class="hero">
         <div class="eyebrow">4-20 mA output</div>
         <h1>Automatic Output</h1>
-        <p>Returning the output to following the measurement. The single most common cause of an output that does not match the reading.</p>
+        <p>The output follows the measurement. This is the factory setting and the only setting for normal operation.</p>
       </div>
 
       <main>
-        <section>
+
+        <section id="what">
+          <h2>What it means</h2>
+          <p>With Automatic Output selected, the current on the loop is computed continuously from the oxygen reading and the selected <a href="output-range.html">output range</a>. Change the process and the current follows; change the range and the meaning of the current changes with it.</p>
           <div class="note info">
-            <div class="tag">In preparation</div>
-            <h4>This page is not written yet</h4>
-            <p>The procedure is covered in the official user manual. This page will carry the step-by-step version as soon as it is ready.</p>
-            <p>For the moment, please refer to user manual mnOxyTrend rel. 2.4, or contact technical support.</p>
+            <div class="tag">Factory setting</div>
+            <h4>Every OxyTrend leaves the factory on Automatic Output</h4>
+            <p>If an instrument is not on Automatic Output, somebody changed it. That is worth knowing when a loop stops tracking: it is a configuration event, not a drift or a failure.</p>
           </div>
-          <p><a href="../../oxytrend/ma-output/">Back to mA Output</a></p>
         </section>
+
+        <section id="confirm">
+          <h2>Confirming it is selected</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>mA output</b> with <kbd>RIGHT</kbd>.</li>
+            <li>The asterisk <code>*</code> should be on the last row, <b>Automatic Output</b>. If it is on <b>Manual Output</b>, move the cursor down one row and press <kbd>RIGHT</kbd>.</li>
+          </ol>
+          <div class="lcdrow">
+            <div class="lcd">
+              <div class="bar">mA OUTPUT</div>
+              <div class="rows">
+                <div class="r"><span class="cur"></span><span class="lb">mA Output Range</span><span class="vl"></span></div>
+                <div class="r"><span class="cur"></span><span class="lb">mA Output Error</span><span class="vl"></span></div>
+                <div class="r"><span class="cur"></span><span class="lb">Custom Range</span><span class="vl"></span></div>
+                <div class="r"><span class="cur"></span><span class="lb">Manual Output</span><span class="vl"></span></div>
+                <div class="r"><span class="cur">&gt;</span><span class="lb">Automatic Output</span><span class="vl">*</span></div>
+              </div>
+            </div>
+          </div>
+          <p>This is what a correctly configured instrument looks like. The animation on the <a href="manual-output.html">Manual Output</a> page shows the asterisk being moved back.</p>
+        </section>
+
+        <section id="still">
+          <h2>If it is on Automatic and the loop still disagrees</h2>
+          <p class="lede">Then the routing is right and the problem is elsewhere. Work through these in order.</p>
+          <ol class="steps">
+            <li><b>Compare the range.</b> The bottom line of the measurement page shows the range the output is scaled on. It must match the scaling configured in the PLC exactly. A mismatch gives readings wrong by a constant factor. See <a href="output-range.html">mA Output Range</a>.</li>
+            <li><b>Check for an out-of-range condition.</b> An <b>R</b> on the display with a warning triangle means the output is pinned at 3.6 or 21 mA. See <a href="output-error.html">mA Output Error</a>.</li>
+            <li><b>Measure the actual current.</b> Read the output in microamps under <a href="../service/diagnostic.html">Service &rarr; Diagnostic</a> and compare it with what the control system believes it is receiving. If those two disagree, the problem is in the wiring or the receiving card, not in the transmitter.</li>
+            <li><b>Check the load.</b> The loop resistance must be within what the supply allows: <code>RL max = [(VDC &minus; 16.5) / 23] &times; 1000</code>, about 325 &#8486; at 24 V. Too much load and the current cannot reach 20 mA.</li>
+          </ol>
+        </section>
+
+        <section id="modbus">
+          <h2>Over ModBus</h2>
+          <p>Holding register <b>250</b> carries the output routing. Reading it is the quickest way to confirm the state of a transmitter you cannot reach, without anybody having to walk to the instrument.</p>
+        </section>
+
+        <div class="seq">
+          <a href="manual-output.html"><div class="d">Previous</div><div class="t">Manual Output</div></a>
+          <a href="./"><div class="d">Up</div><div class="t">mA Output</div></a>
+        </div>
+
       </main>
     </div>
   </div>

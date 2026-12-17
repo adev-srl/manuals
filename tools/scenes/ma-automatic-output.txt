@@ -1,0 +1,17 @@
+TITLE=ADEV OxyTrend  -  Manual and Automatic Output
+
+measure | ticks=0 | val=2.187 | range=0-100ppm | pct=2 | d=170 | cap=Symptom: the display reads correctly but the control system shows a value that does not follow it. Start here.
+measure | ticks=1 | val=2.187 | range=0-100ppm | pct=2 | key=DOWN | d=60 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+measure | ticks=2 | val=2.187 | range=0-100ppm | pct=2 | key=LEFT | d=60 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+measure | ticks=3 | val=2.187 | range=0-100ppm | pct=2 | key=RIGHT | d=60 | cap=Press DOWN, LEFT, RIGHT to open the menu.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | d=90 | cap=Open mA output.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | key=RIGHT | d=70 | cap=Open mA output.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | star=3 | d=230 | cap=Look at the last two rows. The asterisk is on Manual Output, so the current leaving the transmitter is a fixed value and is ignoring the measurement.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=1 | star=3 | key=DOWN | d=50 | cap=Move the cursor down to Automatic Output.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=2 | star=3 | key=DOWN | d=50 | cap=Move the cursor down to Automatic Output.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=3 | star=3 | key=DOWN | d=50 | cap=Move the cursor down to Automatic Output.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=4 | star=3 | key=DOWN | d=120 | cap=Move the cursor down to Automatic Output.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=4 | star=3 | key=RIGHT | d=80 | cap=Press RIGHT. The asterisk moves onto Automatic Output and the current starts following the measurement again.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=4 | star=4 | d=230 | cap=Press RIGHT. The asterisk moves onto Automatic Output and the current starts following the measurement again.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=4 | star=4 | key=LEFT | d=70 | cap=This is where the asterisk must stay for normal operation. Leave it on Automatic Output.
+measure | ticks=0 | val=2.187 | range=0-100ppm | pct=2 | d=230 | cap=This is where the asterisk must stay for normal operation. Leave it on Automatic Output.
