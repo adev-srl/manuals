@@ -514,3 +514,45 @@ footer .sp{width:100%;font-size:12px;color:#6c7481;border-top:1px solid var(--st
   .toc,.sfilter,.sprog{display:none!important}
   .inner.has-toc{display:block;max-width:100%}
 }
+
+/* ------------------------------------------------------------------
+   "mA" is a unit: lowercase m, capital A. CSS uppercasing turned it
+   into "MA" wherever it appeared. These contexts can carry it, so they
+   keep their label styling without forcing capitals.
+   ------------------------------------------------------------------ */
+.crumbs,
+.eyebrow,
+.gitems a.idx,
+thead th,
+.pcard .meta span{text-transform:none}
+.eyebrow{letter-spacing:.14em;font-size:11.5px}
+.crumbs{letter-spacing:.03em;font-size:12px}
+.gitems a.idx{letter-spacing:.06em;font-size:11.5px}
+thead th{letter-spacing:.07em;font-size:11.5px}
+.pcard .meta span{letter-spacing:.05em;font-size:11px}
+
+/* make the product card read as a door, not a panel */
+.pcard{position:relative}
+.pcard .go{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+  background:var(--red);color:#fff;border-radius:8px;
+  padding:10px 17px;font:600 14.5px/1 var(--sans);
+  transition:background .14s;
+}
+.pcard .go b{font-weight:600;transition:transform .14s}
+.pcard:hover .go{background:var(--red-dk)}
+.pcard:hover .go b{transform:translateX(3px)}
+@media print{.pcard .go{display:none}}
+
+/* static picture of a menu as it appears on the instrument */
+figure.shot-menu{
+  margin:0 0 24px;display:flex;flex-direction:column;align-items:center;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:linear-gradient(160deg,#fbfcfd,#f0f2f5);
+}
+figure.shot-menu img{width:340px;max-width:100%;margin:14px auto 6px}
+figure.shot-menu figcaption{
+  width:100%;padding:12px 18px;border-top:1px solid var(--line);
+  background:var(--paper);font-size:13.5px;line-height:1.5;color:var(--ink-3);
+}
+@media (max-width:620px){figure.shot-menu img{width:88%}}

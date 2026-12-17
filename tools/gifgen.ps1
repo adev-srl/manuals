@@ -4,7 +4,9 @@
 
 param(
   [Parameter(Mandatory=$true)][string]$Scene,
-  [Parameter(Mandatory=$true)][string]$Out
+  [Parameter(Mandatory=$true)][string]$Out,
+  [switch]$Still,
+  [int]$Frame = 0
 )
 
 $code = @'
@@ -57,6 +59,7 @@ public static class OxyGif
     }
 
     static string HeaderTitle = "ADEV OxyTrend";
+    static bool Bare = false;
 
     // ---------------- scene parsing ----------------
     static List<F> Parse(string path)
@@ -132,8 +135,10 @@ public static class OxyGif
         using (var bMuted = new SolidBrush(MUTED))
         using (var bAcc = new SolidBrush(ACCENT))
         {
+            if (!Bare) {
             g.DrawString(HeaderTitle, fTitle, bInk, 26, 16);
             g.FillRectangle(bAcc, 26, 42, 588, 2);
+            }
 
             using (var bAlu = new SolidBrush(ALU))
             using (var pEdge = new Pen(ALU_EDGE, 1.5f))
@@ -164,6 +169,7 @@ public static class OxyGif
 
             DrawKeys(g, f.Key);
 
+            if (!Bare)
             using (var fCap = new Font("Segoe UI", 10.5f))
             {
                 var lines = Wrap(g, f.Cap, fCap, 580);
@@ -171,6 +177,7 @@ public static class OxyGif
                 foreach (var ln in lines) { g.DrawString(ln, fCap, bInk, 28, y); y += 21; }
             }
 
+            if (!Bare)
             using (var fSm = new Font("Segoe UI", 8.5f))
             using (var sfR = new StringFormat { Alignment = StringAlignment.Far })
             using (var bLine = new SolidBrush(LINE))
@@ -369,6 +376,33 @@ public static class OxyGif
             g.FillPolygon(bi, p);
     }
 
+    // ---------------- single still frame ----------------
+    // Renders one frame with no caption, progress bar or header, cropped to the
+    // instrument face. Used for the static menu pictures on the section pages.
+    public static string Still(string scenePath, string outPath, int index)
+    {
+        var steps = Parse(scenePath);
+        if (index < 0 || index >= steps.Count) index = 0;
+        int cx0 = CX - R - 10, cy0 = CY - R - 10, cw = (R + 10) * 2, ch = (R + 10) * 2;
+        using (var bmp = new Bitmap(W, H))
+        using (var g = Graphics.FromImage(bmp))
+        {
+            Bare = true;
+            DrawFrame(g, steps[index], 1);
+            Bare = false;
+            using (var crop = new Bitmap(cw, ch))
+            using (var g2 = Graphics.FromImage(crop))
+            {
+                g2.Clear(BG);
+                g2.DrawImage(bmp, new Rectangle(0, 0, cw, ch), cx0, cy0, cw, ch, GraphicsUnit.Pixel);
+                crop.Save(outPath, System.Drawing.Imaging.ImageFormat.Png);
+            }
+        }
+        var fi2 = new FileInfo(outPath);
+        return outPath + "|" + cw + "x" + ch + "|" + fi2.Length;
+    }
+
+
     // ---------------- quantize + GIF ----------------
     public static string Build(string scenePath, string outPath)
     {
@@ -500,7 +534,12 @@ public static class OxyGif
 '@
 
 Add-Type -TypeDefinition $code -ReferencedAssemblies 'System.Drawing' -ErrorAction Stop
-
-$res = [OxyGif]::Build((Resolve-Path $Scene).Path, $Out)
-$p = $res -split '\|'
-"{0}  frames {1}  colours {2}  steps {4}  {3} bytes ({5} KB)" -f $p[0], $p[1], $p[2], $p[3], $p[4], [math]::Round($p[3]/1KB)
+if ($Still) {
+  $res = [OxyGif]::Still((Resolve-Path $Scene).Path, $Out, $Frame)
+  $p = $res.Split([char]124)
+  "{0}  {1}  {2} bytes" -f $p[0], $p[1], $p[2]
+} else {
+  $res = [OxyGif]::Build((Resolve-Path $Scene).Path, $Out)
+  $p = $res.Split([char]124)
+  "{0}  frames {1}  colours {2}  steps {4}  {3} bytes ({5} KB)" -f $p[0], $p[1], $p[2], $p[3], $p[4], [math]::Round($p[3]/1KB)
+}
