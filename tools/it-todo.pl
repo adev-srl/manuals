@@ -16,7 +16,9 @@ sub walk { my ($d)=@_; opendir(my $h,$d) or return;
   for my $e (sort readdir $h) { next if $e =~ /^\./; my $p="$d/$e";
     if (-d $p) { walk($p) } elsif ($e =~ /\.html$/) { push @files,$p } }
   closedir $h; }
-walk(@ARGV ? $ARGV[0] : 'it');
+my $arg = @ARGV ? $ARGV[0] : "it";
+# accept a single file as well as a directory
+if (-f $arg) { @files = ($arg) } else { walk($arg) }
 
 my $total = 0;
 for my $f (sort @files) {

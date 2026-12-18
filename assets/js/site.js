@@ -399,10 +399,26 @@ var STR = {
       .replace(/[^\p{L}\p{N}\s]/gu, ' ')
       .split(/\s+/).filter(Boolean);
   }
+  /* The map above is written Italian -> English, for an Italian word typed
+     at the English manual. On the Italian manual the pages are already
+     Italian, so the same map is used the other way round: an English word
+     typed there is answered with its Italian equivalents. */
+  var SYN = IT;
+  if (lang === "it") {
+    SYN = {};
+    for (var k in IT) {
+      if (!IT.hasOwnProperty(k)) continue;
+      IT[k].split(" ").forEach(function (en) {
+        if (!en) return;
+        SYN[en] = SYN[en] ? SYN[en] + " " + k : k;
+      });
+    }
+  }
+
   function terms(q) {
     var out = [], seen = {};
     norm(q).forEach(function (w) {
-      var list = IT[w] ? IT[w].split(' ') : [w];
+      var list = SYN[w] ? SYN[w].split(" ") : [w];
       list.push(w);
       list.forEach(function (t) {
         /* One-character terms are kept: the alarm letters P, H, L, S, R, T

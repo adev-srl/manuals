@@ -1,16 +1,28 @@
 #!/usr/bin/perl
-# Builds assets/search-index.json from the published HTML.
-# One record per <section id="...">, plus one per page for the hero.
+# Builds the search index from the published HTML: one record per
+# <section id>, plus one per page for the hero and one per FAQ entry.
+#
+# Run it twice, once per language:
+#   perl tools/build-search-index.pl        -> assets/search-index.json
+#   perl tools/build-search-index.pl it     -> assets/search-index-it.json
+# Paths in each index are relative to that language root, so the same
+# record shape serves both.
 use strict; use warnings;
+
+my $LANG = (@ARGV && $ARGV[0] eq "it") ? "it" : "";
+my $ROOT = $LANG ? "./$LANG" : ".";
+my $OUT  = $LANG ? "assets/search-index-$LANG.json" : "assets/search-index.json";
 
 my @files;
 sub walk { my ($d)=@_; opendir(my $h,$d) or return;
   for my $e (sort readdir $h) { next if $e =~ /^\./;
     my $p = "$d/$e";
-    if (-d $p) { next if $e eq 'assets' || $e eq 'tools' || $e eq '.git'; walk($p) }
+    if (-d $p) { next if $e eq "assets" || $e eq "tools" || $e eq ".git";
+                 next if !$LANG && $e eq "it";   # the Italian tree has its own index
+                 walk($p) }
     elsif ($e =~ /\.html$/) { push @files, $p } }
   closedir $h; }
-walk('.');
+walk($ROOT);
 
 sub strip {
   my ($s) = @_;
@@ -30,7 +42,7 @@ my @recs;
 for my $f (@files) {
   open my $fh,'<',$f or next; local $/; my $html=<$fh>; close $fh;
   next if $html =~ /meta http-equiv="refresh"/i;   # redirect stubs
-  my $path = $f; $path =~ s|^\./||;
+  my $path = $f; $path =~ s|^\./||; $path =~ s|^$LANG/|| if $LANG;
 
   my ($title) = $html =~ m{<title>(.*?)</title>}s;
   $title = strip($title // $path);
@@ -65,7 +77,7 @@ for my $f (@files) {
 }
 
 sub esc { my $s=shift; $s =~ s/\\/\\\\/g; $s =~ s/"/\\"/g; $s =~ s/[\x00-\x1f]/ /g; return $s }
-open my $o,'>',"assets/search-index.json" or die $!;
+open my $o,">",$OUT or die $!;
 print $o "[\n";
 for my $i (0..$#recs) {
   my $r = $recs[$i];

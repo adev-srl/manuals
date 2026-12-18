@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schemi di collegamento — OxyTrend — ADEV</title>
-<meta name="description" content="Terminal layout and the three wiring configurations of the ADEV OxyTrend, drawn: 2-wire loop, 4-wire RS485, and 5-wire combined.">
+<meta name="description" content="Disposizione dei morsetti e le tre configurazioni di cablaggio dell’ADEV OxyTrend, disegnate: anello a 2 fili, RS485 a 4 fili e combinata a 5 fili.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Schemi di collegamento — OxyTrend — ADEV">
-<meta property="og:description" content="Terminal layout and the three wiring configurations of the ADEV OxyTrend, drawn: 2-wire loop, 4-wire RS485, and 5-wire combined.">
+<meta property="og:description" content="Disposizione dei morsetti e le tre configurazioni di cablaggio dell’ADEV OxyTrend, disegnate: anello a 2 fili, RS485 a 4 fili e combinata a 5 fili.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
       <div class="hero">
         <div class="eyebrow">Riferimento</div>
         <h1>Schemi di collegamento</h1>
-        <p>The same drawings as the manual, redrawn so they stay readable on a phone screen at the instrument. Terminal layout first, then the three ways of wiring it.</p>
+        <p>Gli stessi disegni del manuale, ridisegnati per restare leggibili sullo schermo di un telefono davanti allo strumento. Prima la disposizione dei morsetti, poi i tre modi di cablarlo.</p>
       </div>
 
       <main>
@@ -76,16 +76,16 @@
               <rect class="pad off" x="300" y="224" width="178" height="30" rx="5"/>
               <text class="t-w" x="389" y="244" text-anchor="middle">factory wired</text>
             </svg>
-            <figcaption><b>The three terminal blocks.</b> Removable screw terminals, 5.08 mm pitch, conductors up to 2.5 mm². Redrawn from fig. 3.11 of user manual mnOxyTrend rel. 2.4.</figcaption>
+            <figcaption><b>Le tre morsettiere.</b> Morsetti a vite estraibili, passo 5,08 mm, conduttori fino a 2,5 mm². Ridisegnato dalla fig. 3.11 del manuale utente mnOxyTrend rel. 2.4.</figcaption>
           </figure>
           <figure class="orig">
-            <img src="../../assets/img/fig-3-11-terminals.jpg" alt="Figure 3.11 of the OxyTrend user manual: the position of the three terminal blocks on the back of the PCB." width="1320" height="870" loading="lazy">
-            <figcaption><b>Fig. 3.11 &mdash; Posizione morsettiere.</b> The real board, from user manual mnOxyTrend rel. 2.4, page 23. J71 PWR along the top edge, J108 to the cell holder on the left, J70 COM at the bottom.</figcaption>
+            <img src="../../assets/img/fig-3-11-terminals.jpg" alt="Figura 3.11 del manuale utente OxyTrend: la posizione delle tre morsettiere sul retro della scheda." width="1320" height="870" loading="lazy">
+            <figcaption><b>Fig. 3.11 &mdash; Posizione morsettiere.</b> La scheda reale, dal manuale utente mnOxyTrend rel. 2.4, pagina 23. J71 PWR lungo il bordo superiore, J108 verso il porta-cella a sinistra, J70 COM in basso.</figcaption>
           </figure>
         </section>
 
         <section id="type1">
-          <h2>Type 1 &mdash; 4-20 mA current loop, two wires</h2>
+          <h2>Tipo 1 &mdash; anello di corrente 4-20 mA, due fili</h2>
           <figure class="schem">
             <svg viewBox="0 0 720 230" role="img" aria-label="Two-wire connection: loop plus to terminal plus, loop minus to terminal minus, W minus unused.">
               <rect class="body" x="30" y="30" width="250" height="170" rx="12"/>
@@ -107,12 +107,12 @@
               <text class="t-ext" x="580" y="130" text-anchor="middle">16.5 to 30 VDC supply</text>
               <text class="t-ext" x="580" y="150" text-anchor="middle">+ 4-20 mA input</text>
             </svg>
-            <figcaption><b>The passive two-wire loop.</b> The instrument takes its power from the same two wires that carry the signal. Maximum loop resistance depends on the supply voltage: about 325 Ω at 24 V.</figcaption>
+            <figcaption><b>L’anello passivo a due fili.</b> Lo strumento prende alimentazione dagli stessi due fili che portano il segnale. La resistenza massima dell’anello dipende dalla tensione di alimentazione: circa 325 Ω a 24 V.</figcaption>
           </figure>
         </section>
 
         <section id="type2">
-          <h2>Type 2 &mdash; RS485 only, four wires</h2>
+          <h2>Tipo 2 &mdash; solo RS485, quattro fili</h2>
           <figure class="schem">
             <svg viewBox="0 0 720 320" role="img" aria-label="Four-wire connection: supply to plus and minus with a jumper between minus and W minus, serial to D minus and D plus.">
               <rect class="body" x="30" y="26" width="250" height="268" rx="12"/>
@@ -148,21 +148,21 @@
               <text class="t-lbl" x="580" y="244" text-anchor="middle">RS485 master</text>
               <text class="t-ext" x="580" y="266" text-anchor="middle">PLC / DCS / converter</text>
             </svg>
-            <figcaption><b>Serial only.</b> Note the jumper between <code>&minus;</code> and <code>W&minus;</code>, drawn in red. Without it the instrument will not work in this configuration, and this is the most common wiring mistake on the OxyTrend.</figcaption>
+            <figcaption><b>Solo seriale.</b> Nota il ponticello fra <code>&minus;</code> e <code>W&minus;</code>, disegnato in rosso. Senza di esso lo strumento in questa configurazione non funziona, ed è l’errore di cablaggio più frequente sull’OxyTrend.</figcaption>
           </figure>
         </section>
 
         <section id="original">
-          <h2>The original drawing</h2>
-          <p class="lede">The same three configurations as they appear in the user manual, which also show the control room side and the screen.</p>
+          <h2>Il disegno originale</h2>
+          <p class="lede">Le stesse tre configurazioni come compaiono nel manuale utente, che mostra anche il lato sala controllo e lo schermo del cavo.</p>
           <figure class="orig">
-            <img src="../../assets/img/fig-3-12-wiring.png" alt="Figure 3.12 of the OxyTrend user manual: the three electrical connection schemes, control room side and field side." width="1380" height="1750" loading="lazy">
-            <figcaption><b>Fig. 3.12 &mdash; Schema dei collegamenti elettrici OxyTrend.</b> From user manual mnOxyTrend rel. 2.4, page 25. Note the dash-dot line separating the control room from the field, safe or hazardous area, and that the cable screen is earthed on the control room side only.</figcaption>
+            <img src="../../assets/img/fig-3-12-wiring.png" alt="Figura 3.12 del manuale utente OxyTrend: i tre schemi di collegamento elettrico, lato sala controllo e lato campo." width="1380" height="1750" loading="lazy">
+            <figcaption><b>Fig. 3.12 &mdash; Schema dei collegamenti elettrici OxyTrend.</b> Dal manuale utente mnOxyTrend rel. 2.4, pagina 25. Nota la linea tratto-punto che separa la sala controllo dal campo, area sicura o pericolosa, e che lo schermo del cavo è messo a terra solo dal lato sala controllo.</figcaption>
           </figure>
         </section>
 
         <section id="type3">
-          <h2>Type 3 &mdash; 4-20 mA and RS485 together, five wires</h2>
+          <h2>Tipo 3 &mdash; 4-20 mA e RS485 insieme, cinque fili</h2>
           <figure class="schem">
             <svg viewBox="0 0 720 320" role="img" aria-label="Five-wire connection: plus, minus and W minus all wired with no jumper, plus serial D minus and D plus.">
               <rect class="body" x="30" y="26" width="250" height="268" rx="12"/>
@@ -197,12 +197,12 @@
               <text class="t-lbl" x="580" y="244" text-anchor="middle">RS485 master</text>
               <text class="t-ext" x="580" y="266" text-anchor="middle">PLC / DCS / converter</text>
             </svg>
-            <figcaption><b>Both outputs at once.</b> All three power terminals are wired and there is <b>no</b> jumper. If the analog and serial outputs are taken at points far apart in the plant, use two separate cables through the two 1/2" NPT-F entries.</figcaption>
+            <figcaption><b>Entrambe le uscite insieme.</b> Tutti e tre i morsetti di alimentazione sono cablati e il ponticello <b>non</b> c’è. Se l’uscita analogica e quella seriale vengono portate in punti lontani dell’impianto, usa due cavi separati attraverso i due ingressi 1/2" NPT-F.</figcaption>
           </figure>
         </section>
 
         <section id="bus">
-          <h2>RS485 bus and termination</h2>
+          <h2>Bus RS485 e terminazione</h2>
           <figure class="schem">
             <svg viewBox="0 0 720 230" role="img" aria-label="RS485 bus with a master and three OxyTrend units in parallel, with a 120 ohm termination resistor at the last unit.">
               <rect class="ext" x="24" y="76" width="130" height="72" rx="10"/>
@@ -238,9 +238,9 @@
               <text class="t-note" x="676" y="70" text-anchor="middle">120 Ω</text>
               <text class="t-note" x="676" y="52" text-anchor="middle">last unit only</text>
             </svg>
-            <figcaption><b>Several instruments on one line.</b> Same baud rate and parity on every unit, a different address on each, exactly one master. Termination is normally unnecessary; over about 5 metres the line may need a 120 Ω (120 ohm) resistor across the terminals of the last unit only.</figcaption>
+            <figcaption><b>Più strumenti su una sola linea.</b> Stessa velocità e stessa parità su ogni unità, un indirizzo diverso per ciascuna, un solo master. La terminazione di norma non serve; oltre i 5 metri circa la linea può richiedere una resistenza da 120 Ω (120 ohm) ai morsetti della sola ultima unità.</figcaption>
           </figure>
-          <p>Up to 256 nodes, isolation 1.5 kVAC, 4800 to 115200 bps. Factory setting as slave: 38400, no parity, address 1. Settings on the <a href="settings/modbus.html">ModBUS</a> page, registers on the <a href="modbus-registers.html">register map</a>.</p>
+          <p>Fino a 256 nodi, isolamento 1,5 kVAC, da 4800 a 115200 bps. Impostazione di fabbrica come slave: 38400, nessuna parità, indirizzo 1. Le impostazioni sono nella pagina <a href="settings/modbus.html">ModBUS</a>, i registri nella <a href="modbus-registers.html">mappa dei registri</a>.</p>
         </section>
 
         <section id="io">
@@ -270,7 +270,7 @@
               <text class="t-lbl" x="648" y="104" text-anchor="middle">PLC</text>
               <text class="t-ext" x="648" y="124" text-anchor="middle">supervision</text>
             </svg>
-            <figcaption><b>How the relay module is driven.</b> The instrument acts as ModBus <b>master</b> on the RS485 line and the board must be configured to 38400 baud, no parity, address 20. See <a href="relays.html">relay outputs</a> and <a href="digital-inputs.html">digital inputs</a>.</figcaption>
+            <figcaption><b>Come viene pilotato il modulo relè.</b> Lo strumento fa da <b>master</b> ModBus sulla linea RS485 e la scheda va configurata a 38400 baud, nessuna parità, indirizzo 20. Vedi <a href="relays.html">uscite relè</a> e <a href="digital-inputs.html">ingressi digitali</a>.</figcaption>
           </figure>
         </section>
         <div class="seq">

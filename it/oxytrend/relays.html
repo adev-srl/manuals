@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uscite relè — OxyTrend — ADEV</title>
-<meta name="description" content="What the eight relays on the ADEV 8RO4DI module can be assigned to, how they are configured and when they are needed.">
+<meta name="description" content="A cosa si possono assegnare gli otto relè del modulo ADEV 8RO4DI, come si configurano e quando servono.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Uscite relè — OxyTrend — ADEV">
-<meta property="og:description" content="What the eight relays on the ADEV 8RO4DI module can be assigned to, how they are configured and when they are needed.">
+<meta property="og:description" content="A cosa si possono assegnare gli otto relè del modulo ADEV 8RO4DI, come si configurano e quando servono.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,16 +48,16 @@
       <div class="hero">
         <div class="eyebrow">Riferimento</div>
         <h1>Uscite relè</h1>
-        <p>The instrument on its own has one output, the 4-20 mA loop. Everything that needs a contact closure — alarms, a range indication, a calibration-in-progress signal — needs the external I/O board.</p>
+        <p>Lo strumento da solo ha una sola uscita, l’anello 4-20 mA. Tutto ciò che richiede la chiusura di un contatto — allarmi, un’indicazione di range, un segnale di calibrazione in corso — ha bisogno della scheda I/O esterna.</p>
       </div>
 
       <main>
         <section id="needed">
-          <h2>When you need them</h2>
-          <p>OxyTrend can be interfaced with several types of I/O module and board, <b>each integrating 8 relay outputs and 4 digital inputs</b>. The boards are driven by the instrument, set as <a href="settings/modbus.html">ModBus master</a>, over the RS485 line.</p>
+          <h2>Quando servono</h2>
+          <p>L’OxyTrend si può interfacciare con diversi tipi di modulo e scheda I/O, <b>ciascuno dei quali integra 8 uscite a relè e 4 ingressi digitali</b>. Le schede sono pilotate dallo strumento, impostato come <a href="settings/modbus.html">master ModBus</a>, sulla linea RS485.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Code</th><th>What it is</th></tr></thead>
+              <thead><tr><th>Codice</th><th>Che cos’è</th></tr></thead>
               <tbody>
                 <tr><td><b>A50045</b></td><td>DIN-rail I/O module</td></tr>
                 <tr><td><b>A44114</b></td><td>External I/O board, IP65, safe area</td></tr>
@@ -65,60 +65,60 @@
               </tbody>
             </table>
           </div>
-          <p>The relays are 8 SPDT. Without one of these boards the alarm types below can be configured in the menu but nothing happens, because there is no contact to operate. The only two alarms that also work on a bare instrument are <b>HIGH</b> and <b>LOW</b>, which show as <b>H</b> and <b>L</b> on the display.</p>
+          <p>I relè sono 8 di tipo SPDT. Senza una di queste schede i tipi di allarme elencati sotto si possono configurare nel menu ma non succede niente, perché non c’è alcun contatto da azionare. Gli unici due allarmi che funzionano anche su uno strumento nudo sono <b>HIGH</b> e <b>LOW</b>, che compaiono come <b>H</b> e <b>L</b> sul display.</p>
         </section>
 
         <section id="assign">
-          <h2>What a relay can be assigned to</h2>
-          <p>Each of the eight relays is one of the eight alarms, configured under <a href="settings/alarms.html">Settings &rarr; Alarms</a>.</p>
+          <h2>A cosa si può assegnare un relè</h2>
+          <p>Ciascuno degli otto relè è uno degli otto allarmi, configurati in <a href="settings/alarms.html">Impostazioni &rarr; Allarmi</a>.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Type</th><th>The contact tells the supervision system that</th></tr></thead>
+              <thead><tr><th>Type</th><th>Il contatto dice al sistema di supervisione che</th></tr></thead>
               <tbody>
-                <tr><td><b>HIGH</b></td><td>oxygen has gone above the threshold you set</td></tr>
-                <tr><td><b>LOW</b></td><td>oxygen has gone below the threshold you set</td></tr>
-                <tr><td>PwrS&gt; / PwrS&lt;</td><td>the supply voltage is above or below its threshold</td></tr>
-                <tr><td>Temp &gt; / Temp &lt;</td><td>the temperature is above or below its threshold</td></tr>
-                <tr><td><b>On CAL</b></td><td>a calibration is in progress</td></tr>
-                <tr><td><b>StsERR</b></td><td>cumulative error: any one or more of the above has occurred</td></tr>
-                <tr><td><b>Range contact</b></td><td>which measuring range is currently selected. Can be assigned to one or more ranges.</td></tr>
-                <tr><td>Disabled</td><td>nothing. The alarm reads OFF permanently.</td></tr>
+                <tr><td><b>HIGH</b></td><td>l’ossigeno è salito sopra la soglia che hai impostato</td></tr>
+                <tr><td><b>LOW</b></td><td>l’ossigeno è sceso sotto la soglia che hai impostato</td></tr>
+                <tr><td>PwrS&gt; / PwrS&lt;</td><td>la tensione di alimentazione è sopra o sotto la sua soglia</td></tr>
+                <tr><td>Temp &gt; / Temp &lt;</td><td>la temperatura è sopra o sotto la sua soglia</td></tr>
+                <tr><td><b>On CAL</b></td><td>è in corso una calibrazione</td></tr>
+                <tr><td><b>StsERR</b></td><td>errore cumulativo: si è verificato uno o più degli eventi precedenti</td></tr>
+                <tr><td><b>Range contact</b></td><td>quale range di misura è attualmente selezionato. Si può assegnare a uno o più range.</td></tr>
+                <tr><td>Disabled</td><td>niente. L’allarme risulta sempre OFF.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="params">
-          <h2>Timing and hysteresis</h2>
+          <h2>Tempi e isteresi</h2>
           <div class="wrap-x">
             <table>
               <thead><tr><th>Parameter</th><th>Meaning</th><th>Default</th></tr></thead>
               <tbody>
-                <tr><td>Threshold</td><td>Trip value. Only for PwrS&gt;, PwrS&lt;, Temp&gt;, Temp&lt;, HIGH, LOW. Unit follows <a href="display/range.html">O2 Range Display</a>.</td><td>&mdash;</td></tr>
-                <tr><td>Hysteresis</td><td>As a percentage of the threshold entered. Stops a relay chattering on a reading sitting on the trip point.</td><td>5%</td></tr>
-                <tr><td>Attack</td><td>Relay pick-up delay, in units of 100 ms. Set it to ride through short excursions you do not want to act on.</td><td>0</td></tr>
-                <tr><td>Release</td><td>Relay drop-out delay, in units of 100 ms.</td><td>10, so 1 s</td></tr>
+                <tr><td>Threshold</td><td>Valore di intervento. Solo per PwrS&gt;, PwrS&lt;, Temp&gt;, Temp&lt;, HIGH, LOW. L’unità segue <a href="display/range.html">Visualizzazione Range O2</a>.</td><td>&mdash;</td></tr>
+                <tr><td>Hysteresis</td><td>In percentuale della soglia inserita. Evita che un relè sfarfalli su una lettura ferma sul punto di intervento.</td><td>5%</td></tr>
+                <tr><td>Attack</td><td>Ritardo di eccitazione del relè, in unità da 100 ms. Impostalo per lasciar passare escursioni brevi su cui non vuoi intervenire.</td><td>0</td></tr>
+                <tr><td>Release</td><td>Ritardo di diseccitazione del relè, in unità da 100 ms.</td><td>10, so 1 s</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="rangecoding">
-          <h2>Range coding, and why it exists</h2>
-          <p>Each measuring range carries a code, R01 to R18, listed under <a href="ma-output/output-range.html">mA Output Range</a>. A relay assigned as a range contact tells the acquisition system <b>which range is currently selected</b>.</p>
+          <h2>La codifica dei range, e perché esiste</h2>
+          <p>Ogni range di misura porta un codice, da R01 a R18, elencato in <a href="ma-output/output-range.html">Range Uscita mA</a>. Un relè assegnato come contatto di range dice al sistema di acquisizione <b>quale range è selezionato in quel momento</b>.</p>
           <div class="note info">
-            <div class="tag">The reason</div>
-            <h4>Without it, 12 mA is ambiguous</h4>
-            <p>The 4-20 mA signal carries a percentage of full scale, not a concentration. On a 0-100 ppm range, 12 mA is 50 ppm; on a 0-1000 ppm range, the same 12 mA is 500 ppm. If anyone can change the range at the instrument, the control system needs to be told, or it will scale the current wrongly and report a confident, wrong number.</p>
+            <div class="tag">Il motivo</div>
+            <h4>Senza, 12 mA sono ambigui</h4>
+            <p>Il segnale 4-20 mA porta una percentuale di fondo scala, non una concentrazione. Su un range 0-100 ppm, 12 mA sono 50 ppm; su un range 0-1000 ppm, gli stessi 12 mA sono 500 ppm. Se qualcuno può cambiare il range sullo strumento, al sistema di controllo va detto, altrimenti scalerà male la corrente e riporterà un numero sicuro di sé e sbagliato.</p>
           </div>
-          <p>This is also what makes <b>AutoRange</b> usable. In AutoRange the instrument rescales the output dynamically to whichever range suits the current reading, so the control system cannot know the scaling unless relays tell it. The manual advises against AutoRange without one of the external I/O boards for exactly this reason.</p>
-          <p>At order time the AutoRange set can be limited to a chosen few ranges, for example 5 of the 18, so that a relay can be assigned to each and the acquisition system always knows which is in measurement. The set is recorded on the instrument certificate.</p>
+          <p>È anche ciò che rende utilizzabile <b>AutoRange</b>. In AutoRange lo strumento riscala dinamicamente l’uscita sul range che si adatta alla lettura del momento, quindi il sistema di controllo non può conoscere la scalatura se non glielo dicono i relè. Il manuale sconsiglia AutoRange senza una delle schede I/O esterne esattamente per questo motivo.</p>
+          <p>In fase di ordine l’insieme AutoRange si può limitare a pochi range scelti, per esempio 5 dei 18, così a ciascuno si può assegnare un relè e il sistema di acquisizione sa sempre quale è in misura. L’insieme è riportato sul certificato dello strumento.</p>
         </section>
 
         <section id="oncal">
-          <h2>The On CAL contact</h2>
-          <p>Worth setting on any instrument wired into a plant that acts on the reading. It tells the supervision system that the analyser is being calibrated, so a reading that is about to change completely can be ignored rather than acted on.</p>
-          <p>It pairs with <a href="calibration/frozen.html">Frozen Output in CAL</a>, which holds the 4-20 mA steady through the same period. One tells the system to disregard, the other makes sure there is nothing alarming to disregard.</p>
+          <h2>Il contatto On CAL</h2>
+          <p>Vale la pena impostarlo su qualsiasi strumento cablato in un impianto che agisce sulla lettura. Dice al sistema di supervisione che l’analizzatore è in calibrazione, così una lettura che sta per cambiare completamente può essere ignorata invece che seguita.</p>
+          <p>Fa coppia con <a href="calibration/frozen.html">Uscita Bloccata in CAL</a>, che tiene fermi i 4-20 mA per lo stesso periodo. Uno dice al sistema di ignorare, l’altro fa in modo che non ci sia niente di allarmante da ignorare.</p>
         </section>
         <div class="seq">
           <a href="gas-flow.html"><div class="d">Precedente</div><div class="t">Collegamenti gas e portata</div></a>

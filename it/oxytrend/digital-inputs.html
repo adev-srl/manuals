@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ingressi digitali — OxyTrend — ADEV</title>
-<meta name="description" content="Selecting the ADEV OxyTrend measuring range remotely through the four digital inputs on the 8RO4DI module.">
+<meta name="description" content="Selezionare a distanza il range di misura dell’ADEV OxyTrend tramite i quattro ingressi digitali del modulo 8RO4DI.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Ingressi digitali — OxyTrend — ADEV">
-<meta property="og:description" content="Selecting the ADEV OxyTrend measuring range remotely through the four digital inputs on the 8RO4DI module.">
+<meta property="og:description" content="Selezionare a distanza il range di misura dell’ADEV OxyTrend tramite i quattro ingressi digitali del modulo 8RO4DI.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,24 +48,24 @@
       <div class="hero">
         <div class="eyebrow">Riferimento</div>
         <h1>Ingressi digitali</h1>
-        <p>Four inputs on the external module that let a PLC switch the measuring range remotely. Useful on a process that moves between trace and percent, and it has three behaviours worth knowing before you rely on it.</p>
+        <p>Quattro ingressi sul modulo esterno che permettono a un PLC di commutare a distanza il range di misura. Utili su un processo che si sposta fra tracce e percento, e hanno tre comportamenti da conoscere prima di farci affidamento.</p>
       </div>
 
       <main>
         <section id="what">
-          <h2>What they do</h2>
-          <p>The external 8RO4DI module carries <b>4 digital inputs</b> alongside its eight relays. They allow the customer supervision system, a PLC or anything else, to select <b>four measuring ranges remotely</b>.</p>
-          <p>You choose which four, assigning each one to an input from the alarm menu.</p>
+          <h2>Cosa fanno</h2>
+          <p>Il modulo esterno 8RO4DI porta <b>4 ingressi digitali</b> accanto agli otto relè. Permettono al sistema di supervisione del cliente, un PLC o qualunque altra cosa, di selezionare <b>quattro range di misura a distanza</b>.</p>
+          <p>Quali quattro lo scegli tu, assegnando ciascuno a un ingresso dal menu allarmi.</p>
         </section>
 
         <section id="config">
-          <h2>Assigning the ranges</h2>
+          <h2>Assegnare i range</h2>
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
             <li>Apri <b>Impostazioni</b>, poi <b>Alarms</b>.</li>
-            <li>Scroll to <b>Inputs</b>, on page <b>2/2</b> of the menu, and press <kbd>DESTRO</kbd>.</li>
-            <li>Choose the input to configure with <kbd>SU</kbd> e <kbd>GIÙ</kbd>, press <kbd>DESTRO</kbd>.</li>
-            <li>The entry turns blue. Assign the range by selecting its code with <kbd>SU</kbd> e <kbd>GIÙ</kbd>.</li>
+            <li>Scorri fino a <b>Inputs</b>, a pagina <b>2/2</b> del menu, e premi <kbd>DESTRO</kbd>.</li>
+            <li>Scegli l’ingresso da configurare con <kbd>SU</kbd> e <kbd>GIÙ</kbd>, premi <kbd>DESTRO</kbd>.</li>
+            <li>La voce diventa blu. Assegna il range selezionandone il codice con <kbd>SU</kbd> e <kbd>GIÙ</kbd>.</li>
           </ol>
           <div class="wrap-x">
             <table>
@@ -78,46 +78,46 @@
               </tbody>
             </table>
           </div>
-          <p>The full list of range codes is on the <a href="ma-output/output-range.html">mA Output Range</a> page.</p>
+          <p>L’elenco completo dei codici di range è nella pagina <a href="ma-output/output-range.html">Range Uscita mA</a>.</p>
         </section>
 
         <section id="driving">
           <h2>Driving them</h2>
-          <p>Once configured, apply <b>5 to 30 VDC</b> to the input you want and the analog output is scaled to the corresponding measuring range.</p>
-          <p>Which input is active is shown as a sequence such as <code>0001</code>, where the <code>1</code> marks the active input. In the example above that corresponds to input #1, so range R02.</p>
-          <p>With <b>no voltage on any input</b>, the range is whichever was set manually, or the factory default.</p>
+          <p>Una volta configurati, applica <b>da 5 a 30 VDC</b> all’ingresso che vuoi e l’uscita analogica viene scalata sul range di misura corrispondente.</p>
+          <p>Quale ingresso è attivo viene mostrato con una sequenza tipo <code>0001</code>, dove l’<code>1</code> indica l’ingresso attivo. Nell’esempio qui sopra corrisponde all’ingresso #1, quindi al range R02.</p>
+          <p>Con <b>nessuna tensione su alcun ingresso</b>, il range è quello impostato a mano, oppure il default di fabbrica.</p>
         </section>
 
         <section id="rules">
-          <h2>Three rules that decide what actually happens</h2>
+          <h2>Tre regole che decidono cosa succede davvero</h2>
           <div class="grid c3">
             <div class="card">
               <div class="n">01</div>
               <h3>AutoRange wins by ignoring them</h3>
-              <p>If the instrument is set to <b>AutoRange</b>, the digital inputs do <b>not</b> change the range, even with voltage applied. Nothing is reported; the inputs simply have no effect.</p>
+              <p>Se lo strumento è impostato su <b>AutoRange</b>, gli ingressi digitali <b>non</b> cambiano il range, nemmeno con tensione applicata. Non viene segnalato niente; gli ingressi semplicemente non hanno effetto.</p>
             </div>
             <div class="card">
               <div class="n">02</div>
               <h3>Remote beats local</h3>
-              <p>A range change commanded from a digital input <b>overrides</b> the setting made by hand at the display. Someone standing at the instrument can select a range and watch it be overruled.</p>
+              <p>Un cambio di range comandato da un ingresso digitale <b>prevale</b> sull’impostazione fatta a mano sul display. Chi è davanti allo strumento può selezionare un range e vederselo scavalcare.</p>
             </div>
             <div class="card">
               <div class="n">03</div>
-              <h3>Two inputs at once, highest wins</h3>
-              <p>If voltage reaches more than one input at the same time, by mistake or otherwise, the <b>highest</b> of the selected ranges prevails.</p>
+              <h3>Due ingressi insieme: vince il più alto</h3>
+              <p>Se la tensione arriva a più di un ingresso contemporaneamente, per errore o no, prevale il <b>più alto</b> fra i range selezionati.</p>
             </div>
           </div>
           <div class="note crit">
-            <div class="tag">Worth checking first</div>
-            <h4>A range that will not stay put is usually one of these</h4>
-            <p>When a customer reports that the range keeps reverting, or that changing it at the display does nothing, check whether a digital input is energised and whether the instrument is in AutoRange, before suspecting the instrument.</p>
+            <div class="tag">Da controllare per primo</div>
+            <h4>Un range che non sta fermo di solito è uno di questi casi</h4>
+            <p>Quando un cliente segnala che il range torna indietro di continuo, o che cambiarlo dal display non fa niente, controlla se un ingresso digitale è alimentato e se lo strumento è in AutoRange, prima di sospettare dello strumento.</p>
           </div>
         </section>
 
         <section id="pairing">
-          <h2>Pair them with a range relay</h2>
-          <p>Switching the range changes what the 4-20 mA signal means. If the PLC is commanding the change it already knows, but anything else reading the loop does not.</p>
-          <p>Assign a <a href="relays.html">range contact relay</a> to each range in use, so the scaling is signalled back rather than assumed.</p>
+          <h2>Abbinali a un relè di range</h2>
+          <p>Commutare il range cambia il significato del segnale 4-20 mA. Se è il PLC a comandare il cambio lo sa già, ma qualunque altra cosa legga l’anello no.</p>
+          <p>Assegna un <a href="relays.html">relè di contatto range</a> a ogni range in uso, così la scalatura viene comunicata invece che data per scontata.</p>
         </section>
         <div class="seq">
           <a href="relays.html"><div class="d">Precedente</div><div class="t">Uscite relè</div></a>

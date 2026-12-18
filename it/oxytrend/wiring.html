@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collegamenti elettrici — OxyTrend — ADEV</title>
-<meta name="description" content="Terminal blocks, supply voltage, loop resistance, cable glands, grounding and cable choice for the ADEV OxyTrend.">
+<meta name="description" content="Morsettiere, tensione di alimentazione, resistenza dell’anello, pressacavi, messa a terra e scelta del cavo per l’ADEV OxyTrend.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Collegamenti elettrici — OxyTrend — ADEV">
-<meta property="og:description" content="Terminal blocks, supply voltage, loop resistance, cable glands, grounding and cable choice for the ADEV OxyTrend.">
+<meta property="og:description" content="Morsettiere, tensione di alimentazione, resistenza dell’anello, pressacavi, messa a terra e scelta del cavo per l’ADEV OxyTrend.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,102 +48,102 @@
       <div class="hero">
         <div class="eyebrow">Riferimento</div>
         <h1>Collegamenti elettrici</h1>
-        <p>One hardware, three ways of wiring it. Supply voltage, loop resistance and cable choice decide whether the installation works, and most of the field problems start here.</p>
+        <p>Un solo hardware, tre modi di cablarlo. Tensione di alimentazione, resistenza dell’anello e scelta del cavo decidono se l’installazione funziona, e da qui nasce la maggior parte dei problemi in campo.</p>
       </div>
 
       <main>
         <section id="access">
-          <h2>Reaching the terminals</h2>
+          <h2>Arrivare ai morsetti</h2>
           <ol class="steps">
-            <li>Loosen the grub screw on the cover.</li>
-            <li>Unscrew the housing cover anticlockwise and remove it.</li>
-            <li>The PCB assembly is a push fit on two pins seated in the two pillars moulded into the housing base.</li>
-            <li>To free it, pull on the two flat sides of the stainless front plate, which are shaped to leave room for your fingers.</li>
-            <li>The assembly comes away and the terminal blocks on the back are accessible.</li>
+            <li>Allenta il grano sul coperchio.</li>
+            <li>Svita il coperchio della custodia in senso antiorario e rimuovilo.</li>
+            <li>Il gruppo scheda è a innesto su due perni alloggiati nei due pilastrini stampati nel fondo della custodia.</li>
+            <li>Per liberarlo, tira sui due lati piatti della piastra frontale in acciaio inox, sagomati apposta per lasciare spazio alle dita.</li>
+            <li>Il gruppo viene via e le morsettiere sul retro diventano accessibili.</li>
           </ol>
           <figure class="orig">
-            <img src="../../assets/img/fig-3-10-access.jpg" alt="Figure 3.10 of the OxyTrend user manual: exploded view showing how to reach the customer terminal block." width="1200" height="780" loading="lazy">
-            <figcaption><b>Fig. 3.10 &mdash; Esploso per accesso alla morsettiera cliente.</b> From user manual mnOxyTrend rel. 2.4, page 23. [1] grub screw, [2] cover, [3] pins, [4] pillars, [5] housing base, [6] the flat sides of the stainless front plate to pull on.</figcaption>
+            <img src="../../assets/img/fig-3-10-access.jpg" alt="Figura 3.10 del manuale utente OxyTrend: esploso che mostra come arrivare alla morsettiera cliente." width="1200" height="780" loading="lazy">
+            <figcaption><b>Fig. 3.10 &mdash; Esploso per accesso alla morsettiera cliente.</b> Dal manuale utente mnOxyTrend rel. 2.4, pagina 23. [1] grano, [2] coperchio, [3] perni, [4] pilastrini, [5] fondo custodia, [6] i lati piatti della piastra frontale inox su cui fare presa.</figcaption>
           </figure>
           <div class="note crit">
-            <div class="tag">Before you open it</div>
-            <h4>Two warnings that are not formalities</h4>
-            <p>The PCB components are damaged by <b>electrostatic discharge</b>. Handle the board by its edges and earth yourself first.</p>
-            <p>In a classified area, make sure <b>no explosive atmosphere is present</b> during installation. Make all the electrical connections first, then close the housing, and only then apply power. The ring cast into the cover says the same thing: do not open under power.</p>
+            <div class="tag">Prima di aprirlo</div>
+            <h4>Due avvertenze che non sono formalità</h4>
+            <p>I componenti della scheda vengono danneggiati dalle <b>scariche elettrostatiche</b>. Maneggia la scheda per i bordi e scaricati a terra prima di toccarla.</p>
+            <p>In area classificata, accertati che durante l’installazione <b>non sia presente atmosfera esplosiva</b>. Esegui prima tutti i collegamenti elettrici, poi chiudi la custodia, e solo allora dai tensione. La scritta fusa nel coperchio dice la stessa cosa: non aprire sotto tensione.</p>
           </div>
         </section>
 
         <section id="blocks">
-          <h2>The three terminal blocks</h2>
+          <h2>Le tre morsettiere</h2>
           <div class="wrap-x">
             <table>
               <thead><tr><th>Block</th><th>Purpose</th><th>Terminals</th></tr></thead>
               <tbody>
-                <tr><td><code>J71 PWR</code></td><td>Supply and analog output</td><td><code>+</code> &nbsp; <code>&minus;</code> &nbsp; <code>W&minus;</code></td></tr>
+                <tr><td><code>J71 PWR</code></td><td>Alimentazione e uscita analogica</td><td><code>+</code> &nbsp; <code>&minus;</code> &nbsp; <code>W&minus;</code></td></tr>
                 <tr><td><code>J70 COM</code></td><td>RS485 ModBus serial output</td><td><code>Sh</code> &nbsp; <code>D&minus;</code> &nbsp; <code>D+</code></td></tr>
-                <tr><td><code>J108</code></td><td>Connection to the cell holder</td><td>factory wired</td></tr>
+                <tr><td><code>J108</code></td><td>Collegamento al porta-cella</td><td>factory wired</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Removable screw terminals, 5.08 mm pitch, conductors up to 2.5 mm². The drawings for each wiring type are on the <a href="diagrams.html">wiring diagrams</a> page.</p>
+          <p>Morsetti a vite estraibili, passo 5,08 mm, conduttori fino a 2,5 mm². I disegni di ciascun tipo di cablaggio sono nella pagina <a href="diagrams.html">schemi di collegamento</a>.</p>
         </section>
 
         <section id="modes">
-          <h2>Three ways to wire it</h2>
+          <h2>Tre modi di cablarlo</h2>
           <div class="wrap-x">
             <table>
               <thead><tr><th>Mode</th><th>Wires</th><th>Connections</th></tr></thead>
               <tbody>
                 <tr><td>4-20 mA current loop transmitter</td><td>2</td><td>Loop <code>+</code> to <code>+</code>, loop <code>&minus;</code> to <code>&minus;</code>. <code>W&minus;</code> unused.</td></tr>
-                <tr><td>RS485 serial output</td><td>4</td><td>Supply to <code>+</code> and <code>&minus;</code>, <b>plus a jumper between <code>&minus;</code> and <code>W&minus;</code></b>. Serial <code>&minus;</code> to <code>D&minus;</code>, serial <code>+</code> to <code>D+</code>.</td></tr>
-                <tr><td>4-20 mA and RS485 together</td><td>5</td><td><code>+</code>, <code>&minus;</code> and <code>W&minus;</code> all wired, <b>no jumper</b>. Serial <code>&minus;</code> to <code>D&minus;</code>, serial <code>+</code> to <code>D+</code>.</td></tr>
+                <tr><td>RS485 serial output</td><td>4</td><td>Alimentazione su <code>+</code> e <code>&minus;</code>, <b>più un ponticello fra <code>&minus;</code> e <code>W&minus;</code></b>. Seriale <code>&minus;</code> su <code>D&minus;</code>, seriale <code>+</code> su <code>D+</code>.</td></tr>
+                <tr><td>4-20 mA e RS485 insieme</td><td>5</td><td><code>+</code>, <code>&minus;</code> e <code>W&minus;</code> tutti cablati, <b>nessun ponticello</b>. Seriale <code>&minus;</code> su <code>D&minus;</code>, seriale <code>+</code> su <code>D+</code>.</td></tr>
               </tbody>
             </table>
           </div>
           <div class="note info">
-            <div class="tag">The jumper</div>
-            <h4>Serial-only installations need the link between &minus; and W&minus;</h4>
-            <p>It is the single most common wiring mistake on this instrument. In 4-wire mode the jumper must be there; in 5-wire mode it must not.</p>
+            <div class="tag">Il ponticello</div>
+            <h4>Le installazioni solo seriali vogliono il ponte fra &minus; e W&minus;</h4>
+            <p>È in assoluto l’errore di cablaggio più frequente su questo strumento. In modo a 4 fili il ponticello ci deve essere; in modo a 5 fili non ci deve essere.</p>
           </div>
         </section>
 
         <section id="supply">
-          <h2>Supply voltage and loop resistance</h2>
-          <p>The analyser needs between <b>16.5 and 30 VDC</b>, maximum current <b>23 mA</b>. The 4-20 mA output is part of the current loop and is <b>passive</b>: the loop supplies it.</p>
-          <p>Maximum load resistance depends on the applied voltage:</p>
+          <h2>Tensione di alimentazione e resistenza dell’anello</h2>
+          <p>All’analizzatore servono fra <b>16,5 e 30 VDC</b>, corrente massima <b>23 mA</b>. L’uscita 4-20 mA fa parte dell’anello di corrente ed è <b>passiva</b>: è l’anello ad alimentarla.</p>
+          <p>La resistenza di carico massima dipende dalla tensione applicata:</p>
           <p><code>RL max = [(VDC &minus; 16.5) / 23] &times; 1000</code></p>
           <div class="wrap-x">
             <table>
               <thead><tr><th>Supply</th><th>Maximum loop resistance</th></tr></thead>
               <tbody>
-                <tr><td>20 V</td><td>about 152 Ω</td></tr>
-                <tr><td>24 V</td><td>about 325 Ω</td></tr>
-                <tr><td>30 V</td><td>about 587 Ω</td></tr>
+                <tr><td>20 V</td><td>circa 152 Ω</td></tr>
+                <tr><td>24 V</td><td>circa 325 Ω</td></tr>
+                <tr><td>30 V</td><td>circa 587 Ω</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Exceed it and the loop cannot reach 20 mA: the reading saturates below full scale and looks like an instrument fault. <a href="service/force-output.html">Force Output</a> at 20 mA is the quickest way to prove it. The supply voltage as the instrument sees it is on the <a href="service/diagnostic.html">Diagnostic</a> page, and the <b>P</b> alarm lights below 16 V or above 30 V.</p>
+          <p>Se la superi, l’anello non arriva a 20 mA: la lettura satura sotto il fondo scala e sembra un guasto dello strumento. <a href="service/force-output.html">Forza Uscita</a> a 20 mA è il modo più rapido per dimostrarlo. La tensione di alimentazione così come la vede lo strumento è nella pagina <a href="service/diagnostic.html">Diagnostica</a>, e sotto 16 V o sopra 30 V si accende l’allarme <b>P</b>.</p>
         </section>
 
         <section id="glands">
-          <h2>Cable entries and grounding</h2>
-          <p>The housing has <b>two 1/2" NPT-F threaded entries</b>. Fit glands with the matching thread, sized for the cable. If only one entry is used, the second must be closed with a plug of the same thread.</p>
-          <p>The instrument must be connected to a sound earth through the <b>earth screw on the side of the housing</b>.</p>
-          <p>It is recommended to earth the screen of the interconnecting cable at the acquisition system (PLC, DCS or other) <b>before</b> connecting the 4-20 mA.</p>
+          <h2>Ingressi cavo e messa a terra</h2>
+          <p>La custodia ha <b>due ingressi filettati 1/2" NPT-F</b>. Monta pressacavi con filetto corrispondente, dimensionati per il cavo. Se se ne usa uno solo, il secondo va chiuso con un tappo dello stesso filetto.</p>
+          <p>Lo strumento va collegato a una buona terra tramite la <b>vite di terra sul fianco della custodia</b>.</p>
+          <p>Si raccomanda di mettere a terra lo schermo del cavo di collegamento presso il sistema di acquisizione (PLC, DCS o altro) <b>prima</b> di collegare il 4-20 mA.</p>
           <div class="note crit">
             <div class="tag">ATEX</div>
-            <h4>The Ex-Proof version needs certified glands</h4>
-            <p>Glands certified for the area classification, and specific installation procedures to prevent flame propagation from an explosion inside the housing. Marking is <code>II 2 G D Ex db IIC T6 Gb / Ex tb IIIC T70°C Db IP65</code>, certificate CESI 20 ATEX 010X.</p>
+            <h4>La versione Ex-Proof richiede pressacavi certificati</h4>
+            <p>Pressacavi certificati per la classificazione dell’area, e procedure di installazione specifiche per impedire la propagazione della fiamma da un’esplosione interna alla custodia. La marcatura è <code>II 2 G D Ex db IIC T6 Gb / Ex tb IIIC T70°C Db IP65</code>, certificato CESI 20 ATEX 010X.</p>
           </div>
         </section>
 
         <section id="cables">
           <h2>Choosing cable</h2>
           <ul>
-            <li><b>Analog output alone:</b> no special requirement. Ordinary two-core cable, preferably screened and twisted.</li>
-            <li><b>Analog and serial taken at the same point, one cable:</b> a screened multicore with <b>twisted pairs</b> is important, to avoid generating interference.</li>
-            <li><b>Analog and serial taken at points far apart:</b> two separate cables are necessary. This is why the housing has two entries.</li>
-            <li><b>Classified area:</b> the same rules, but cable and glands must suit the area classification and the installation method.</li>
+            <li><b>Solo uscita analogica:</b> nessun requisito particolare. Normale cavo bipolare, preferibilmente schermato e intrecciato.</li>
+            <li><b>Analogica e seriale portate nello stesso punto, un solo cavo:</b> è importante un multipolare schermato a <b>coppie intrecciate</b>, per non generare disturbi.</li>
+            <li><b>Analogica e seriale portate in punti lontani fra loro:</b> servono due cavi separati. È per questo che la custodia ha due ingressi.</li>
+            <li><b>Area classificata:</b> le stesse regole, ma cavo e pressacavi devono essere adatti alla classificazione dell’area e al metodo di installazione.</li>
           </ul>
         </section>
         <div class="seq">

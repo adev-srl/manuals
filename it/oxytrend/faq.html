@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Domande frequenti — OxyTrend — ADEV</title>
-<meta name="description" content="The questions that come up most often on the ADEV OxyTrend in the field, with the checks that settle each one.">
+<meta name="description" content="Le domande che in campo tornano più spesso sull’ADEV OxyTrend, con i controlli che risolvono ciascuna.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Domande frequenti — OxyTrend — ADEV">
-<meta property="og:description" content="The questions that come up most often on the ADEV OxyTrend in the field, with the checks that settle each one.">
+<meta property="og:description" content="Le domande che in campo tornano più spesso sull’ADEV OxyTrend, con i controlli che risolvono ciascuna.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,201 +48,201 @@
       <div class="hero">
         <div class="eyebrow">Riferimento</div>
         <h1>Domande frequenti</h1>
-        <p>The complaints that actually arrive, and the check that separates the possible causes. Written from support cases rather than from the manual contents page.</p>
+        <p>Le segnalazioni che arrivano davvero, e il controllo che separa le cause possibili. Scritta a partire dai casi di assistenza, non dall’indice del manuale.</p>
       </div>
 
       <main>
         <section id="reading">
-          <h2>The reading looks wrong</h2>
+          <h2>La lettura sembra sbagliata</h2>
           <div class="qagroup">
 
-            <details class="qa" id="q-the-reading-is-negative-and-worse"><summary>The reading is negative, and worse at night than in the daytime</summary>
+            <details class="qa" id="q-the-reading-is-negative-and-worse"><summary>La lettura è negativa, e di notte peggio che di giorno</summary>
             <div class="ans">
-              <p>A reading that follows a daily cycle almost always follows temperature, and on this instrument temperature compensation comes from a thermistor <b>inside the cell holder</b>, not from the electronics board.</p>
-              <p>The test: photograph <a href="service/diagnostic.html">Service &rarr; Diagnostic</a> at night and again at midday, and compare the displayed temperature with an independent thermometer at the instrument.</p>
+              <p>Una lettura che segue un ciclo giornaliero quasi sempre segue la temperatura, e su questo strumento la compensazione di temperatura arriva da un termistore <b>dentro il porta-cella</b>, non dalla scheda elettronica.</p>
+              <p>La prova: fotografa <a href="service/diagnostic.html">Service &rarr; Diagnostica</a> di notte e di nuovo a mezzogiorno, e confronta la temperatura visualizzata con un termometro indipendente sullo strumento.</p>
               <ul>
-                <li>If the displayed temperature tracks reality, compensation is working and the cause is elsewhere: check for a leak that varies with temperature, which is common on compression fittings.</li>
-                <li>If it does not, suspect the thermistor or its connection through <code>J108</code>. <b>Replacing the cell will not fix this</b>, because the thermistor is in the holder, not in the cell. Check <code>Temp res. ohm</code>: about 10 kΩ at 25 °C for the 10k type.</li>
+                <li>Se la temperatura visualizzata segue la realtà, la compensazione funziona e la causa è altrove: cerca una perdita che varia con la temperatura, cosa frequente sui raccordi a compressione.</li>
+                <li>Se non la segue, sospetta il termistore o il suo collegamento attraverso <code>J108</code>. <b>Sostituire la cella non risolve</b>, perché il termistore sta nel porta-cella, non nella cella. Controlla <code>Temp res. ohm</code>: circa 10 kΩ a 25 °C per il tipo 10k.</li>
               </ul>
-              <p>This is why a unit whose sensor and PCB have both already been changed can still show the fault.</p>
+              <p>È per questo che un’unità a cui sono già stati cambiati sia il sensore sia la scheda può continuare a presentare il difetto.</p>
             </div></details>
 
-            <details class="qa" id="q-the-reading-is-stuck-at-full"><summary>The reading is stuck at full scale and will not come down</summary>
+            <details class="qa" id="q-the-reading-is-stuck-at-full"><summary>La lettura è inchiodata a fondo scala e non scende</summary>
             <div class="ans">
-              <p>First establish the output current, because <b>20.0 mA and 21.0 mA mean different things</b>. With the factory NAMUR NE43 setting, a genuine over-range is driven to a fixed <b>21 mA</b>, while 20.0 mA means the instrument believes it is reading exactly full scale.</p>
+              <p>Per prima cosa stabilisci la corrente di uscita, perché <b>20,0 mA e 21,0 mA significano cose diverse</b>. Con l’impostazione di fabbrica NAMUR NE43, un fuori scala vero viene portato a <b>21 mA</b> fissi, mentre 20,0 mA vuol dire che lo strumento crede di leggere esattamente il fondo scala.</p>
               <ul>
-                <li><b>21 mA:</b> the reading is above the selected range. Either the oxygen really is high, or the range is too narrow. See <a href="ma-output/output-range.html">mA Output Range</a>.</li>
-                <li><b>Exactly 20.0 mA, unchanging:</b> check <a href="service/force-output.html">Force Output</a> and <a href="ma-output/manual-output.html">Manual Output</a>. Either will pin the output, and the measurement page shows <code>OUT LOCK</code> when they do.</li>
-                <li><b>Reading genuinely saturated:</b> check <code>O2 µA</code> under Diagnostic. A ppm cell well above its 285 to 590 µA band is seeing real oxygen; below the band points at a damaged cell.</li>
+                <li><b>21 mA:</b> la lettura è sopra il range selezionato. O l’ossigeno è davvero alto, o il range è troppo stretto. Vedi <a href="ma-output/output-range.html">Range Uscita mA</a>.</li>
+                <li><b>Esattamente 20,0 mA, immobili:</b> controlla <a href="service/force-output.html">Forza Uscita</a> e <a href="ma-output/manual-output.html">Uscita Manuale</a>. Entrambe inchiodano l’uscita, e quando lo fanno la pagina di misura mostra <code>OUT LOCK</code>.</li>
+                <li><b>Lettura davvero satura:</b> controlla <code>O2 µA</code> in Diagnostica. Una cella ppm ben sopra la sua banda 285-590 µA sta vedendo ossigeno vero; sotto la banda il sospetto va su una cella danneggiata.</li>
               </ul>
             </div></details>
 
-            <details class="qa" id="q-there-is-white-powder-in-the"><summary>There is white powder in the sensor chamber and the cell is dead</summary>
+            <details class="qa" id="q-there-is-white-powder-in-the"><summary>C’è polvere bianca nella camera del sensore e la cella è morta</summary>
             <div class="ans">
-              <p>That is potassium hydroxide (KOH) electrolyte from a ruptured cell membrane. The usual cause is a <b>pressure transient at the vent</b>: the manual warns specifically against blocking the outlet even momentarily, for example with a finger to check gas is flowing, because removing the restriction produces a pressure step that can break the membrane.</p>
-              <p>The leak then contaminates the gold-plated contacts in the cell holder, which is why a replacement cell fitted into an uncleaned holder fails too.</p>
+              <p>È elettrolita di idrossido di potassio (KOH) uscito da una membrana di cella rotta. La causa abituale è un <b>transitorio di pressione allo sfiato</b>: il manuale mette in guardia espressamente dal tappare l’uscita anche solo per un istante, per esempio con un dito per sentire se il gas passa, perché togliendo l’ostruzione si produce uno scalino di pressione che può rompere la membrana.</p>
+              <p>La perdita contamina poi i contatti dorati del porta-cella, ed è il motivo per cui una cella nuova montata in un porta-cella non pulito si guasta a sua volta.</p>
               <ol>
-                <li>Clean the cell holder contacts thoroughly before fitting anything.</li>
-                <li>Check the vent: largest practical tubing diameter, free to atmosphere, no valve downstream that can be closed.</li>
-                <li>Check for back pressure, which also shifts the reading by the partial pressure law.</li>
+                <li>Pulisci a fondo i contatti del porta-cella prima di montare qualsiasi cosa.</li>
+                <li>Controlla lo sfiato: tubo del diametro più grande possibile, libero verso l’atmosfera, nessuna valvola a valle che possa essere chiusa.</li>
+                <li>Verifica l’eventuale contropressione, che per la legge della pressione parziale sposta anche la lettura.</li>
               </ol>
-              <p>Detail on the <a href="gas-flow.html">gas connections and flow</a> page.</p>
+              <p>Il dettaglio è nella pagina <a href="gas-flow.html">collegamenti gas e portata</a>.</p>
             </div></details>
 
-            <details class="qa" id="q-a-new-cell-reads-high-and"><summary>A new cell reads high and will not settle</summary>
+            <details class="qa" id="q-a-new-cell-reads-high-and"><summary>Una cella nuova legge alto e non si assesta</summary>
             <div class="ans">
-              <p>Probably normal. A ppm cell exposed to air for sixty seconds needs about <b>one hour</b> of nitrogen purge to read below 10 ppm again. A cell that was out of its packaging longer than that, or a system that was open to atmosphere, takes proportionally longer.</p>
-              <p>Wait before concluding anything, and before calibrating. If it still will not come down, look for a leak: at trace level the plumbing is the measurement.</p>
+              <p>Probabilmente è normale. Una cella ppm esposta all’aria per sessanta secondi ha bisogno di circa <b>un’ora</b> di lavaggio in azoto per tornare a leggere sotto i 10 ppm. Una cella rimasta fuori dalla confezione più a lungo, o un sistema rimasto aperto all’atmosfera, impiegano proporzionalmente di più.</p>
+              <p>Aspetta prima di concludere qualcosa, e prima di calibrare. Se continua a non scendere, cerca una perdita: in tracce, la tubazione è la misura.</p>
             </div></details>
 
-            <details class="qa" id="q-the-reading-changed-and-nothing-was"><summary>The reading changed and nothing was touched</summary>
+            <details class="qa" id="q-the-reading-changed-and-nothing-was"><summary>La lettura è cambiata senza che sia stato toccato niente</summary>
             <div class="ans">
-              <p>Check pressure before calibration. The cell responds to the <b>partial pressure</b> of oxygen: pressure influence is ± 0.1% of reading per mbar. A sample reading 1000 ppm with a free vent reads 2000 ppm at 1 barg.</p>
-              <p>Anything that has added back pressure at the vent since commissioning will have scaled the reading, and no amount of recalibration will fix the cause.</p>
+              <p>Controlla la pressione prima della calibrazione. La cella risponde alla <b>pressione parziale</b> di ossigeno: l’influenza della pressione è ± 0,1% della lettura per mbar. Un campione che con sfiato libero legge 1000 ppm, a 1 barg legge 2000 ppm.</p>
+              <p>Qualunque cosa abbia aggiunto contropressione allo sfiato dalla messa in servizio ha scalato la lettura, e nessuna ricalibrazione rimuoverà la causa.</p>
             </div></details>
 
           </div>
         </section>
 
         <section id="output">
-          <h2>The control system disagrees with the instrument</h2>
+          <h2>Il sistema di controllo non concorda con lo strumento</h2>
           <div class="qagroup">
 
-            <details class="qa" id="q-the-plc-shows-a-different-value"><summary>The PLC shows a different value from the display</summary>
+            <details class="qa" id="q-the-plc-shows-a-different-value"><summary>Il PLC mostra un valore diverso da quello del display</summary>
             <div class="ans">
-              <p>Work through it in this order. Each step eliminates a whole class of cause.</p>
+              <p>Procedi in questo ordine. Ogni passo elimina un’intera classe di cause.</p>
               <ol>
-                <li><b>Is the output routed automatically?</b> Check <a href="ma-output/automatic-output.html">Automatic Output</a> has the asterisk. If the instrument is in <a href="ma-output/manual-output.html">Manual Output</a> it is emitting a fixed value and ignoring the measurement entirely. The manual is explicit that normal operation must always be Automatic Output.</li>
-                <li><b>Is it forced?</b> Check <a href="service/force-output.html">Force Output</a> is in Normal Mode.</li>
-                <li><b>Do both ends agree on the range?</b> This is the most common real cause. The loop carries a percentage of full scale, not a concentration.</li>
-                <li><b>Is the current reaching the PLC?</b> Compare <code>Out µA</code> under Diagnostic with what the PLC reports.</li>
-                <li><b>Is the loop resistance too high?</b> Maximum is about 325 Ω at 24 V. Too high and the loop cannot reach 20 mA.</li>
+                <li><b>L’uscita è instradata in automatico?</b> Controlla che l’asterisco sia su <a href="ma-output/automatic-output.html">Uscita Automatica</a>. Se lo strumento è in <a href="ma-output/manual-output.html">Uscita Manuale</a> sta emettendo un valore fisso e ignora completamente la misura. Il manuale è esplicito: in funzionamento normale deve sempre essere Uscita Automatica.</li>
+                <li><b>È forzata?</b> Controlla che <a href="service/force-output.html">Forza Uscita</a> sia in Normal Mode.</li>
+                <li><b>I due capi concordano sul range?</b> È la causa vera più frequente. L’anello porta una percentuale di fondo scala, non una concentrazione.</li>
+                <li><b>La corrente arriva al PLC?</b> Confronta <code>Out µA</code> in Diagnostica con quello che riporta il PLC.</li>
+                <li><b>La resistenza dell’anello è troppo alta?</b> Il massimo è circa 325 Ω a 24 V. Se è troppo alta l’anello non arriva a 20 mA.</li>
               </ol>
             </div></details>
 
-            <details class="qa" id="q-the-customer-asked-for-0-3"><summary>The customer asked for 0-3 ppm and we set 0-5 ppm. Does it matter?</summary>
+            <details class="qa" id="q-the-customer-asked-for-0-3"><summary>Il cliente aveva chiesto 0-3 ppm e abbiamo impostato 0-5 ppm. Cambia qualcosa?</summary>
             <div class="ans">
-              <p>Yes, completely. The scaling factor is different, so every value the control system computes is wrong by the ratio of the two spans, 1.67&times;.</p>
+              <p>Sì, completamente. Il fattore di scala è diverso, quindi ogni valore calcolato dal sistema di controllo è sbagliato del rapporto fra i due campi, 1,67&times;.</p>
               <ul>
                 <li>0-5 ppm: <code>ppm = (mA &minus; 4) &times; 0.3125</code></li>
                 <li>0-3 ppm: <code>ppm = (mA &minus; 4) &times; 0.1875</code></li>
               </ul>
-              <p>Set the <a href="ma-output/custom-range.html">custom range</a> to the value the customer asked for, and remember that <b>entering the values does not activate them</b>: you must then select Custom in mA Output Range.</p>
-              <p>Also check the cell. A59014 and A59013 are specified from <b>0-10 ppm</b>; a 3 or 5 ppm full scale needs an A59002 or A59003.</p>
+              <p>Imposta il <a href="ma-output/custom-range.html">range personalizzato</a> al valore chiesto dal cliente, e ricorda che <b>inserire i valori non li attiva</b>: devi poi selezionare Custom in Range Uscita mA.</p>
+              <p>Controlla anche la cella. A59014 e A59013 sono specificate a partire da <b>0-10 ppm</b>; un fondo scala di 3 o 5 ppm richiede una A59002 o A59003.</p>
             </div></details>
 
-            <details class="qa" id="q-the-plc-shows-a-negative-value"><summary>The PLC shows a negative value</summary>
+            <details class="qa" id="q-the-plc-shows-a-negative-value"><summary>Il PLC mostra un valore negativo</summary>
             <div class="ans">
-              <p>A current below 4 mA scaled by the PLC gives a negative concentration. Two common reasons:</p>
+              <p>Una corrente sotto i 4 mA, scalata dal PLC, dà una concentrazione negativa. Due motivi frequenti:</p>
               <ul>
-                <li>With NAMUR NE43 selected, an under-range condition drives the output to a fixed <b>3.6 mA</b>, deliberately below the live band. That is the instrument reporting a fault, not a measurement.</li>
-                <li>A genuine reading slightly below the start of scale on a range that starts above zero.</li>
+                <li>Con NAMUR NE43 selezionato, una condizione di sotto-range porta l’uscita a <b>3,6 mA</b> fissi, volutamente sotto la banda viva. È lo strumento che segnala un guasto, non una misura.</li>
+                <li>Una lettura vera leggermente sotto l’inizio scala, su un range che parte sopra lo zero.</li>
               </ul>
-              <p>Look for the <b>R</b> alarm and the warning triangle on the measurement page, which indicate out of range. See <a href="ma-output/output-error.html">mA Output Error</a>.</p>
+              <p>Cerca l’allarme <b>R</b> e il triangolo di avviso sulla pagina di misura, che indicano il fuori range. Vedi <a href="ma-output/output-error.html">Errore Uscita mA</a>.</p>
             </div></details>
 
-            <details class="qa" id="q-the-range-keeps-changing-on-its"><summary>The range keeps changing on its own, or changing it at the display does nothing</summary>
+            <details class="qa" id="q-the-range-keeps-changing-on-its"><summary>Il range cambia da solo, oppure cambiarlo dal display non fa niente</summary>
             <div class="ans">
-              <p>Two features override the local setting, and both are silent about it.</p>
+              <p>Due funzioni scavalcano l’impostazione locale, ed entrambe lo fanno in silenzio.</p>
               <ul>
-                <li><b>AutoRange</b> rescales the output dynamically, and while it is active the <a href="digital-inputs.html">digital inputs</a> do nothing even if energised.</li>
-                <li>A <b>digital input</b> carrying 5 to 30 VDC overrides the range selected by hand. If more than one is energised, the highest range wins.</li>
+                <li><b>AutoRange</b> riscala dinamicamente l’uscita, e mentre è attivo gli <a href="digital-inputs.html">ingressi digitali</a> non fanno niente nemmeno se alimentati.</li>
+                <li>Un <b>ingresso digitale</b> con 5-30 VDC scavalca il range scelto a mano. Se ne è alimentato più di uno, vince il range più alto.</li>
               </ul>
-              <p>Check both before suspecting a fault.</p>
+              <p>Controlla entrambi prima di sospettare un guasto.</p>
             </div></details>
 
           </div>
         </section>
 
         <section id="install">
-          <h2>Installation and wiring</h2>
+          <h2>Installazione e cablaggio</h2>
           <div class="qagroup">
 
-            <details class="qa" id="q-how-is-the-power-connected"><summary>How is the power connected?</summary>
+            <details class="qa" id="q-how-is-the-power-connected"><summary>Come si collega l’alimentazione?</summary>
             <div class="ans">
-              <p>One hardware, three configurations. Full drawings on the <a href="diagrams.html">wiring diagrams</a> page.</p>
+              <p>Un solo hardware, tre configurazioni. I disegni completi sono nella pagina <a href="diagrams.html">schemi di collegamento</a>.</p>
               <ul>
-                <li><b>2 wires, 4-20 mA only:</b> loop <code>+</code> to <code>+</code>, loop <code>&minus;</code> to <code>&minus;</code>. <code>W&minus;</code> unused.</li>
-                <li><b>4 wires, RS485 only:</b> supply to <code>+</code> and <code>&minus;</code>, <b>plus a jumper between <code>&minus;</code> and <code>W&minus;</code></b>, serial to <code>D&minus;</code> and <code>D+</code>.</li>
-                <li><b>5 wires, both:</b> <code>+</code>, <code>&minus;</code> and <code>W&minus;</code> all wired, <b>no jumper</b>, serial to <code>D&minus;</code> and <code>D+</code>.</li>
+                <li><b>2 fili, solo 4-20 mA:</b> anello <code>+</code> su <code>+</code>, anello <code>&minus;</code> su <code>&minus;</code>. <code>W&minus;</code> non si usa.</li>
+                <li><b>4 fili, solo RS485:</b> alimentazione su <code>+</code> e <code>&minus;</code>, <b>più un ponticello fra <code>&minus;</code> e <code>W&minus;</code></b>, seriale su <code>D&minus;</code> e <code>D+</code>.</li>
+                <li><b>5 fili, entrambe:</b> <code>+</code>, <code>&minus;</code> e <code>W&minus;</code> tutti cablati, <b>nessun ponticello</b>, seriale su <code>D&minus;</code> e <code>D+</code>.</li>
               </ul>
-              <p>16.5 to 30 VDC, maximum 23 mA. The missing jumper in the 4-wire case is the most common wiring mistake on this instrument.</p>
+              <p>Da 16,5 a 30 VDC, massimo 23 mA. Il ponticello mancante nel caso a 4 fili è l’errore di cablaggio più frequente su questo strumento.</p>
             </div></details>
 
-            <details class="qa" id="q-the-display-is-dark-or-blank"><summary>The display is dark or blank</summary>
+            <details class="qa" id="q-the-display-is-dark-or-blank"><summary>Il display è spento o bianco</summary>
             <div class="ans">
-              <p>Distinguish faint from dark, because they are different problems.</p>
+              <p>Distingui pallido da spento, perché sono problemi diversi.</p>
               <ul>
-                <li><b>Faint or washed out:</b> usually contrast, often after a large ambient temperature change. See <a href="display/contrast.html">Adjust Contrast</a>, or set holding register 7 over ModBus.</li>
-                <li><b>Dark or blank:</b> check the supply at the terminals first. The instrument needs 16.5 VDC minimum, and a loop that is marginal at 20 mA may be below that at the top of the range. Check the loop resistance against the formula.</li>
-                <li><b>Condensation inside the window:</b> a sealing problem, not a display problem. Check the cover O-ring.</li>
+                <li><b>Pallido o slavato:</b> di solito è il contrasto, spesso dopo una forte variazione di temperatura ambiente. Vedi <a href="display/contrast.html">Regola Contrasto</a>, oppure imposta il registro di mantenimento 7 via ModBus.</li>
+                <li><b>Spento o bianco:</b> controlla prima l’alimentazione ai morsetti. Allo strumento servono almeno 16,5 VDC, e un anello al limite a 20 mA può scendere sotto quella soglia in cima al range. Verifica la resistenza dell’anello con la formula.</li>
+                <li><b>Condensa all’interno del vetro:</b> è un problema di tenuta, non di display. Controlla l’O-ring del coperchio.</li>
               </ul>
-              <p>Spares: <b>A42363</b> display and front support assembly, <b>A30020</b> bare display, <b>A42302</b> PCB with display and support.</p>
+              <p>Ricambi: <b>A42363</b> gruppo display e supporto frontale, <b>A30020</b> display nudo, <b>A42302</b> scheda con display e supporto.</p>
             </div></details>
 
-            <details class="qa" id="q-what-flow-should-the-sample-be"><summary>What flow should the sample be?</summary>
+            <details class="qa" id="q-what-flow-should-the-sample-be"><summary>Che portata deve avere il campione?</summary>
             <div class="ans">
               <ul>
                 <li>Safe area version: <b>500 to 1000 cc/min</b>.</li>
                 <li>Ex-Proof (ATEX) version: <b>maximum 500 cc/min</b> recommended.</li>
-                <li>Never above 2 l/min through the transmitter; 1 l/min suggested. Any flow may be set in an external bypass.</li>
+                <li>Mai sopra 2 l/min attraverso il trasmettitore; 1 l/min consigliato. Nel bypass esterno si può impostare qualsiasi portata.</li>
                 <li>Sample pressure 30 to 200 kPa gauge (0.3 to 2 barg), vent free to atmosphere.</li>
               </ul>
-              <p>At ppm level use AISI 316 tubing with double ferrule fittings. More on the <a href="gas-flow.html">gas connections and flow</a> page.</p>
+              <p>A livello di ppm usa tubo AISI 316 con raccordi a doppia ogiva. Altro nella pagina <a href="gas-flow.html">collegamenti gas e portata</a>.</p>
             </div></details>
 
             <details class="qa" id="q-can-it-be-installed-outdoors"><summary>Can it be installed outdoors?</summary>
             <div class="ans">
-              <p>Yes. The housing and cell holder assembly is IP65 and can be installed indoors or outdoors, provided the ambient temperature stays within <b>0 °C to +50 °C</b>.</p>
-              <p>Below 0 °C for standard cells, or below &minus;20 °C for acid stream cells, the electrolyte may crystallise. Above 50 °C it may partially evaporate. Either loses efficiency, shortens life, or both.</p>
+              <p>Sì. Il gruppo custodia e porta-cella è IP65 e si può installare al chiuso o all’aperto, purché la temperatura ambiente resti fra <b>0 °C e +50 °C</b>.</p>
+              <p>Sotto 0 °C per le celle standard, o sotto &minus;20 °C per quelle per flussi acidi, l’elettrolita può cristallizzare. Sopra 50 °C può evaporare parzialmente. In entrambi i casi si perde efficienza, si accorcia la vita, o tutte e due.</p>
             </div></details>
 
           </div>
         </section>
 
         <section id="cellq">
-          <h2>Cells and calibration</h2>
+          <h2>Celle e calibrazione</h2>
           <div class="qagroup">
 
-            <details class="qa" id="q-which-cell-for-this-application"><summary>Which cell for this application?</summary>
+            <details class="qa" id="q-which-cell-for-this-application"><summary>Quale cella per questa applicazione?</summary>
             <div class="ans">
               <ul>
-                <li><b>Trace, down to 0-10 ppm:</b> A59014, or A59013 for acid streams.</li>
-                <li><b>Trace, below 0-10 ppm:</b> A59002, or A59003 for acid streams. Minimum range 0-1 ppm.</li>
-                <li><b>Percent:</b> A59021, or A59022 for acid streams.</li>
-                <li><b>Both trace and percent, or regular air exposure:</b> the hybrid A59023.</li>
+                <li><b>Tracce, fino a 0-10 ppm:</b> A59014, oppure A59013 per flussi acidi.</li>
+                <li><b>Tracce, sotto 0-10 ppm:</b> A59002, oppure A59003 per flussi acidi. Range minimo 0-1 ppm.</li>
+                <li><b>Percento:</b> A59021, oppure A59022 per flussi acidi.</li>
+                <li><b>Sia tracce sia percento, o esposizione periodica all’aria:</b> l’ibrida A59023.</li>
                 <li><b>Oxygen purity above 21%:</b> A59025.</li>
-                <li><b>Natural gas with H<sub>2</sub>S up to 500 ppm:</b> A59031.</li>
+                <li><b>Gas naturale con H<sub>2</sub>S fino a 500 ppm:</b> A59031.</li>
               </ul>
-              <p>Acid stream means CO<sub>2</sub> above 0.1% or any acid component. Full table on the <a href="cells.html">sensor cells</a> page.</p>
+              <p>Per flusso acido si intende CO<sub>2</sub> sopra lo 0,1% o un qualsiasi componente acido. Tabella completa nella pagina <a href="cells.html">celle di misura</a>.</p>
             </div></details>
 
             <details class="qa" id="q-do-i-need-to-do-a"><summary>Do I need to do a zero calibration?</summary>
             <div class="ans">
-              <p>Most installations never do. It is needed only for in-line analysers requiring extreme precision below about 5% of the two lowest ranges.</p>
-              <p>When it is needed: purge with pure nitrogen for about <b>24 hours</b>, and only proceed when the reading is stable and below 3 ppm. Maximum zero adjustment is 2 to 3 ppm; if you need more than that, the problem is a leak, the zero gas quality, or the cell, and the calibration will not fix it.</p>
-              <p>Do it once, on a new cell or after a change to the sampling system, and always <b>before</b> span.</p>
+              <p>Quasi nessun impianto ne ha mai bisogno. Serve solo per analizzatori in linea che richiedono precisione estrema sotto circa il 5% dei due range più bassi.</p>
+              <p>Quando serve: lava con azoto puro per circa <b>24 ore</b>, e procedi solo quando la lettura è stabile e sotto i 3 ppm. La correzione massima dello zero è di 2-3 ppm; se te ne serve di più, il problema è una perdita, la qualità del gas di zero o la cella, e la calibrazione non lo risolve.</p>
+              <p>Falla una volta sola, su una cella nuova o dopo una modifica al sistema di campionamento, e sempre <b>prima</b> dello span.</p>
             </div></details>
 
-            <details class="qa" id="q-a-span-calibration-failed-now-what"><summary>A span calibration failed. Now what?</summary>
+            <details class="qa" id="q-a-span-calibration-failed-now-what"><summary>Una calibrazione di span è fallita. E adesso?</summary>
             <div class="ans">
-              <p>The acceptance window is cell-specific and enforced automatically, so a failure means the cell output is outside what that cell type should give. The previous calibration is kept, and the <b>S</b> alarm appears with a warning triangle.</p>
+              <p>La finestra di accettazione è specifica della cella e viene applicata automaticamente, quindi un fallimento significa che il segnale della cella è fuori da quello che quel tipo di cella dovrebbe dare. La calibrazione precedente viene mantenuta, e compare l’allarme <b>S</b> con il triangolo di avviso.</p>
               <ol>
-                <li>Check <code>O2 µA</code> under Diagnostic against the band: 285 to 590 µA for a ppm cell, 28 to 74 µA for a percent cell. Below it, the cell is exhausted or poisoned.</li>
-                <li>Check <a href="service/sensor-type.html">Sensor Type</a> matches the cell actually fitted. A wrong type here is a common cause of calibration failure, because the families differ by an order of magnitude in output.</li>
-                <li>Check the calibration gas is what the certificate says, and that it has reached the cell. Allow for the purge time.</li>
-                <li>Check for a leak between the bottle and the cell.</li>
+                <li>Controlla <code>O2 µA</code> in Diagnostica rispetto alla banda: da 285 a 590 µA per una cella ppm, da 28 a 74 µA per una cella percento. Sotto, la cella è esaurita o avvelenata.</li>
+                <li>Controlla che <a href="service/sensor-type.html">Tipo Sensore</a> corrisponda alla cella effettivamente montata. Un tipo sbagliato qui è una causa frequente di fallimento della calibrazione, perché le famiglie differiscono di un ordine di grandezza nel segnale.</li>
+                <li>Verifica che il gas di calibrazione sia quello dichiarato dal certificato, e che sia arrivato alla cella. Metti in conto il tempo di lavaggio.</li>
+                <li>Cerca una perdita fra la bombola e la cella.</li>
               </ol>
             </div></details>
 
-            <details class="qa" id="q-what-do-i-do-after-changing"><summary>What do I do after changing a cell?</summary>
+            <details class="qa" id="q-what-do-i-do-after-changing"><summary>Cosa devo fare dopo aver cambiato una cella?</summary>
             <div class="ans">
               <ol>
-                <li>Clean the gold-plated contacts in the cell holder.</li>
-                <li>If the type changed, set it under <a href="service/sensor-type.html">Sensor Type</a>.</li>
-                <li>Zero the day counter under <a href="calibration/life.html">Sensor Life</a>. <b>It does not reset itself.</b></li>
-                <li>Check the range is one the new cell can deliver.</li>
-                <li>Purge, allow the recovery time, then calibrate.</li>
+                <li>Pulisci i contatti dorati nel porta-cella.</li>
+                <li>Se il tipo è cambiato, impostalo in <a href="service/sensor-type.html">Tipo Sensore</a>.</li>
+                <li>Azzera il contatore dei giorni in <a href="calibration/life.html">Vita Sensore</a>. <b>Non si azzera da solo.</b></li>
+                <li>Verifica che il range sia uno che la nuova cella può garantire.</li>
+                <li>Lava, aspetta il tempo di recupero, poi calibra.</li>
               </ol>
             </div></details>
 
@@ -253,30 +253,30 @@
           <h2>Communication</h2>
           <div class="qagroup">
 
-            <details class="qa" id="q-the-plc-cannot-read-the-instrument"><summary>The PLC cannot read the instrument over ModBus</summary>
+            <details class="qa" id="q-the-plc-cannot-read-the-instrument"><summary>Il PLC non riesce a leggere lo strumento via ModBus</summary>
             <div class="ans">
               <ol>
-                <li>Check the <a href="settings/modbus.html">ModBUS</a> menu reads <b>Slave</b>. Master is only for driving an ADEV I/O board and will not answer a control system.</li>
-                <li>Check baud rate, parity and address match. Factory: 38400, none, address 1. <b>A change needs an instrument reset to take effect.</b></li>
-                <li>Check <code>D+</code> and <code>D&minus;</code> are not swapped, and the shield is earthed at one end only.</li>
-                <li>Look for the <b>RS</b> symbol on the measurement page.</li>
-                <li>Read input register <b>3</b>, the bit error rate counter, which measures line quality directly.</li>
+                <li>Controlla che il menu <a href="settings/modbus.html">ModBUS</a> dica <b>Slave</b>. Master serve solo a pilotare una scheda I/O ADEV e a un sistema di controllo non risponde.</li>
+                <li>Verifica che velocità, parità e indirizzo coincidano. Di fabbrica: 38400, nessuna, indirizzo 1. <b>Una modifica richiede un reset dello strumento per diventare effettiva.</b></li>
+                <li>Controlla che <code>D+</code> e <code>D&minus;</code> non siano invertiti, e che lo schermo sia a terra da un solo lato.</li>
+                <li>Cerca il simbolo <b>RS</b> sulla pagina di misura.</li>
+                <li>Leggi il registro di ingresso <b>3</b>, il contatore di bit error rate, che misura direttamente la qualità della linea.</li>
               </ol>
             </div></details>
 
-            <details class="qa" id="q-which-registers-do-i-actually-need"><summary>Which registers do I actually need?</summary>
+            <details class="qa" id="q-which-registers-do-i-actually-need"><summary>Quali registri mi servono davvero?</summary>
             <div class="ans">
               <ul>
-                <li><b>Input register 18</b>, float, two words: the oxygen reading in ppm.</li>
-                <li><b>Input register 24</b>, float, two words: the current actually being generated, in µA.</li>
-                <li><b>Input register 2</b>: the instrument status bits.</li>
+                <li><b>Registro di ingresso 18</b>, float, due word: la lettura di ossigeno in ppm.</li>
+                <li><b>Registro di ingresso 24</b>, float, due word: la corrente realmente generata, in µA.</li>
+                <li><b>Registro di ingresso 2</b>: i bit di stato dello strumento.</li>
               </ul>
-              <p>Remember registers are 1-based, so register 18 is requested at offset 17, floats take two consecutive registers, and no more than 16 registers in one request. Full map on the <a href="modbus-registers.html">ModBus register map</a> page.</p>
+              <p>Ricorda che i registri partono da 1, quindi il registro 18 si richiede all’offset 17, i float occupano due registri consecutivi, e non più di 16 registri per richiesta. Mappa completa nella pagina <a href="modbus-registers.html">mappa registri ModBus</a>.</p>
             </div></details>
 
             <details class="qa" id="q-do-i-need-a-termination-resistor"><summary>Do I need a termination resistor?</summary>
             <div class="ans">
-              <p>Normally no. Over about 5 metres the line may need one: 120 Ω across the terminals of the <b>last</b> unit on the line only. If the cable is not impedance controlled, termination matters less. Try without it first.</p>
+              <p>Di norma no. Oltre i 5 metri circa la linea può averne bisogno: 120 Ω ai morsetti della sola <b>ultima</b> unità della linea. Se il cavo non è a impedenza controllata, la terminazione conta meno. Prova prima senza.</p>
             </div></details>
 
           </div>
@@ -291,15 +291,15 @@
                 <tr><td>O2 Range Display</td><td>Auto ppm/%</td></tr>
                 <tr><td>Display Mode</td><td>Value</td></tr>
                 <tr><td>Temperature unit</td><td>°C</td></tr>
-                <tr><td>Display contrast</td><td>about 50% of the bar, register value 15</td></tr>
-                <tr><td>mA Output Range</td><td>per the order, recorded on the instrument certificate</td></tr>
-                <tr><td>mA Output Error</td><td>NAMUR NE43, that is 3.6 mA under and 21 mA over</td></tr>
+                <tr><td>Display contrast</td><td>circa il 50% della barra, valore di registro 15</td></tr>
+                <tr><td>mA Output Range</td><td>secondo l’ordine, riportato sul certificato dello strumento</td></tr>
+                <tr><td>mA Output Error</td><td>NAMUR NE43, cioè 3,6 mA sotto e 21 mA sopra</td></tr>
                 <tr><td>Output routing</td><td><b>Automatic Output</b></td></tr>
                 <tr><td>Force Output</td><td>Normal Mode</td></tr>
-                <tr><td>Frozen Output in CAL</td><td>no, the output stays live</td></tr>
-                <tr><td>Damping</td><td>30, about 9.74 s to 63%</td></tr>
-                <tr><td>Sensor Type</td><td>per the cell ordered</td></tr>
-                <tr><td>ModBUS</td><td>Master with an I/O board, Off without. As slave: 38400, none, address 1</td></tr>
+                <tr><td>Frozen Output in CAL</td><td>no, l’uscita resta viva</td></tr>
+                <tr><td>Damping</td><td>30, circa 9,74 s al 63%</td></tr>
+                <tr><td>Sensor Type</td><td>secondo la cella ordinata</td></tr>
+                <tr><td>ModBUS</td><td>Master con una scheda I/O, Off senza. Come slave: 38400, nessuna, indirizzo 1</td></tr>
               </tbody>
             </table>
           </div>
@@ -312,13 +312,13 @@
               <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
               <tbody>
                 <tr><td><b>P</b></td><td>Supply voltage below 16 V or above 30 V</td></tr>
-                <tr><td><b>T</b></td><td>Temperature outside the operating range</td></tr>
-                <tr><td><b>H</b> / <b>L</b></td><td>Oxygen above / below the threshold you set</td></tr>
-                <tr><td><b>S</b></td><td>A span calibration has failed</td></tr>
+                <tr><td><b>T</b></td><td>Temperatura fuori dal campo di funzionamento</td></tr>
+                <tr><td><b>H</b> / <b>L</b></td><td>Ossigeno sopra / sotto la soglia che hai impostato</td></tr>
+                <tr><td><b>S</b></td><td>Una calibrazione di span è fallita</td></tr>
                 <tr><td><b>RS</b></td><td>RS485 communication problem</td></tr>
-                <tr><td><b>R</b></td><td>Reading outside the selected range</td></tr>
-                <tr><td><code>OUT LOCK</code></td><td>The output is held: Force Output, Manual Output, or a calibration freeze</td></tr>
-                <tr><td>warning triangle</td><td>Status error, with one or more of the above</td></tr>
+                <tr><td><b>R</b></td><td>Lettura fuori dal range selezionato</td></tr>
+                <tr><td><code>OUT LOCK</code></td><td>L’uscita è tenuta ferma: Forza Uscita, Uscita Manuale, o un blocco da calibrazione</td></tr>
+                <tr><td>warning triangle</td><td>Errore di stato, insieme a uno o più dei precedenti</td></tr>
               </tbody>
             </table>
           </div>
@@ -327,17 +327,17 @@
         <section id="support">
           <h2>Cosa allegare a una richiesta di assistenza</h2>
           <ol class="steps">
-            <li>Photographs of <b>both</b> <a href="service/diagnostic.html">Diagnostic</a> screens, taken while the fault is present.</li>
-            <li>A photograph of the measurement page showing any alarm symbols.</li>
-            <li>The serial number from <a href="service/hw-info.html">HW Info</a>, and the instrument certificate.</li>
-            <li>The cell type and how long it has been in service.</li>
-            <li>The application: gas, expected concentration, pressure, flow, and what changed before the fault appeared.</li>
+            <li>Fotografie di <b>entrambe</b> le schermate di <a href="service/diagnostic.html">Diagnostica</a>, scattate mentre il guasto è presente.</li>
+            <li>Una fotografia della pagina di misura che mostri eventuali simboli di allarme.</li>
+            <li>Il numero di serie da <a href="service/hw-info.html">Info Hardware</a>, e il certificato dello strumento.</li>
+            <li>Il tipo di cella e da quanto è in servizio.</li>
+            <li>L’applicazione: gas, concentrazione attesa, pressione, portata, e cosa è cambiato prima che comparisse il guasto.</li>
           </ol>
           <p>Technical support: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a>.</p>
         </section>
         <div class="seq">
           <a href="modbus-registers.html"><div class="d">Precedente</div><div class="t">Mappa registri ModBus</div></a>
-          <a href="./"><div class="d">Back to</div><div class="t">OxyTrend overview</div></a>
+          <a href="./"><div class="d">Torna a</div><div class="t">Panoramica OxyTrend</div></a>
         </div>
 
       </main>

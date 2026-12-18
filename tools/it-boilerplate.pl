@@ -148,6 +148,8 @@ for my $f (@files) {
   $h =~ s{<th>What it points to</th>}{<th>Cosa indica</th>}g;
   $h =~ s{<kbd>SINISTRO</kbd> leaves without changing anything\.}{<kbd>SINISTRO</kbd> esce senza cambiare niente.}g;
   $h =~ s{<div class="tag">Before you start</div>}{<div class="tag">Prima di cominciare</div>}g;
+  $h =~ s{<div class="d">Back to</div>}{<div class="d">Torna a</div>}g;
+  $h =~ s{<div class="t">OxyTrend overview</div>}{<div class="t">Panoramica OxyTrend</div>}g;
   # footer
   $h =~ s{<span>ADEV srl Ã¢ÂÂ gas analysis instrumentation</span>}
          {<span>ADEV srl Ã¢ÂÂ strumentazione per lÃ¢ÂÂanalisi dei gas</span>};
