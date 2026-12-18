@@ -10,3 +10,6 @@
 .env.*
 secrets.*
 credentials.*
+
+# scratch output of tools/it-same.pl
+tools/.itsame.txt
