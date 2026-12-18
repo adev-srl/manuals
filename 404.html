@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — ADEV</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-root="" data-page="404">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="/"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+  </div>
+</header>
+
+<main class="nf">
+  <div class="nf-in">
+    <div class="nf-code">404</div>
+    <h1>That page is not here</h1>
+    <p class="nf-lede">The address may have been mistyped, or the page may have been renamed
+    since the link was sent. Nothing has been lost &mdash; every page of the manual is still
+    reachable from the links below.</p>
+
+    <p class="nf-was">You asked for <code id="nf-url">&mdash;</code></p>
+
+    <div class="nf-acts">
+      <a class="nf-go" href="/oxytrend/">Open the OxyTrend manual</a>
+      <a class="nf-alt" href="/">ADEV instruction manuals</a>
+    </div>
+
+    <div class="nf-cols">
+      <div>
+        <h2>By menu</h2>
+        <ul>
+          <li><a href="/oxytrend/menu-access">Getting into the menu</a></li>
+          <li><a href="/oxytrend/calibration/">Calibration</a></li>
+          <li><a href="/oxytrend/display/">Display</a></li>
+          <li><a href="/oxytrend/ma-output/">mA output</a></li>
+          <li><a href="/oxytrend/settings/">Settings</a></li>
+          <li><a href="/oxytrend/service/">Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="/oxytrend/wiring">Electrical connections</a></li>
+          <li><a href="/oxytrend/diagrams">Wiring diagrams</a></li>
+          <li><a href="/oxytrend/gas-flow">Gas connections and flow</a></li>
+          <li><a href="/oxytrend/cells">Sensor cells</a></li>
+          <li><a href="/oxytrend/modbus-registers">ModBus register map</a></li>
+          <li><a href="/oxytrend/faq">Common questions</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <span>ADEV srl &mdash; gas analysis instrumentation</span>
+  </div>
+</footer>
+
+<script>
+  /* Show people the address that failed, so a mistyped link is obvious. */
+  (function () {
+    var el = document.getElementById('nf-url');
+    if (el) el.textContent = location.pathname + location.search;
+  })();
+</script>
+</body>
+</html>

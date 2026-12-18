@@ -1,0 +1,4 @@
+# These manuals are handed to customers directly by ADEV.
+# They are not meant to be found through a search engine.
+User-agent: *
+Disallow: /

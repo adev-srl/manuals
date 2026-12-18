@@ -248,10 +248,22 @@ var NAV = {
       } else { fallback(); }
     });
 
-    var bDown = document.createElement('button');
-    bDown.type = 'button';
-    bDown.innerHTML = ICON_DOWN + '<span>Download PDF</span>';
-    bDown.addEventListener('click', function () { window.print(); });
+    /* A real file, not the browser print dialog the button used to open.
+       One PDF per page lives under assets/pdf, named after the page path,
+       and is rebuilt by tools/build-pdf.ps1 whenever the pages change. */
+    var slug = location.pathname
+      .replace(/^\//, "")
+      .replace(/\.html$/, "")
+      .replace(/\/$/, "")
+      .replace(/(^|\/)index$/, "")
+      .replace(/\//g, "-") || "index";
+    var fname = (document.title || "ADEV manual").replace(/\s*\u2014\s*/g, " - ") + ".pdf";
+
+    var bDown = document.createElement("a");
+    bDown.className = "dl";
+    bDown.href = root + "/assets/pdf/" + slug + ".pdf";
+    bDown.setAttribute("download", fname);
+    bDown.innerHTML = ICON_DOWN + "<span>Download PDF</span>";
 
     tools.appendChild(bCopy);
     tools.appendChild(bDown);

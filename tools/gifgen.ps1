@@ -6,7 +6,8 @@ param(
   [Parameter(Mandatory=$true)][string]$Scene,
   [Parameter(Mandatory=$true)][string]$Out,
   [switch]$Still,
-  [int]$Frame = 0
+  [int]$Frame = 0,
+  [int]$Colours = 256
 )
 
 $code = @'
@@ -55,11 +56,12 @@ public static class OxyGif
         public int Ticks = 0;
         public string RangeTxt = "";
         public double Pct = 0;
-        public string Temp = "+21.4°C";
+        public string Temp = "+21.4\u00B0C";   // escaped: PowerShell 5.1 reads this file as ANSI
     }
 
     static string HeaderTitle = "ADEV OxyTrend";
     static bool Bare = false;
+    public static int PalN = 256;
 
     // ---------------- scene parsing ----------------
     static List<F> Parse(string path)
@@ -287,8 +289,8 @@ public static class OxyGif
                 if (star)          g.DrawString("*", fR, b, LX + LW - 16, y);
 
                 string ar = null;
-                if (i == 0 && (f.Arrows == "up" || f.Arrows == "both")) ar = "▲";
-                if (i == f.Rows.Length - 1 && (f.Arrows == "down" || f.Arrows == "both")) ar = "▼";
+                if (i == 0 && (f.Arrows == "up" || f.Arrows == "both")) ar = "\u25B2";
+                if (i == f.Rows.Length - 1 && (f.Arrows == "down" || f.Arrows == "both")) ar = "\u25BC";
                 if (ar != null) g.DrawString(ar, fA, b, LX + LW / 2 - 6, y + 3, sfC);
             }
         }
@@ -430,7 +432,11 @@ public static class OxyGif
 
         var ordered = new List<KeyValuePair<int, int>>(hist);
         ordered.Sort((a, b) => b.Value.CompareTo(a.Value));
-        int n = Math.Min(256, ordered.Count);
+        // Fewer palette entries means longer runs of the same index, which is
+        // what LZW actually compresses. The art is flat, so most of the 256
+        // most frequent colours are antialiasing shades of a handful of base
+        // colours. PalN is set from the command line so the trade can be seen.
+        int n = Math.Min(PalN, ordered.Count);
         var pal = new int[256];
         for (int i = 0; i < n; i++) pal[i] = ordered[i].Key;
         for (int i = n; i < 256; i++) pal[i] = 0;
@@ -465,10 +471,40 @@ public static class OxyGif
             byte[] loop = { 0x21, 0xFF, 0x0B, (byte)'N',(byte)'E',(byte)'T',(byte)'S',(byte)'C',(byte)'A',(byte)'P',(byte)'E',(byte)'2',(byte)'.',(byte)'0', 0x03, 0x01, 0x00, 0x00, 0x00 };
             fs.Write(loop, 0, loop.Length);
 
+            // Only the rectangle that actually changed since the previous
+            // frame needs to be stored. On these animations the instrument
+            // body never moves and only the LCD redraws, which is about a
+            // tenth of the canvas. The GCE already asks for disposal method 1
+            // (leave the previous frame in place), so what the viewer shows is
+            // identical to the pixel: this costs no quality at all.
+            byte[] prev = null;
             for (int k = 0; k < raw.Count; k++) {
                 var px = raw[k];
                 var idxs = new byte[W * H];
                 for (int i = 0; i < px.Length; i++) idxs[i] = map(px[i]);
+
+                int x0 = 0, y0 = 0, x1 = W - 1, y1 = H - 1;
+                if (prev != null) {
+                    x0 = W; y0 = H; x1 = -1; y1 = -1;
+                    for (int y = 0; y < H; y++) {
+                        int row = y * W;
+                        for (int x = 0; x < W; x++) {
+                            if (idxs[row + x] != prev[row + x]) {
+                                if (x < x0) x0 = x;
+                                if (x > x1) x1 = x;
+                                if (y < y0) y0 = y;
+                                if (y > y1) y1 = y;
+                            }
+                        }
+                    }
+                    // a frame identical to the one before still needs a minimal
+                    // image block, so the delay is honoured
+                    if (x1 < 0) { x0 = 0; y0 = 0; x1 = 0; y1 = 0; }
+                }
+                int fw = x1 - x0 + 1, fh = y1 - y0 + 1;
+                var sub = new byte[fw * fh];
+                for (int y = 0; y < fh; y++)
+                    Array.Copy(idxs, (y0 + y) * W + x0, sub, y * fw, fw);
 
                 fs.WriteByte(0x21); fs.WriteByte(0xF9); fs.WriteByte(0x04);
                 fs.WriteByte(0x04);
@@ -476,9 +512,11 @@ public static class OxyGif
                 fs.WriteByte(0x00); fs.WriteByte(0x00);
 
                 fs.WriteByte(0x2C);
-                W16(fs, 0); W16(fs, 0); W16(fs, W); W16(fs, H);
+                W16(fs, x0); W16(fs, y0); W16(fs, fw); W16(fs, fh);
                 fs.WriteByte(0x00);
-                Lzw(fs, idxs, 8);
+                Lzw(fs, sub, 8);
+
+                prev = idxs;
             }
             fs.WriteByte(0x3B);
         }
@@ -539,6 +577,7 @@ if ($Still) {
   $p = $res.Split([char]124)
   "{0}  {1}  {2} bytes" -f $p[0], $p[1], $p[2]
 } else {
+  [OxyGif]::PalN = $Colours
   $res = [OxyGif]::Build((Resolve-Path $Scene).Path, $Out)
   $p = $res.Split([char]124)
   "{0}  frames {1}  colours {2}  steps {4}  {3} bytes ({5} KB)" -f $p[0], $p[1], $p[2], $p[3], $p[4], [math]::Round($p[3]/1KB)
