@@ -1,0 +1,12 @@
+# Safety net. Recovery codes, passwords and keys must never reach a published
+# repository. The file they belong in lives outside this folder, but a stray
+# copy dropped in here would otherwise be committed and served on the web.
+*codici*recupero*
+*recovery*code*
+*backup*code*
+*.key
+*.pem
+.env
+.env.*
+secrets.*
+credentials.*
