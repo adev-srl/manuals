@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smorzamento — OxyTrend — ADEV</title>
-<meta name="description" content="Setting the digital filter on the ADEV OxyTrend reading, with the coefficient to response time table.">
+<meta name="description" content="Impostare il filtro digitale sulla lettura dell’ADEV OxyTrend, con la tabella coefficiente / tempo di risposta.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Smorzamento — OxyTrend — ADEV">
-<meta property="og:description" content="Setting the digital filter on the ADEV OxyTrend reading, with the coefficient to response time table.">
+<meta property="og:description" content="Impostare il filtro digitale sulla lettura dell’ADEV OxyTrend, con la tabella coefficiente / tempo di risposta.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
       <div class="hero">
         <div class="eyebrow">Impostazioni</div>
         <h1>Smorzamento</h1>
-        <p>How heavily the reading is filtered. Raise it and the display steadies; raise it too far and the instrument stops telling you about the thing you installed it to catch.</p>
+        <p>Quanto pesantemente la lettura viene filtrata. Alzalo e il display si calma; alzalo troppo e lo strumento smette di raccontarti proprio quello per cui l’hai installato.</p>
       </div>
 
       <main>
@@ -57,19 +57,19 @@
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
             <li>Apri <b>Impostazioni</b>, poi <b>Damping</b>.</li>
-            <li><kbd>SU</kbd> e <kbd>GIÙ</kbd> change the value, <kbd>DESTRO</kbd> confirms. The factory setting is <b>30</b>.</li>
+            <li><kbd>SU</kbd> e <kbd>GIÙ</kbd> cambiano il valore, <kbd>DESTRO</kbd> conferma. L’impostazione di fabbrica è <b>30</b>.</li>
             <li><kbd>SINISTRO</kbd> leaves it alone.</li>
           </ol>
         </section>
 
         <section id="what">
-          <h2>What the number does</h2>
-          <p>It is the coefficient of a first order IIR low-pass filter applied to the reading:</p>
+          <h2>Cosa fa quel numero</h2>
+          <p>È il coefficiente di un filtro passa-basso IIR del primo ordine applicato alla lettura:</p>
           <p><code>new reading = [ (old reading &times; (Damping &minus; 1)) + acquired measurement ] / Damping</code></p>
-          <p>A higher coefficient means a more heavily filtered measurement, and a slower one. The relationship between the coefficient and the time to reach 63% of a step is not linear, so read it off the table rather than estimating.</p>
+          <p>Un coefficiente più alto significa una misura più filtrata, e più lenta. Il legame fra il coefficiente e il tempo per raggiungere il 63% di un gradino non è lineare, quindi leggilo dalla tabella invece di stimarlo.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Damping value</th><th>Time to 63% of a step</th></tr></thead>
+              <thead><tr><th>Damping value</th><th>Tempo al 63% di un gradino</th></tr></thead>
               <tbody>
                 <tr><td>1</td><td>2.15 s</td></tr>
                 <tr><td>10</td><td>3.98 s</td></tr>
@@ -88,18 +88,18 @@
         <section id="choosing">
           <h2>Choosing a value</h2>
           <div class="note crit">
-            <div class="tag">The trade</div>
+            <div class="tag">Il compromesso</div>
             <h4>Damping hides excursions as well as noise</h4>
-            <p>A customer complaining of a jumpy reading can be quietened by raising this number, and that is sometimes the right answer. But a short oxygen excursion, the kind that comes from a valve operation or a bottle change, is exactly what a heavy filter removes.</p>
-            <p>Before raising it, find out whether the instability is noise or process. <a href="../display/mode.html">Trend mode</a> will tell you which.</p>
+            <p>Un cliente che lamenta una lettura ballerina si tranquillizza alzando questo numero, e a volte è la risposta giusta. Ma un’escursione breve di ossigeno, del tipo che nasce da una manovra di valvola o da un cambio bombola, è esattamente ciò che un filtro pesante cancella.</p>
+            <p>Prima di alzarlo, scopri se l’instabilità è rumore o processo. Il <a href="../display/mode.html">modo grafico</a> te lo dice.</p>
           </div>
-          <p>Remember also that the cell has its own response time, 7 or 13 seconds to T90 depending on type, and that the sampling system adds its own lag. At a damping of 100 the filter alone is slower than either.</p>
-          <p>The filter acts on the reading, so it affects the display, the 4-20 mA output and the ModBus values alike.</p>
+          <p>Ricorda anche che la cella ha il suo tempo di risposta, 7 o 13 secondi al T90 secondo il tipo, e che il sistema di campionamento aggiunge il proprio ritardo. Con smorzamento 100 il solo filtro è più lento di entrambi.</p>
+          <p>Il filtro agisce sulla lettura, quindi influisce allo stesso modo su display, uscita 4-20 mA e valori ModBus.</p>
         </section>
 
         <section id="modbus">
           <h2>Via ModBus</h2>
-          <p>Holding register <b>16</b>, named Analog IIR Coefficient, carries this value.</p>
+          <p>Il registro di mantenimento <b>16</b>, chiamato Analog IIR Coefficient, porta questo valore.</p>
         </section>
         <div class="seq">
           <a href="language.html"><div class="d">Precedente</div><div class="t">Lingua</div></a>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostica — OxyTrend — ADEV</title>
-<meta name="description" content="The ADEV OxyTrend diagnostic dashboard, what each value means and what a healthy instrument looks like.">
+<meta name="description" content="Il cruscotto diagnostico dell’ADEV OxyTrend, cosa significa ogni valore e come si presenta uno strumento sano.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Diagnostica — OxyTrend — ADEV">
-<meta property="og:description" content="The ADEV OxyTrend diagnostic dashboard, what each value means and what a healthy instrument looks like.">
+<meta property="og:description" content="Il cruscotto diagnostico dell’ADEV OxyTrend, cosa significa ogni valore e come si presenta uno strumento sano.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
       <div class="hero">
         <div class="eyebrow">Service</div>
         <h1>Diagnostica</h1>
-        <p>A read-only dashboard. Nothing here can be changed, and almost every remote fault diagnosis starts with a photograph of these two screens.</p>
+        <p>Un cruscotto di sola lettura. Qui non si può cambiare niente, e quasi ogni diagnosi di guasto a distanza comincia da una fotografia di queste due schermate.</p>
       </div>
 
       <main>
@@ -56,65 +56,65 @@
           <h2>Guarda prima il video</h2>
           <figure class="clip">
             <img src="../../../assets/media/oxytrend-service-diagnostic.gif"
-                 alt="Animation showing the two Diagnostic screens on the OxyTrend."
+                 alt="Animazione delle due schermate di Diagnostica sull’OxyTrend."
                  width="640" height="560" loading="lazy">
-            <figcaption><b>The diagnostic dashboard.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sezione 6.9.1.</figcaption>
+            <figcaption><b>Il cruscotto diagnostico.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sezione 6.9.1.</figcaption>
           </figure>
           <p class="getclip"><a href="../../../assets/media/oxytrend-service-diagnostic.gif" download>Scarica questa animazione</a> da allegare a una mail.</p>
         </section>
 
         <section id="values">
-          <h2>What each line means</h2>
+          <h2>Cosa significa ogni riga</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Entry</th><th>Meaning</th><th>What good looks like</th></tr></thead>
+              <thead><tr><th>Entry</th><th>Meaning</th><th>Come si presenta se è a posto</th></tr></thead>
               <tbody>
-                <tr><td><b>O2 µA</b></td><td>Raw current out of the cell, with no normalisation applied.</td><td>ppm cells 285 to 590 µA; percent cells 28 to 74 µA. Below the band means an exhausted or poisoned cell.</td></tr>
-                <tr><td><b>Out µA</b></td><td>The current actually in the loop, in microamps.</td><td>4000 to 20000. Compare it with what the control system reports.</td></tr>
-                <tr><td>Out ppm</td><td>The oxygen reading. The same figure as the measurement page.</td><td></td></tr>
-                <tr><td>Temp</td><td>The temperature. The same figure as the measurement page.</td><td>Compare with an independent thermometer if you suspect compensation.</td></tr>
-                <tr><td><b>Temp res. ohm</b></td><td>Resistance of the compensation thermistor in the cell holder.</td><td>About 10 kΩ at 25 °C for the 10k type, 16 kΩ for the 16k type. An open or shorted reading condemns the thermistor or its connection.</td></tr>
+                <tr><td><b>O2 µA</b></td><td>Corrente grezza in uscita dalla cella, senza alcuna normalizzazione.</td><td>Celle ppm da 285 a 590 µA; celle percento da 28 a 74 µA. Sotto la banda significa cella esaurita o avvelenata.</td></tr>
+                <tr><td><b>Out µA</b></td><td>La corrente realmente presente nell’anello, in microampere.</td><td>Da 4000 a 20000. Confrontala con quello che riporta il sistema di controllo.</td></tr>
+                <tr><td>Out ppm</td><td>La lettura di ossigeno. Lo stesso numero della pagina di misura.</td><td></td></tr>
+                <tr><td>Temp</td><td>La temperatura. Lo stesso numero della pagina di misura.</td><td>Confrontala con un termometro indipendente se sospetti la compensazione.</td></tr>
+                <tr><td><b>Temp res. ohm</b></td><td>Resistenza del termistore di compensazione nel porta-cella.</td><td>Circa 10 kΩ a 25 °C per il tipo 10k, 16 kΩ per il tipo 16k. Una lettura aperta o in corto condanna il termistore o il suo collegamento.</td></tr>
                 <tr><td>Gain</td><td>Gain factor.</td><td></td></tr>
-                <tr><td><b>O2 Sensor</b></td><td>The cell type the instrument <b>believes</b> is fitted.</td><td>Must match the cell actually installed. See <a href="sensor-type.html">Sensor Type</a>.</td></tr>
-                <tr><td><b>Supply Voltage</b></td><td>Supply voltage currently applied.</td><td>16.5 to 30 VDC. Outside that, the <b>P</b> alarm lights.</td></tr>
-                <tr><td>ModBUS Link</td><td>The current ModBus setting.</td><td>Off, Slave or Master. See <a href="../settings/modbus.html">ModBUS</a>.</td></tr>
-                <tr><td><b>CALIB State</b></td><td>Whether the last zero and span calibrations succeeded.</td><td></td></tr>
+                <tr><td><b>O2 Sensor</b></td><td>Il tipo di cella che lo strumento <b>crede</b> sia montata.</td><td>Deve corrispondere alla cella effettivamente installata. Vedi <a href="sensor-type.html">Tipo Sensore</a>.</td></tr>
+                <tr><td><b>Supply Voltage</b></td><td>Supply voltage currently applied.</td><td>Da 16,5 a 30 VDC. Fuori da lì si accende l’allarme <b>P</b>.</td></tr>
+                <tr><td>ModBUS Link</td><td>L’impostazione ModBus corrente.</td><td>Off, Slave or Master. See <a href="../settings/modbus.html">ModBUS</a>.</td></tr>
+                <tr><td><b>CALIB State</b></td><td>Se le ultime calibrazioni di zero e di span sono riuscite.</td><td></td></tr>
               </tbody>
             </table>
           </div>
           <div class="note info">
-            <div class="tag">Read the asterisks</div>
+            <div class="tag">Leggi gli asterischi</div>
             <h4>An asterisk beside a value marks an abnormal condition</h4>
-            <p>The instrument flags its own out-of-range values here. When a customer sends a photograph, look for them first.</p>
+            <p>Qui lo strumento segnala da solo i propri valori fuori norma. Quando un cliente manda una fotografia, cercali per primi.</p>
           </div>
         </section>
 
         <section id="using">
           <h2>Using it to separate causes</h2>
-          <p class="lede">Three readings on this page split most complaints into different problems.</p>
+          <p class="lede">Tre letture di questa pagina separano la maggior parte delle segnalazioni in problemi diversi.</p>
           <div class="grid c3">
             <div class="card">
               <div class="n">01</div>
               <h3>Reading looks wrong</h3>
-              <p>Check <b>O2 µA</b> against the band for the cell type. In band points away from the cell; below it points at the cell.</p>
+              <p>Confronta <b>O2 µA</b> con la banda del tipo di cella. Dentro banda allontana il sospetto dalla cella; sotto banda lo punta sulla cella.</p>
             </div>
             <div class="card">
               <div class="n">02</div>
               <h3>Control system disagrees</h3>
-              <p>Compare <b>Out µA</b> with the current the control system reports. Agreement moves the problem into their scaling; disagreement into the loop.</p>
+              <p>Confronta <b>Out µA</b> con la corrente riportata dal sistema di controllo. Se coincidono il problema si sposta nella loro scalatura; se non coincidono nell’anello.</p>
             </div>
             <div class="card">
               <div class="n">03</div>
-              <h3>Reading drifts with time of day</h3>
-              <p>Check <b>Temp</b> and <b>Temp res. ohm</b> against an independent thermometer. A false temperature produces a false oxygen reading and nothing else.</p>
+              <h3>La lettura deriva con l’ora del giorno</h3>
+              <p>Confronta <b>Temp</b> e <b>Temp res. ohm</b> con un termometro indipendente. Una temperatura falsa produce una lettura di ossigeno falsa e nient’altro.</p>
             </div>
           </div>
         </section>
 
         <section id="ask">
-          <h2>What to ask a customer for</h2>
-          <p>Before diagnosing anything remotely, ask for photographs of <b>both</b> diagnostic screens, taken at the time the fault is present. If the complaint varies with time of day or load, ask for both screens at each condition.</p>
-          <p>Add the serial number from <a href="hw-info.html">HW Info</a> and the instrument certificate, which records the range set at the factory.</p>
+          <h2>Cosa chiedere al cliente</h2>
+          <p>Prima di diagnosticare qualunque cosa a distanza, chiedi fotografie di <b>entrambe</b> le schermate diagnostiche, scattate nel momento in cui il guasto è presente. Se la segnalazione varia con l’ora o con il carico, chiedi entrambe le schermate per ciascuna condizione.</p>
+          <p>Aggiungi il numero di serie da <a href="hw-info.html">Info Hardware</a> e il certificato dello strumento, che riporta il range impostato in fabbrica.</p>
         </section>
         <div class="seq">
           <a href="./"><div class="d">Precedente</div><div class="t">Service</div></a>

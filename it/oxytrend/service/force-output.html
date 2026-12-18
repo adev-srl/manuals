@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forza Uscita — OxyTrend — ADEV</title>
-<meta name="description" content="Forcing the ADEV OxyTrend 4-20 mA output to a fixed value to test a loop, and restoring normal operation.">
+<meta name="description" content="Forzare l’uscita 4-20 mA dell’ADEV OxyTrend a un valore fisso per provare un anello, e ripristinare il funzionamento normale.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Forza Uscita — OxyTrend — ADEV">
-<meta property="og:description" content="Forcing the ADEV OxyTrend 4-20 mA output to a fixed value to test a loop, and restoring normal operation.">
+<meta property="og:description" content="Forzare l’uscita 4-20 mA dell’ADEV OxyTrend a un valore fisso per provare un anello, e ripristinare il funzionamento normale.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,63 +48,63 @@
       <div class="hero">
         <div class="eyebrow">Service</div>
         <h1>Forza Uscita</h1>
-        <p>Pins the output at 4 mA or 20 mA so you can prove the loop end to end. The most useful troubleshooting tool on the instrument, and the easiest one to leave switched on by mistake.</p>
+        <p>Inchioda l’uscita a 4 mA o 20 mA così puoi collaudare l’anello da un capo all’altro. Lo strumento di diagnosi più utile che ci sia sull’apparecchio, e il più facile da lasciare acceso per sbaglio.</p>
       </div>
 
       <main>
         <section id="what">
-          <h2>The three settings</h2>
+          <h2>Le tre impostazioni</h2>
           <div class="wrap-x">
             <table>
               <thead><tr><th>Setting</th><th>Output behaviour</th></tr></thead>
               <tbody>
-                <tr><td><b>Normal Mode</b> <span style="color:#6b7280">factory</span></td><td>The output is proportional to the range and follows the measured oxygen dynamically.</td></tr>
-                <tr><td>Force 4 mA</td><td>The output is held at a fixed 4 mA regardless of the actual oxygen reading.</td></tr>
-                <tr><td>Force 20 mA</td><td>The output is held at a fixed 20 mA regardless of the actual oxygen reading.</td></tr>
+                <tr><td><b>Normal Mode</b> <span style="color:#6b7280">factory</span></td><td>L’uscita è proporzionale al range e segue dinamicamente l’ossigeno misurato.</td></tr>
+                <tr><td>Force 4 mA</td><td>L’uscita viene tenuta a 4 mA fissi, indipendentemente dalla lettura reale di ossigeno.</td></tr>
+                <tr><td>Force 20 mA</td><td>L’uscita viene tenuta a 20 mA fissi, indipendentemente dalla lettura reale di ossigeno.</td></tr>
               </tbody>
             </table>
           </div>
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
             <li>Apri <b>Service</b>, poi <b>Force Output</b>.</li>
-            <li>Choose with <kbd>SU</kbd> e <kbd>GIÙ</kbd>, confirm with <kbd>DESTRO</kbd>. The asterisk <code>*</code> marks the setting in force.</li>
+            <li>Scegli con <kbd>SU</kbd> e <kbd>GIÙ</kbd>, conferma con <kbd>DESTRO</kbd>. L’asterisco <code>*</code> indica l’impostazione in vigore.</li>
           </ol>
         </section>
 
         <section id="why">
           <h2>What it is for</h2>
-          <p>It proves the analog output works, and separates an instrument fault from everything downstream of it. Force 4 mA, then force 20 mA, and read what the control system shows at each.</p>
+          <p>Dimostra che l’uscita analogica funziona, e separa un guasto dello strumento da tutto quello che gli sta a valle. Forza 4 mA, poi forza 20 mA, e leggi cosa mostra il sistema di controllo in ciascun caso.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>You force</th><th>Control system shows</th><th>Conclusion</th></tr></thead>
+              <thead><tr><th>Tu forzi</th><th>Il sistema di controllo mostra</th><th>Conclusion</th></tr></thead>
               <tbody>
-                <tr><td>4 mA then 20 mA</td><td>4 mA then 20 mA</td><td>The output and the loop are sound. The disagreement is in scaling, or in the range the instrument is set to.</td></tr>
-                <tr><td>4 mA then 20 mA</td><td>no change, or nothing</td><td>The loop, the wiring or the input card. Measure the current at the terminals with a meter.</td></tr>
-                <tr><td>20 mA</td><td>a value well below 20 mA</td><td>Loop resistance too high for the supply voltage. Check it against the formula below.</td></tr>
+                <tr><td>4 mA poi 20 mA</td><td>4 mA then 20 mA</td><td>L’uscita e l’anello sono sani. La discordanza sta nella scalatura, oppure nel range su cui è impostato lo strumento.</td></tr>
+                <tr><td>4 mA poi 20 mA</td><td>nessuna variazione, o niente</td><td>L’anello, il cablaggio o la scheda di ingresso. Misura la corrente ai morsetti con un tester.</td></tr>
+                <tr><td>20 mA</td><td>a value well below 20 mA</td><td>Resistenza dell’anello troppo alta per la tensione di alimentazione. Verificala con la formula qui sotto.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Maximum loop resistance is <code>RL = [(VDC &minus; 16.5) / 23] &times; 1000</code>, which gives about 152 Ω at 20 V, 325 Ω at 24 V and 587 Ω at 30 V.</p>
+          <p>La resistenza massima dell’anello è <code>RL = [(VDC &minus; 16,5) / 23] &times; 1000</code>, che dà circa 152 Ω a 20 V, 325 Ω a 24 V e 587 Ω a 30 V.</p>
         </section>
 
         <section id="restore">
-          <h2>Putting it back</h2>
+          <h2>Rimetterla a posto</h2>
           <div class="note crit">
-            <div class="tag">Do not leave it</div>
-            <h4>After troubleshooting, set it back to Normal Mode</h4>
-            <p>Otherwise the output stays fixed. The instrument will go on measuring and displaying oxygen correctly while the control system sees a constant current, which is the most convincing way there is to look healthy and be wrong.</p>
-            <p>The instrument does tell you: the measurement page shows <code>OUT LOCK</code> while the output is forced.</p>
+            <div class="tag">Non lasciarla così</div>
+            <h4>Finita la diagnosi, rimettila su Normal Mode</h4>
+            <p>Altrimenti l’uscita resta fissa. Lo strumento continuerà a misurare e a visualizzare l’ossigeno correttamente mentre il sistema di controllo vede una corrente costante: il modo più convincente che esista di sembrare sano ed essere sbagliato.</p>
+            <p>Lo strumento comunque te lo dice: la pagina di misura mostra <code>OUT LOCK</code> finché l’uscita è forzata.</p>
           </div>
         </section>
 
         <section id="versus">
-          <h2>Not the same as Manual Output</h2>
-          <p>Two different menus can pin the output, and both display <code>OUT LOCK</code>.</p>
+          <h2>Non è la stessa cosa di Uscita Manuale</h2>
+          <p>Due menu diversi possono inchiodare l’uscita, ed entrambi mostrano <code>OUT LOCK</code>.</p>
           <ul>
-            <li><b>Force Output</b>, here, offers only 4 mA or 20 mA. It is a test tool.</li>
-            <li><a href="../ma-output/manual-output.html">Manual Output</a>, under mA Output, sets any value and is intended for using the instrument as a remote current generator driven over ModBus.</li>
+            <li><b>Forza Uscita</b>, qui, offre solo 4 mA o 20 mA. È uno strumento di prova.</li>
+            <li><a href="../ma-output/manual-output.html">Uscita Manuale</a>, sotto Uscita mA, imposta un valore qualsiasi ed è pensata per usare lo strumento come generatore di corrente remoto pilotato via ModBus.</li>
           </ul>
-          <p>When an output is stuck, check both before concluding anything. Over ModBus, holding register <b>250</b> carries the output routing: 0 manual, 1 automatic.</p>
+          <p>Quando un’uscita è bloccata, controllali entrambi prima di concludere qualcosa. Via ModBus, il registro di mantenimento <b>250</b> porta l’instradamento dell’uscita: 0 manuale, 1 automatico.</p>
         </section>
         <div class="seq">
           <a href="sensor-type.html"><div class="d">Precedente</div><div class="t">Tipo Sensore</div></a>

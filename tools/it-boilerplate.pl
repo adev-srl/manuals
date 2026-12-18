@@ -147,6 +147,7 @@ for my $f (@files) {
   $h =~ s{<h2>The problem it solves</h2>}{<h2>Il problema che risolve</h2>}g;
   $h =~ s{<th>What it points to</th>}{<th>Cosa indica</th>}g;
   $h =~ s{<kbd>SINISTRO</kbd> leaves without changing anything\.}{<kbd>SINISTRO</kbd> esce senza cambiare niente.}g;
+  $h =~ s{<div class="tag">Before you start</div>}{<div class="tag">Prima di cominciare</div>}g;
   # footer
   $h =~ s{<span>ADEV srl Ã¢ÂÂ gas analysis instrumentation</span>}
          {<span>ADEV srl Ã¢ÂÂ strumentazione per lÃ¢ÂÂanalisi dei gas</span>};

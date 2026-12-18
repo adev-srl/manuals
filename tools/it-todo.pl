@@ -9,7 +9,7 @@
 use strict; use warnings; use utf8;
 binmode(STDOUT, ':encoding(UTF-8)');
 
-my $EN = qr/(?<![\w’'])(the|and|of|is|are|that|with|which|you|your|for|from|this|these|what|when|press|does|will|been|only|each|into|then|they|there|where|how|its|has|have|but|not|all|any|one|two|three|four|five|first|second|next|same|other|than|also|just|still|would|should|cannot|never|always|something|anything|nothing|needs|read|set|shows|stays|keep|make|made|take|put|out|off|back|down|again|before|after|while|about|through|between|under|over|without|most|more|less|many|much|few|both|either|neither)(?![\w’'])/i;
+my $EN = qr/(?<![\w’'])(the|and|of|is|are|that|with|which|you|your|for|from|this|these|what|when|press|does|will|been|only|each|into|then|they|there|where|how|its|has|have|but|not|all|any|one|two|three|four|five|first|second|next|same|other|than|also|just|still|would|should|cannot|never|always|something|anything|nothing|needs|read|set|shows|stays|keep|make|made|take|put|back|down|again|before|after|while|about|through|between|under|over|without|most|more|less|many|much|few|both|either|neither)(?![\w’'])/i;
 
 my @files;
 sub walk { my ($d)=@_; opendir(my $h,$d) or return;

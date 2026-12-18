@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carica Impostazioni di Fabbrica — OxyTrend — ADEV</title>
-<meta name="description" content="Restoring the ADEV OxyTrend to the settings it was supplied with, and what that does and does not undo.">
+<meta name="description" content="Riportare l’ADEV OxyTrend alle impostazioni con cui è stato fornito, e cosa questo annulla e cosa no.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Carica Impostazioni di Fabbrica — OxyTrend — ADEV">
-<meta property="og:description" content="Restoring the ADEV OxyTrend to the settings it was supplied with, and what that does and does not undo.">
+<meta property="og:description" content="Riportare l’ADEV OxyTrend alle impostazioni con cui è stato fornito, e cosa questo annulla e cosa no.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
       <div class="hero">
         <div class="eyebrow">Service</div>
         <h1>Carica Impostazioni di Fabbrica</h1>
-        <p>Puts every setting back to what the instrument left the factory with, and restarts it. A clean way out of a configuration nobody can account for.</p>
+        <p>Riporta ogni impostazione a quella con cui lo strumento è uscito di fabbrica, e lo riavvia. Una via d’uscita pulita da una configurazione di cui nessuno sa rendere conto.</p>
       </div>
 
       <main>
@@ -57,40 +57,40 @@
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
             <li>Apri <b>Service</b>, poi <b>Load Factory Def.</b></li>
-            <li>Press <kbd>DESTRO</kbd> to confirm. A confirmation screen appears.</li>
-            <li><kbd>SINISTRO</kbd> leaves without doing anything.</li>
+            <li>Premi <kbd>DESTRO</kbd> per confermare. Compare una schermata di conferma.</li>
+            <li><kbd>SINISTRO</kbd> esce senza fare niente.</li>
           </ol>
-          <p>The instrument then <b>restarts</b>, loading all the default settings it was supplied with.</p>
+          <p>Lo strumento poi <b>si riavvia</b>, caricando tutte le impostazioni di default con cui è stato fornito.</p>
         </section>
 
         <section id="scope">
-          <h2>What comes back</h2>
-          <p>The defaults are the ones for <b>your instrument as ordered</b>, not generic ones. The output range, the cell type and the AutoRange set are what the factory configured against the order, and they are recorded on the instrument certificate.</p>
+          <h2>Cosa viene ripristinato</h2>
+          <p>I default sono quelli del <b>tuo strumento così come ordinato</b>, non valori generici. Il range di uscita, il tipo di cella e l’insieme AutoRange sono quelli che la fabbrica ha configurato sull’ordine, e sono riportati sul certificato dello strumento.</p>
           <div class="note info">
-            <div class="tag">Keep the certificate</div>
-            <h4>The certificate is the record of what default means for this unit</h4>
-            <p>If the certificate has been lost, note the settings down before restoring, because the restore is the only thing that knows them and it will not show you first.</p>
+            <div class="tag">Conserva il certificato</div>
+            <h4>Il certificato è la traccia di cosa significhi “default” per questa unità</h4>
+            <p>Se il certificato è andato perso, annota le impostazioni prima di ripristinare, perché il ripristino è l’unica cosa che le conosce e non te le mostra prima.</p>
           </div>
-          <p>Settings that go back to known values include the display contrast (15), the damping (30), the output error mode (NAMUR NE43), the output routing (automatic) and the ModBus parameters (38400, no parity, address 1 as slave).</p>
+          <p>Fra le impostazioni che tornano a valori noti ci sono il contrasto del display (15), lo smorzamento (30), il modo di errore uscita (NAMUR NE43), l’instradamento dell’uscita (automatico) e i parametri ModBus (38400, nessuna parità, indirizzo 1 come slave).</p>
         </section>
 
         <section id="when">
-          <h2>When to reach for it</h2>
+          <h2>Quando ricorrervi</h2>
           <ul>
-            <li>An instrument has been through several hands and nobody can say what has been changed.</li>
-            <li>A setting has been changed over ModBus and the effect is not understood. The manual notes that read and write registers let you exploit the instrument or compromise it, and that a factory restore always brings it back.</li>
-            <li>The display has been left unreadable through <a href="../display/contrast.html">Adjust Contrast</a> and you cannot see to correct it.</li>
+            <li>Uno strumento è passato per diverse mani e nessuno sa dire cosa sia stato cambiato.</li>
+            <li>Un’impostazione è stata cambiata via ModBus e l’effetto non si capisce. Il manuale ricorda che i registri di lettura e scrittura permettono sia di sfruttare lo strumento sia di comprometterlo, e che un ripristino di fabbrica lo riporta sempre indietro.</li>
+            <li>Il display è stato lasciato illeggibile da <a href="../display/contrast.html">Regola Contrasto</a> e non ci vedi abbastanza per correggerlo.</li>
           </ul>
-          <p>It is not a repair. If the reading is wrong, the cause is the cell, the sampling system or the calibration, and a restore will not touch any of them.</p>
+          <p>Non è una riparazione. Se la lettura è sbagliata, la causa è la cella, il sistema di campionamento o la calibrazione, e un ripristino non tocca nessuna delle tre.</p>
         </section>
 
         <section id="after">
-          <h2>After a restore</h2>
+          <h2>Dopo un ripristino</h2>
           <ol class="steps">
-            <li>Check <a href="sensor-type.html">Sensor Type</a> matches the cell actually fitted, particularly if it was ever changed to a different family.</li>
-            <li>Check <a href="../ma-output/output-range.html">mA Output Range</a> is the range the control system expects, and re-enter any <a href="../ma-output/custom-range.html">custom range</a>, which is not a factory value.</li>
-            <li>Re-enter the <a href="../settings/alarms.html">alarm</a> thresholds.</li>
-            <li>Check the <a href="../settings/modbus.html">ModBUS</a> mode and address if the unit is on a network, since address 1 may now clash.</li>
+            <li>Controlla che <a href="sensor-type.html">Tipo Sensore</a> corrisponda alla cella effettivamente montata, soprattutto se in passato è stata cambiata con una di famiglia diversa.</li>
+            <li>Controlla che <a href="../ma-output/output-range.html">Range Uscita mA</a> sia il range che il sistema di controllo si aspetta, e reinserisci l’eventuale <a href="../ma-output/custom-range.html">range personalizzato</a>, che non è un valore di fabbrica.</li>
+            <li>Reinserisci le soglie di <a href="../settings/alarms.html">allarme</a>.</li>
+            <li>Controlla la modalità e l’indirizzo <a href="../settings/modbus.html">ModBUS</a> se l’unità è in rete, perché l’indirizzo 1 adesso potrebbe fare conflitto.</li>
             <li>Calibrate.</li>
           </ol>
         </section>

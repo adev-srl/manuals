@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allarmi — OxyTrend — ADEV</title>
-<meta name="description" content="Configuring the eight alarms on the ADEV OxyTrend, the display symbols they raise, and the relay outputs they drive.">
+<meta name="description" content="Configurare gli otto allarmi dell’ADEV OxyTrend, i simboli che fanno comparire sul display e le uscite a relè che pilotano.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="Allarmi — OxyTrend — ADEV">
-<meta property="og:description" content="Configuring the eight alarms on the ADEV OxyTrend, the display symbols they raise, and the relay outputs they drive.">
+<meta property="og:description" content="Configurare gli otto allarmi dell’ADEV OxyTrend, i simboli che fanno comparire sul display e le uscite a relè che pilotano.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
       <div class="hero">
         <div class="eyebrow">Impostazioni</div>
         <h1>Allarmi</h1>
-        <p>Eight configurable alarms. Two of them show on the display; the rest only do anything if the instrument was supplied with an external I/O board.</p>
+        <p>Otto allarmi configurabili. Due compaiono sul display; gli altri fanno qualcosa solo se lo strumento è stato fornito con una scheda I/O esterna.</p>
       </div>
 
       <main>
@@ -57,7 +57,7 @@
           <p class="lede">Setting alarm 2 to trip at 200 ppm.</p>
           <figure class="clip">
             <img src="../../../assets/media/oxytrend-settings-alarms.gif"
-                 alt="Animation showing an OxyTrend alarm being configured as a HIGH alarm with a 200 ppm threshold."
+                 alt="Animazione di un allarme OxyTrend configurato come allarme HIGH con soglia a 200 ppm."
                  width="640" height="560" loading="lazy">
             <figcaption><b>Configuring a high concentration alarm.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sezione 6.8.1.</figcaption>
           </figure>
@@ -65,23 +65,23 @@
         </section>
 
         <section id="two-things">
-          <h2>Two different things live in this menu</h2>
+          <h2>In questo menu convivono due cose diverse</h2>
           <div class="grid c2">
             <div class="card">
               <div class="n">THRESHOLD ALARMS</div>
               <h3>Real alarms</h3>
-              <p>Set against a measured parameter. They work as display indications and, with an external I/O board, as relay outputs.</p>
+              <p>Impostati su un parametro misurato. Funzionano come indicazioni a display e, con una scheda I/O esterna, come uscite a relè.</p>
             </div>
             <div class="card">
               <div class="n">RANGE SIGNALLING</div>
-              <h3>Which range is active</h3>
-              <p>Not an alarm at all. It tells the acquisition system which measuring range is currently selected, and needs a relay to do it. Useless without the I/O board.</p>
+              <h3>Quale range è attivo</h3>
+              <p>Non è affatto un allarme. Dice al sistema di acquisizione quale range di misura è selezionato in quel momento, e per farlo ha bisogno di un relè. Inutile senza la scheda I/O.</p>
             </div>
           </div>
           <div class="note info">
-            <div class="tag">Before you start</div>
-            <h4>Most of these types need the 8RO4DI module</h4>
-            <p>The alarm types below map onto relays on the external 8RO4DI module. Without that module they can be configured but will do nothing. <b>The only two types that also appear on the display are HIGH and LOW.</b></p>
+            <div class="tag">Prima di cominciare</div>
+            <h4>Quasi tutti questi tipi richiedono il modulo 8RO4DI</h4>
+            <p>I tipi di allarme qui sotto corrispondono ai relè del modulo esterno 8RO4DI. Senza quel modulo si possono configurare ma non fanno niente. <b>Gli unici due tipi che compaiono anche sul display sono HIGH e LOW.</b></p>
           </div>
         </section>
 
@@ -89,10 +89,10 @@
           <h2>Setting an alarm</h2>
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
-            <li>Apri <b>Impostazioni</b>, poi <b>Alarms</b>. The eight alarms run over two screens.</li>
-            <li>Move to the alarm you want with <kbd>SU</kbd> e <kbd>GIÙ</kbd>, press <kbd>DESTRO</kbd> to open it.</li>
-            <li>Move to the parameter, press <kbd>DESTRO</kbd>. The label turns blue; now <kbd>SU</kbd> e <kbd>GIÙ</kbd> change the value.</li>
-            <li>Press <kbd>DESTRO</kbd> again to release the field, then move to the next parameter.</li>
+            <li>Apri <b>Impostazioni</b>, poi <b>Allarmi</b>. Gli otto allarmi occupano due schermate.</li>
+            <li>Spostati sull’allarme che vuoi con <kbd>SU</kbd> e <kbd>GIÙ</kbd>, premi <kbd>DESTRO</kbd> per aprirlo.</li>
+            <li>Spostati sul parametro, premi <kbd>DESTRO</kbd>. L’etichetta diventa blu; adesso <kbd>SU</kbd> e <kbd>GIÙ</kbd> cambiano il valore.</li>
+            <li>Premi di nuovo <kbd>DESTRO</kbd> per rilasciare il campo, poi passa al parametro successivo.</li>
             <li><kbd>SINISTRO</kbd> esce senza cambiare niente.</li>
           </ol>
         </section>
@@ -103,69 +103,69 @@
             <table>
               <thead><tr><th>Type</th><th>Condition</th><th>Notes</th></tr></thead>
               <tbody>
-                <tr><td><b>HIGH</b></td><td>High oxygen concentration</td><td>Shows <b>H</b> on the display as well as driving a relay.</td></tr>
-                <tr><td><b>LOW</b></td><td>Low oxygen concentration</td><td>Shows <b>L</b> on the display as well as driving a relay.</td></tr>
-                <tr><td>PwrS&gt;</td><td>Supply voltage high</td><td>The voltage is readable under Diagnostic.</td></tr>
-                <tr><td>PwrS&lt;</td><td>Supply voltage low</td><td>The voltage is readable under Diagnostic.</td></tr>
-                <tr><td>Temp &gt;</td><td>Temperature high</td><td>The temperature is on the measurement page and under Diagnostic.</td></tr>
+                <tr><td><b>HIGH</b></td><td>High oxygen concentration</td><td>Mostra <b>H</b> sul display, oltre a pilotare un relè.</td></tr>
+                <tr><td><b>LOW</b></td><td>Low oxygen concentration</td><td>Mostra <b>L</b> sul display, oltre a pilotare un relè.</td></tr>
+                <tr><td>PwrS&gt;</td><td>Supply voltage high</td><td>La tensione è leggibile in Diagnostica.</td></tr>
+                <tr><td>PwrS&lt;</td><td>Supply voltage low</td><td>La tensione è leggibile in Diagnostica.</td></tr>
+                <tr><td>Temp &gt;</td><td>Temperature high</td><td>La temperatura è sulla pagina di misura e in Diagnostica.</td></tr>
                 <tr><td>Temp &lt;</td><td>Temperature low</td><td></td></tr>
-                <tr><td>On CAL</td><td>Instrument is calibrating</td><td>A contact telling the supervision system a calibration is in progress.</td></tr>
-                <tr><td>StsERR</td><td>Status error</td><td>Cumulative. Trips on any one or more of the events above.</td></tr>
-                <tr><td>Range contact</td><td>Identifies the selected range</td><td>Can be assigned to one or more ranges.</td></tr>
-                <tr><td>Disabled</td><td>Not assigned</td><td>Always reads OFF on the alarm list.</td></tr>
+                <tr><td>On CAL</td><td>Lo strumento sta calibrando</td><td>Un contatto che dice al sistema di supervisione che è in corso una calibrazione.</td></tr>
+                <tr><td>StsERR</td><td>Status error</td><td>Cumulativo. Interviene su uno qualsiasi, o su più d’uno, degli eventi qui sopra.</td></tr>
+                <tr><td>Range contact</td><td>Identifica il range selezionato</td><td>Si può assegnare a uno o più range.</td></tr>
+                <tr><td>Disabled</td><td>Non assegnato</td><td>Nella lista allarmi risulta sempre OFF.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="params">
-          <h2>The four parameters</h2>
+          <h2>I quattro parametri</h2>
           <div class="wrap-x">
             <table>
               <thead><tr><th>Parameter</th><th>Meaning</th></tr></thead>
               <tbody>
-                <tr><td>Threshold</td><td>The trip value. Settable only for PwrS&gt;, PwrS&lt;, Temp&gt;, Temp&lt;, HIGH and LOW. The unit follows <a href="../display/range.html">O2 Range Display</a>; it is not set here.</td></tr>
-                <tr><td>Hysteresis</td><td>Expressed as a percentage of the threshold you entered.</td></tr>
-                <tr><td>Attack</td><td>Relay pick-up delay. Default 0, in units of 100 ms.</td></tr>
-                <tr><td>Release</td><td>Relay drop-out delay. Default 10, in units of 100 ms, so one second.</td></tr>
+                <tr><td>Threshold</td><td>Il valore di intervento. Impostabile solo per PwrS&gt;, PwrS&lt;, Temp&gt;, Temp&lt;, HIGH e LOW. L’unità segue <a href="../display/range.html">Visualizzazione Range O2</a>; non si imposta qui.</td></tr>
+                <tr><td>Hysteresis</td><td>Espressa come percentuale della soglia che hai inserito.</td></tr>
+                <tr><td>Attack</td><td>Ritardo di eccitazione del relè. Default 0, in unità da 100 ms.</td></tr>
+                <tr><td>Release</td><td>Ritardo di diseccitazione del relè. Default 10, in unità da 100 ms, quindi un secondo.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="symbols">
-          <h2>Alarm symbols on the display</h2>
-          <p class="lede">Shown in the top right of the measurement page. Worth knowing by heart, because this is usually the first thing a customer photographs.</p>
+          <h2>I simboli di allarme sul display</h2>
+          <p class="lede">Compaiono in alto a destra nella pagina di misura. Vale la pena saperli a memoria, perché di solito è la prima cosa che un cliente fotografa.</p>
           <div class="wrap-x">
             <table>
               <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
               <tbody>
-                <tr><td><b>P</b></td><td>Supply voltage outside the optimal range, below 16 V or above 30 V.</td></tr>
-                <tr><td><b>T</b></td><td>Temperature outside the optimal operating range.</td></tr>
-                <tr><td><b>H</b></td><td>Oxygen above the high threshold you set.</td></tr>
-                <tr><td><b>L</b></td><td>Oxygen below the low threshold you set.</td></tr>
-                <tr><td><b>S</b></td><td>A <a href="../calibration/span.html">span calibration</a> has failed.</td></tr>
-                <tr><td><b>RS</b></td><td>A problem with the RS485 serial communication.</td></tr>
-                <tr><td><b>R</b></td><td>The oxygen reading is outside the selected range. See <a href="../ma-output/output-error.html">mA Output Error</a>.</td></tr>
-                <tr><td>warning triangle</td><td>Status error. Lights together with one or more of the above.</td></tr>
+                <tr><td><b>P</b></td><td>Tensione di alimentazione fuori dal campo ottimale, sotto 16 V o sopra 30 V.</td></tr>
+                <tr><td><b>T</b></td><td>Temperatura fuori dal campo di funzionamento ottimale.</td></tr>
+                <tr><td><b>H</b></td><td>Ossigeno sopra la soglia alta che hai impostato.</td></tr>
+                <tr><td><b>L</b></td><td>Ossigeno sotto la soglia bassa che hai impostato.</td></tr>
+                <tr><td><b>S</b></td><td>Una <a href="../calibration/span.html">calibrazione di span</a> è fallita.</td></tr>
+                <tr><td><b>RS</b></td><td>Un problema nella comunicazione seriale RS485.</td></tr>
+                <tr><td><b>R</b></td><td>La lettura di ossigeno è fuori dal range selezionato. Vedi <a href="../ma-output/output-error.html">Errore Uscita mA</a>.</td></tr>
+                <tr><td>warning triangle</td><td>Errore di stato. Si accende insieme a uno o più dei precedenti.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="reading">
-          <h2>Reading the alarm list</h2>
-          <p>The first screen of the menu shows every alarm as ON or OFF, and the two cases are easy to confuse.</p>
+          <h2>Leggere la lista allarmi</h2>
+          <p>La prima schermata del menu mostra ogni allarme come ON o OFF, e i due casi si confondono facilmente.</p>
           <ul>
-            <li>An alarm set to <b>Disabled</b> is always OFF. OFF does not mean healthy, it may mean nothing is assigned.</li>
-            <li>An alarm assigned to an event reads <b>OFF while the event has not occurred</b> and <b>ON once it has</b>.</li>
+            <li>Un allarme impostato su <b>Disabled</b> è sempre OFF. OFF non vuol dire che è tutto a posto, può voler dire che non è assegnato niente.</li>
+            <li>Un allarme assegnato a un evento risulta <b>OFF finché l’evento non si è verificato</b> e <b>ON una volta che si è verificato</b>.</li>
           </ul>
-          <p>So alarm 2 set to HIGH with a 200 ppm threshold reads OFF all the time oxygen is below 200 ppm, and switches to ON above it.</p>
+          <p>Quindi l’allarme 2 impostato su HIGH con soglia 200 ppm risulta OFF per tutto il tempo in cui l’ossigeno sta sotto 200 ppm, e passa a ON sopra.</p>
         </section>
 
         <section id="more">
           <h2>Collegamenti</h2>
-          <p>Relay wiring and what each contact does is on the <a href="../relays.html">relay outputs</a> page. Remote range selection through the four digital inputs is on the <a href="../digital-inputs.html">digital inputs</a> page, and is configured from page 2 of this same menu.</p>
+          <p>Il cablaggio dei relè e cosa fa ogni contatto sono nella pagina <a href="../relays.html">uscite relè</a>. La selezione remota del range tramite i quattro ingressi digitali è nella pagina <a href="../digital-inputs.html">ingressi digitali</a>, e si configura dalla pagina 2 di questo stesso menu.</p>
         </section>
         <div class="seq">
           <a href="./"><div class="d">Precedente</div><div class="t">Impostazioni</div></a>

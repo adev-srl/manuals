@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ModBUS — OxyTrend — ADEV</title>
-<meta name="description" content="Setting the ADEV OxyTrend RS485 interface to Off, Slave or Master, and what each mode is for.">
+<meta name="description" content="Impostare l’interfaccia RS485 dell’ADEV OxyTrend su Off, Slave o Master, e a cosa serve ciascuna modalità.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Manuali di istruzioni ADEV">
 <meta property="og:title" content="ModBUS — OxyTrend — ADEV">
-<meta property="og:description" content="Setting the ADEV OxyTrend RS485 interface to Off, Slave or Master, and what each mode is for.">
+<meta property="og:description" content="Impostare l’interfaccia RS485 dell’ADEV OxyTrend su Off, Slave o Master, e a cosa serve ciascuna modalità.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
       <div class="hero">
         <div class="eyebrow">Impostazioni</div>
         <h1>ModBUS</h1>
-        <p>Three settings, and picking the wrong one is a common reason an instrument will not answer a control system. Master does not mean what most people assume.</p>
+        <p>Tre impostazioni, e sceglierne una sbagliata è un motivo frequente per cui uno strumento non risponde a un sistema di controllo. Master non significa quello che quasi tutti danno per scontato.</p>
       </div>
 
       <main>
@@ -56,30 +56,30 @@
           <h2>Guarda prima il video</h2>
           <figure class="clip">
             <img src="../../../assets/media/oxytrend-settings-modbus.gif"
-                 alt="Animation showing the ModBUS menu on the OxyTrend being set from Off to Slave."
+                 alt="Animazione del menu ModBUS sull’OxyTrend che viene portato da Off a Slave."
                  width="640" height="560" loading="lazy">
-            <figcaption><b>Setting the interface to Slave.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sezione 6.8.4.</figcaption>
+            <figcaption><b>Impostare l’interfaccia su Slave.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sezione 6.8.4.</figcaption>
           </figure>
           <p class="getclip"><a href="../../../assets/media/oxytrend-settings-modbus.gif" download>Scarica questa animazione</a> da allegare a una mail.</p>
         </section>
 
         <section id="modes">
-          <h2>The three modes</h2>
+          <h2>Le tre modalità</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Mode</th><th>What it is for</th></tr></thead>
+              <thead><tr><th>Mode</th><th>A cosa serve</th></tr></thead>
               <tbody>
-                <tr><td><b>ModBUS Off</b></td><td>Leave it here if no remote unit is connected. Factory setting on an instrument supplied without an external I/O board.</td></tr>
-                <tr><td><b>ModBUS Slave</b></td><td>Select this when a master device is connected, so it can read the instrument registers. This is what a PLC or SCADA needs.</td></tr>
-                <tr><td><b>ModBUS Master</b></td><td>Exists <b>only</b> to drive an ADEV external I/O board. Factory setting when the instrument was supplied with one.</td></tr>
+                <tr><td><b>ModBUS Off</b></td><td>Lascialo qui se non è collegata nessuna unità remota. Impostazione di fabbrica su uno strumento fornito senza scheda I/O esterna.</td></tr>
+                <tr><td><b>ModBUS Slave</b></td><td>Selezionalo quando è collegato un dispositivo master, perché possa leggere i registri dello strumento. È quello che serve a un PLC o a uno SCADA.</td></tr>
+                <tr><td><b>ModBUS Master</b></td><td>Esiste <b>solo</b> per pilotare una scheda I/O esterna ADEV. Impostazione di fabbrica quando lo strumento ne è stato fornito con una.</td></tr>
               </tbody>
             </table>
           </div>
           <div class="note crit">
             <div class="tag">Common mistake</div>
-            <h4>Master is not the setting for a control system</h4>
-            <p>The word invites the wrong guess. If a customer wants their PLC to read the instrument, the instrument is the <b>Slave</b>. Master is for ADEV I/O boards and nothing else, and an instrument left in Master will not answer their master.</p>
-            <p>Equally, an instrument supplied <b>with</b> an I/O board is in Master so it can drive it. Switching it to Slave stops the relays working.</p>
+            <h4>Master non è l’impostazione per un sistema di controllo</h4>
+            <p>La parola porta fuori strada. Se un cliente vuole che il suo PLC legga lo strumento, lo strumento è lo <b>Slave</b>. Master è per le schede I/O ADEV e nient’altro, e uno strumento lasciato in Master al loro master non risponde.</p>
+            <p>Allo stesso modo, uno strumento fornito <b>con</b> una scheda I/O sta in Master per poterla pilotare. Portarlo su Slave fa smettere di funzionare i relè.</p>
           </div>
         </section>
 
@@ -88,7 +88,7 @@
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
             <li>Apri <b>Impostazioni</b>, poi <b>ModBUS</b>.</li>
-            <li>Choose with <kbd>SU</kbd> e <kbd>GIÙ</kbd>, confirm with <kbd>DESTRO</kbd>. The asterisk <code>*</code> marks the mode in force.</li>
+            <li>Scegli con <kbd>SU</kbd> e <kbd>GIÙ</kbd>, conferma con <kbd>DESTRO</kbd>. L’asterisco <code>*</code> indica la modalità in vigore.</li>
           </ol>
         </section>
 
@@ -100,29 +100,29 @@
               <tbody>
                 <tr><td>Baud rate</td><td>38400</td><td>38400</td></tr>
                 <tr><td>Parity</td><td>None</td><td>None</td></tr>
-                <tr><td>Address</td><td>1</td><td>the board must be set to <b>20</b></td></tr>
+                <tr><td>Address</td><td>1</td><td>la scheda deve essere impostata a <b>20</b></td></tr>
               </tbody>
             </table>
           </div>
-          <p>Baud rate and parity are changed through holding register <b>1</b>, the address through holding register <b>2</b>. Both take effect <b>after the instrument is reset</b>. The full table of rate and parity codes is on the <a href="../modbus-registers.html">register map</a> page.</p>
-          <p>On a network every instrument must share the same baud rate and parity, each must have a different address, and there must be exactly one master.</p>
+          <p>Velocità e parità si cambiano dal registro di mantenimento <b>1</b>, l’indirizzo dal registro di mantenimento <b>2</b>. Entrambi diventano effettivi <b>dopo un reset dello strumento</b>. La tabella completa dei codici di velocità e parità è nella pagina <a href="../modbus-registers.html">mappa dei registri</a>.</p>
+          <p>In una rete tutti gli strumenti devono avere la stessa velocità e la stessa parità, ciascuno deve avere un indirizzo diverso, e il master deve essere uno solo.</p>
         </section>
 
         <section id="wiring">
-          <h2>The physical line</h2>
-          <p>Half duplex RS485 on terminal block <code>J70</code>: <code>D+</code>, <code>D&minus;</code> and <code>Sh</code> for the shield. Up to 256 nodes, isolation 1.5 kVAC.</p>
-          <p>A termination resistor is normally not needed. Over about 5 metres the line may need one: 120 Ω, matching the characteristic impedance, fitted in parallel across the terminals of the <b>last</b> unit on the line. If the cable is not impedance controlled, termination matters less; try without it first.</p>
-          <p>Wiring detail is on the <a href="../wiring.html">electrical connections</a> page, with a drawing on the <a href="../diagrams.html">wiring diagrams</a> page.</p>
+          <h2>La linea fisica</h2>
+          <p>RS485 half duplex sulla morsettiera <code>J70</code>: <code>D+</code>, <code>D&minus;</code> e <code>Sh</code> per lo schermo. Fino a 256 nodi, isolamento 1,5 kVAC.</p>
+          <p>Di norma la resistenza di terminazione non serve. Oltre i 5 metri circa la linea può averne bisogno: 120 Ω (120 ohm), pari all’impedenza caratteristica, montata in parallelo ai morsetti dell’<b>ultima</b> unità della linea. Se il cavo non è a impedenza controllata, la terminazione conta meno; prova prima senza.</p>
+          <p>Il dettaglio del cablaggio è nella pagina <a href="../wiring.html">collegamenti elettrici</a>, con un disegno nella pagina <a href="../diagrams.html">schemi di collegamento</a>.</p>
         </section>
 
         <section id="trouble">
-          <h2>When it will not communicate</h2>
+          <h2>Quando non comunica</h2>
           <ol class="steps">
-            <li>Check this menu reads <b>Slave</b>, not Off and not Master.</li>
-            <li>Check the baud rate, parity and address match what the master is using. Remember a change needs a reset.</li>
-            <li>Check <code>D+</code> and <code>D&minus;</code> are not swapped, and that the shield is earthed at one end only.</li>
-            <li>Look for the <b>RS</b> symbol on the measurement page, which indicates a serial communication problem.</li>
-            <li>Input register <b>3</b> carries a bit error rate counter, which is a direct measure of line quality.</li>
+            <li>Controlla che questo menu dica <b>Slave</b>, non Off e non Master.</li>
+            <li>Controlla che velocità, parità e indirizzo coincidano con quelli usati dal master. Ricorda che una modifica richiede un reset.</li>
+            <li>Controlla che <code>D+</code> e <code>D&minus;</code> non siano invertiti, e che lo schermo sia messo a terra da un solo lato.</li>
+            <li>Cerca il simbolo <b>RS</b> sulla pagina di misura, che indica un problema di comunicazione seriale.</li>
+            <li>Il registro di ingresso <b>3</b> porta un contatore di bit error rate, che è una misura diretta della qualità della linea.</li>
           </ol>
         </section>
         <div class="seq">
