@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carica Impostazioni di Fabbrica — OxyTrend — ADEV</title>
+<meta name="description" content="Restoring the ADEV OxyTrend to the settings it was supplied with, and what that does and does not undo.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://adev-manuals.pages.dev/it/oxytrend/service/defaults">
+<link rel="alternate" hreflang="en" href="https://adev-manuals.pages.dev/oxytrend/service/defaults">
+<link rel="alternate" hreflang="it" href="https://adev-manuals.pages.dev/it/oxytrend/service/defaults">
+<link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/service/defaults">
+<meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/service/defaults">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="Load Factory Defaults — OxyTrend — ADEV">
+<meta property="og:description" content="Restoring the ADEV OxyTrend to the settings it was supplied with, and what that does and does not undo.">
+<meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body  data-root="../../.." data-page="oxytrend/service/defaults.html" data-lang="it">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../../">Manuali ADEV</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Service</a><i>/</i>Carica Impostazioni di Fabbrica</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Service</div>
+        <h1>Carica Impostazioni di Fabbrica</h1>
+        <p>Puts every setting back to what the instrument left the factory with, and restarts it. A clean way out of a configuration nobody can account for.</p>
+      </div>
+
+      <main>
+        <section id="how">
+          <h2>Doing it</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Service</b>, then <b>Load Factory Def.</b></li>
+            <li>Press <kbd>RIGHT</kbd> to confirm. A confirmation screen appears.</li>
+            <li><kbd>LEFT</kbd> leaves without doing anything.</li>
+          </ol>
+          <p>The instrument then <b>restarts</b>, loading all the default settings it was supplied with.</p>
+        </section>
+
+        <section id="scope">
+          <h2>What comes back</h2>
+          <p>The defaults are the ones for <b>your instrument as ordered</b>, not generic ones. The output range, the cell type and the AutoRange set are what the factory configured against the order, and they are recorded on the instrument certificate.</p>
+          <div class="note info">
+            <div class="tag">Keep the certificate</div>
+            <h4>The certificate is the record of what default means for this unit</h4>
+            <p>If the certificate has been lost, note the settings down before restoring, because the restore is the only thing that knows them and it will not show you first.</p>
+          </div>
+          <p>Settings that go back to known values include the display contrast (15), the damping (30), the output error mode (NAMUR NE43), the output routing (automatic) and the ModBus parameters (38400, no parity, address 1 as slave).</p>
+        </section>
+
+        <section id="when">
+          <h2>When to reach for it</h2>
+          <ul>
+            <li>An instrument has been through several hands and nobody can say what has been changed.</li>
+            <li>A setting has been changed over ModBus and the effect is not understood. The manual notes that read and write registers let you exploit the instrument or compromise it, and that a factory restore always brings it back.</li>
+            <li>The display has been left unreadable through <a href="../display/contrast.html">Adjust Contrast</a> and you cannot see to correct it.</li>
+          </ul>
+          <p>It is not a repair. If the reading is wrong, the cause is the cell, the sampling system or the calibration, and a restore will not touch any of them.</p>
+        </section>
+
+        <section id="after">
+          <h2>After a restore</h2>
+          <ol class="steps">
+            <li>Check <a href="sensor-type.html">Sensor Type</a> matches the cell actually fitted, particularly if it was ever changed to a different family.</li>
+            <li>Check <a href="../ma-output/output-range.html">mA Output Range</a> is the range the control system expects, and re-enter any <a href="../ma-output/custom-range.html">custom range</a>, which is not a factory value.</li>
+            <li>Re-enter the <a href="../settings/alarms.html">alarm</a> thresholds.</li>
+            <li>Check the <a href="../settings/modbus.html">ModBUS</a> mode and address if the unit is on a network, since address 1 may now clash.</li>
+            <li>Calibrate.</li>
+          </ol>
+        </section>
+        <div class="seq">
+          <a href="force-output.html"><div class="d">Precedente</div><div class="t">Forza Uscita</div></a>
+          <a href="hw-info.html"><div class="d">Successiva</div><div class="t">Info Hardware</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — strumentazione per l’analisi dei gas</span>
+    <span>Assistenza tecnica: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Basato sul manuale utente mnOxyTrend rel. 2.4. Queste pagine non sostituiscono il manuale ufficiale.</span>
+  </div>
+</footer>
+
+<script src="../../../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualizzazione Range O2 — OxyTrend — ADEV</title>
+<meta name="description" content="Choosing whether the ADEV OxyTrend shows oxygen in ppm, in percent, or switches automatically, and what that choice also changes elsewhere.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://adev-manuals.pages.dev/it/oxytrend/display/range">
+<link rel="alternate" hreflang="en" href="https://adev-manuals.pages.dev/oxytrend/display/range">
+<link rel="alternate" hreflang="it" href="https://adev-manuals.pages.dev/it/oxytrend/display/range">
+<link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/display/range">
+<meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/display/range">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="O2 Range Display — OxyTrend — ADEV">
+<meta property="og:description" content="Choosing whether the ADEV OxyTrend shows oxygen in ppm, in percent, or switches automatically.">
+<meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body  data-root="../../.." data-page="oxytrend/display/range.html" data-lang="it">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../../">Manuali ADEV</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Display</a><i>/</i>Visualizzazione Range O2</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Display</div>
+        <h1>Visualizzazione Range O2</h1>
+        <p>Whether the reading appears in ppm, in percent, or switches between them on its own. It looks like a cosmetic setting. It is not: two other menus take their unit from this one.</p>
+      </div>
+
+      <main>
+
+        <section id="watch">
+          <h2>Guarda prima il video</h2>
+          <p class="lede">Including what the wrong choice does to a trace reading.</p>
+          <figure class="clip">
+            <img src="../../../assets/media/oxytrend-display-range.gif"
+                 alt="Animation showing the O2 Range Display menu on the OxyTrend and the effect of selecting Only percent on a 2.187 ppm reading."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Choosing the display unit, and the trap in choosing it badly.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, section 6.6.2.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../../assets/media/oxytrend-display-range.gif" download>Download this animation</a> to attach it to an email.</p>
+        </section>
+
+        <section id="options">
+          <h2>The three options</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Option</th><th>What the display does</th></tr></thead>
+              <tbody>
+                <tr><td><b>Auto ppm/%</b><br><span style="color:#6b7280">factory setting</span></td><td>Reads in ppm below 5000 ppm O<sub>2</sub>, and switches to percent above that threshold.</td></tr>
+                <tr><td>Only ppm</td><td>Always ppm, whatever the concentration.</td></tr>
+                <tr><td>Only %</td><td>Always percent, whatever the concentration.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Display</b>, then <b>O2 Range Display</b>.</li>
+            <li>Pick the option with <kbd>UP</kbd> and <kbd>DOWN</kbd>, confirm with <kbd>RIGHT</kbd>. The asterisk <code>*</code> marks the one in force.</li>
+            <li><kbd>LEFT</kbd> leaves without changing anything.</li>
+          </ol>
+        </section>
+
+        <section id="trap">
+          <h2>Why the choice matters</h2>
+          <div class="note crit">
+            <div class="tag">Resolution</div>
+            <h4>In percent, a trace reading disappears</h4>
+            <p>The percent display carries two decimals. A reading of 50 ppm is 0.005%, so the screen shows <b>0.00%</b> and stays there no matter what the process does.</p>
+            <p>The measurement itself is unaffected, and so is the 4-20 mA output. But the operator standing at the instrument can no longer see anything. On a trace application this is the difference between a useful display and a dead one.</p>
+          </div>
+          <p>Choose on the basis of the oxygen concentration you expect to read. Unless there is a specific reason, leave it on <b>Auto ppm/%</b>, which is what the manual recommends.</p>
+        </section>
+
+        <section id="resolution">
+          <h2>Display resolution</h2>
+          <p class="lede">The number of decimals changes with the reading, not with the range.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Shown in</th><th>Reading</th><th>Resolution</th></tr></thead>
+              <tbody>
+                <tr><td rowspan="4">ppm</td><td>0 to 9.999</td><td>0.001</td></tr>
+                <tr><td>10.00 to 1999.99</td><td>0.01</td></tr>
+                <tr><td>2000.0 to 19999.9</td><td>0.1</td></tr>
+                <tr><td>20000 to 999999</td><td>1</td></tr>
+                <tr><td>percent</td><td>any</td><td>0.01</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>This is also why an exact zero is hard to land on during a <a href="../calibration/zero.html">zero calibration</a>: near zero the display is working to three decimals.</p>
+        </section>
+
+        <section id="elsewhere">
+          <h2>What else this setting controls</h2>
+          <div class="note info">
+            <div class="tag">Knock-on effects</div>
+            <h4>Two other menus take their unit from here</h4>
+            <p>The unit used for the <a href="../ma-output/custom-range.html">Custom Range</a> begin and end values, and the unit used for the <a href="../settings/alarms.html">alarm thresholds</a>, both follow this setting. Neither can be set independently.</p>
+            <p>So with <b>Auto ppm/%</b> selected, a custom range or an alarm threshold is expressed in ppm below 5000 ppm O<sub>2</sub> and in percent above it. Change this menu and the figures you entered there change unit with it.</p>
+          </div>
+        </section>
+
+        <section id="output">
+          <h2>It does not touch the output</h2>
+          <p>Nothing in the Display menu changes the 4-20 mA signal. If the control system disagrees with the instrument, the cause is in <a href="../ma-output/">mA Output</a>, not here.</p>
+        </section>
+
+        <div class="seq">
+          <a href="mode.html"><div class="d">Precedente</div><div class="t">Modo Display</div></a>
+          <a href="temp.html"><div class="d">Successiva</div><div class="t">Unità Misura Temperatura</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — strumentazione per l’analisi dei gas</span>
+    <span>Assistenza tecnica: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Basato sul manuale utente mnOxyTrend rel. 2.4. Queste pagine non sostituiscono il manuale ufficiale.</span>
+  </div>
+</footer>
+
+<script src="../../../assets/js/site.js"></script>
+</body>
+</html>

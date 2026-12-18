@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errore Uscita mA — OxyTrend — ADEV</title>
+<meta name="description" content="What the 4-20 mA output of the ADEV OxyTrend does when the reading leaves the selected range, and why NAMUR NE43 is the factory setting.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://adev-manuals.pages.dev/it/oxytrend/ma-output/output-error">
+<link rel="alternate" hreflang="en" href="https://adev-manuals.pages.dev/oxytrend/ma-output/output-error">
+<link rel="alternate" hreflang="it" href="https://adev-manuals.pages.dev/it/oxytrend/ma-output/output-error">
+<link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/ma-output/output-error">
+<meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/ma-output/output-error">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="mA Output Error — OxyTrend — ADEV">
+<meta property="og:description" content="What the 4-20 mA output of the ADEV OxyTrend does when the reading leaves the selected range, and why NAMUR NE43 is the factory setting.">
+<meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body  data-root="../../.." data-page="oxytrend/ma-output/output-error.html" data-lang="it">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../../">Manuali ADEV</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Uscita mA</a><i>/</i>Errore Uscita mA</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">4-20 mA output</div>
+        <h1>Errore Uscita mA</h1>
+        <p>What the output current does when the measurement leaves the selected range. The point of this setting is to make an abnormal condition impossible to mistake for a normal reading.</p>
+      </div>
+
+      <main>
+
+        <section id="why">
+          <h2>The problem it solves</h2>
+          <p>Suppose the output is set to 0-10% O<sub>2</sub> and the instrument is exposed to air, 20.9%. The true value is off the top of the scale. The output cannot represent it.</p>
+          <div class="grid c2">
+            <div class="card">
+              <div class="n">WITH NONE</div>
+              <h3>The output stays at 20 mA</h3>
+              <p>The control system sees the same 20 mA it would see at exactly 10%. It cannot tell the difference between a reading at full scale and a reading far above it.</p>
+            </div>
+            <div class="card">
+              <div class="n">WITH NAMUR NE43</div>
+              <h3>The output is driven to 21 mA</h3>
+              <p>21 mA is outside the normal signal band, so the control system can be configured to treat it as a fault rather than a measurement.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="setting">
+          <h2>The factory setting</h2>
+          <div class="note info">
+            <div class="tag">Default</div>
+            <h4>NAMUR NE43</h4>
+            <p>Below 4 mA the output is held at a fixed <b>3.6 mA</b>. Above 20 mA it is held at a fixed <b>21 mA</b>. Both values sit outside the 4-20 mA measuring band, which is the whole idea.</p>
+          </div>
+          <p>Leave it there unless the receiving system genuinely cannot accept a current outside 4-20 mA. If you do change it, make sure whoever maintains the control system knows, because an out-of-range condition will then be invisible to them.</p>
+          <p>Leave it there unless the receiving system genuinely cannot accept a current outside 4-20 mA. If you do change it, make sure whoever maintains the control system knows, because an out-of-range condition will then be invisible to them.</p>
+        </section>
+
+        <section id="options">
+          <h2>All five options</h2>
+          <p class="lede">The percentage options offset the output by that percentage of the endpoint, symmetrically. NAMUR NE43 is not symmetrical.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Option</th><th>Below range</th><th>Above range</th><th>ModBus value</th></tr></thead>
+              <tbody>
+                <tr><td>None</td><td>stays at 4 mA</td><td>stays at 20 mA</td><td>1</td></tr>
+                <tr><td>5%</td><td>3.8 mA</td><td>21 mA</td><td>2</td></tr>
+                <tr><td>10%</td><td>3.6 mA</td><td>22 mA</td><td>3</td></tr>
+                <tr><td>15%</td><td>3.4 mA</td><td>23 mA</td><td>4</td></tr>
+                <tr><td><b>NAMUR NE43</b> <span style="color:#6b7280">factory</span></td><td><b>3.6 mA</b></td><td><b>21 mA</b></td><td>5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Pick a percentage option only if the control system needs a specific fault current it can recognise. If the input card clamps or alarms above 21 mA, the 10% and 15% options will trip it on every over-range.</p>
+          <p>Holding register <b>14</b> carries the option; holding register <b>15</b> carries an error signalling delay in units of 10 ms. See the <a href="../modbus-registers.html">register map</a>.</p>
+        </section>
+
+        <section id="how">
+          <h2>Changing it</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>mA output</b>, then <b>mA Output Error</b>.</li>
+            <li>Use <kbd>UP</kbd> and <kbd>DOWN</kbd> to pick the option, then <kbd>RIGHT</kbd> to confirm. The asterisk <code>*</code> marks the option in force.</li>
+            <li><kbd>LEFT</kbd> leaves without changing anything.</li>
+          </ol>
+        </section>
+
+        <section id="alarm">
+          <h2>Cosa vedi sullo strumento</h2>
+          <div class="note crit">
+            <div class="tag">Alarm R</div>
+            <h4>An R and a warning triangle appear on the measurement page</h4>
+            <p>Whenever the measurement is outside the selected range, alarm <b>R</b> is shown in the message area of the measurement page together with the triangular warning icon.</p>
+            <p>It stays there until the reading comes back inside the range, or until the range is changed to one that contains it. It does not need acknowledging, and it will not clear on its own while the condition persists.</p>
+          </div>
+          <p>So an <b>R</b> on the display is not telling you the instrument is faulty. It is telling you the range is wrong for what is actually being measured. The fix is normally on the <a href="output-range.html">mA Output Range</a> page.</p>
+        </section>
+
+        <section id="autorange">
+          <h2>With AutoRange selected</h2>
+          <p>When the output is in AutoRange the out-of-scale indication only appears below 4 mA and above 20 mA referred to the <b>widest</b> of the ranges available for full scale. Within that envelope the instrument rescales rather than reporting an error.</p>
+        </section>
+
+        <section id="negative">
+          <h2>Why the control system may show a negative value</h2>
+          <p>A PLC that scales the input linearly across 4-20 mA will map 3.6 mA to a small negative concentration. That is arithmetic, not a measurement: the transmitter is signalling under-range, and the PLC is converting the signal as though it were still a reading.</p>
+          <p>If negative values on the HMI are causing confusion, the correct fix is in the control system: treat currents below about 3.8 mA as a fault state rather than converting them. Changing the error setting to hide the symptom removes the warning as well.</p>
+        </section>
+
+        <div class="seq">
+          <a href="output-range.html"><div class="d">Precedente</div><div class="t">Range Uscita mA</div></a>
+          <a href="custom-range.html"><div class="d">Successiva</div><div class="t">Range Personalizzato</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — strumentazione per l’analisi dei gas</span>
+    <span>Assistenza tecnica: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Basato sul manuale utente mnOxyTrend rel. 2.4. Queste pagine non sostituiscono il manuale ufficiale.</span>
+  </div>
+</footer>
+
+<script src="../../../assets/js/site.js"></script>
+</body>
+</html>

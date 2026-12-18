@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipo Sensore — OxyTrend — ADEV</title>
+<meta name="description" content="Telling the ADEV OxyTrend which cell is fitted, and what happens if you forget after a cell change.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://adev-manuals.pages.dev/it/oxytrend/service/sensor-type">
+<link rel="alternate" hreflang="en" href="https://adev-manuals.pages.dev/oxytrend/service/sensor-type">
+<link rel="alternate" hreflang="it" href="https://adev-manuals.pages.dev/it/oxytrend/service/sensor-type">
+<link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/service/sensor-type">
+<meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/service/sensor-type">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="Sensor Type — OxyTrend — ADEV">
+<meta property="og:description" content="Telling the ADEV OxyTrend which cell is fitted, and what happens if you forget after a cell change.">
+<meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body  data-root="../../.." data-page="oxytrend/service/sensor-type.html" data-lang="it">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../../">Manuali ADEV</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Service</a><i>/</i>Tipo Sensore</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Service</div>
+        <h1>Tipo Sensore</h1>
+        <p>The instrument has no way of detecting which cell you fitted. You have to tell it, and the consequence of forgetting is a calibration that fails or, worse, one that succeeds wrongly.</p>
+      </div>
+
+      <main>
+        <section id="watch">
+          <h2>Guarda prima il video</h2>
+          <figure class="clip">
+            <img src="../../../assets/media/oxytrend-service-sensor-type.gif"
+                 alt="Animation showing the Sensor Type menu on the OxyTrend being changed from A59014 to A59002."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Changing the declared cell type.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, section 6.9.2.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../../assets/media/oxytrend-service-sensor-type.gif" download>Download this animation</a> to attach it to an email.</p>
+        </section>
+
+        <section id="critical">
+          <h2>When this matters</h2>
+          <div class="note crit">
+            <div class="tag">From the manual</div>
+            <h4>Fitting a different cell type without changing this setting causes calibration errors</h4>
+            <p>Different cells deliver <b>very</b> different output currents. A ppm cell runs at 285 to 590 µA; a percent cell at 28 to 74 µA, roughly a tenth. The instrument interprets the current according to the type declared here.</p>
+            <p>If a cell of a different type from the one in use is installed, it is <b>extremely important</b> to select the new type in this menu.</p>
+          </div>
+          <p>Replacing an exhausted cell with <b>the same type</b>, which is the normal case when the process has not changed, needs no change here.</p>
+        </section>
+
+        <section id="how">
+          <h2>Setting it</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Service</b>, then <b>Sensor Type</b>.</li>
+            <li>Choose with <kbd>UP</kbd> and <kbd>DOWN</kbd>, confirm with <kbd>RIGHT</kbd>. The asterisk <code>*</code> marks the type in force.</li>
+            <li><kbd>LEFT</kbd> leaves it alone.</li>
+          </ol>
+          <p>The factory setting depends on the cell purchased with the instrument, and is recorded on the instrument certificate.</p>
+        </section>
+
+        <section id="list">
+          <h2>The nine types</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Code</th><th>Family</th><th>Application</th><th>ModBus value</th></tr></thead>
+              <tbody>
+                <tr><td>A59014</td><td>Trace ppm</td><td>Minimum range 0-10 ppm, most industrial applications</td><td>0</td></tr>
+                <tr><td>A59013</td><td>Trace ppm</td><td>Minimum range 0-10 ppm, acid streams (CO<sub>2</sub> &gt; 0.1%)</td><td>1</td></tr>
+                <tr><td>A59021</td><td>Percent</td><td>General O<sub>2</sub>, detection limit 1000 ppm, long life</td><td>2</td></tr>
+                <tr><td>A59022</td><td>Percent</td><td>General O<sub>2</sub>, acid streams</td><td>3</td></tr>
+                <tr><td>A59023</td><td>Hybrid</td><td>Trace to 40 ppm and up to 25%, tolerates regular air exposure</td><td>4</td></tr>
+                <tr><td>A59002</td><td>Trace ppm</td><td>Ultra low trace, minimum range 0-1 ppm</td><td>5</td></tr>
+                <tr><td>A59003</td><td>Trace ppm</td><td>Ultra low trace, minimum range 0-1 ppm, acid streams</td><td>6</td></tr>
+                <tr><td>A59025</td><td>Purity</td><td>High O<sub>2</sub> measurements, 21.0% to 100%</td><td>7</td></tr>
+                <tr><td>A59031</td><td>Trace ppm</td><td>Minimum range 0-1 ppm, natural gas with H<sub>2</sub>S up to 500 ppm</td><td>8</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Full characteristics, life expectancy and response times are on the <a href="../cells.html">sensor cells</a> page. Over ModBus this is holding register <b>10</b>.</p>
+        </section>
+
+        <section id="changing">
+          <h2>Changing the application, not just the cell</h2>
+          <p>You can change cell family deliberately: a different stream, a range the original cell cannot reach, or an initial choice that turned out wrong.</p>
+          <p>When you do, three things have to move together, and missing any one of them produces a plausible but wrong instrument:</p>
+          <ol class="steps">
+            <li>Fit the cell, and clean the gold-plated pins in the cell holder.</li>
+            <li>Set the type <b>here</b>.</li>
+            <li>Set a range the new cell can actually deliver, under <a href="../ma-output/output-range.html">mA Output Range</a>, and reset the counter under <a href="../calibration/life.html">Sensor Life</a>.</li>
+          </ol>
+          <div class="note info">
+            <div class="tag">Worth checking</div>
+            <h4>A range below the cell minimum will never work properly</h4>
+            <p>A59014 and A59013 have a specified minimum range of <b>0-10 ppm</b>. Asking either for a 0-3 or 0-5 ppm full scale is below what the cell is specified to do; that application needs an A59002 or A59003, whose minimum is 0-1 ppm.</p>
+          </div>
+          <p>Then calibrate: <a href="../calibration/zero.html">zero</a> first if the application needs it, then <a href="../calibration/span.html">span</a>.</p>
+        </section>
+        <div class="seq">
+          <a href="diagnostic.html"><div class="d">Precedente</div><div class="t">Diagnostica</div></a>
+          <a href="force-output.html"><div class="d">Successiva</div><div class="t">Forza Uscita</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — strumentazione per l’analisi dei gas</span>
+    <span>Assistenza tecnica: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Basato sul manuale utente mnOxyTrend rel. 2.4. Queste pagine non sostituiscono il manuale ufficiale.</span>
+  </div>
+</footer>
+
+<script src="../../../assets/js/site.js"></script>
+</body>
+</html>

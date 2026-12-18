@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vita Sensore — OxyTrend — ADEV</title>
+<meta name="description" content="Reading and resetting the sensor age counter on the ADEV OxyTrend after a cell change.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://adev-manuals.pages.dev/it/oxytrend/calibration/life">
+<link rel="alternate" hreflang="en" href="https://adev-manuals.pages.dev/oxytrend/calibration/life">
+<link rel="alternate" hreflang="it" href="https://adev-manuals.pages.dev/it/oxytrend/calibration/life">
+<link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/calibration/life">
+<meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/calibration/life">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="Sensor Life — OxyTrend — ADEV">
+<meta property="og:description" content="Reading and resetting the sensor age counter on the ADEV OxyTrend after a cell change.">
+<meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body  data-root="../../.." data-page="oxytrend/calibration/life.html" data-lang="it">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../../">Manuali ADEV</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Calibrazione</a><i>/</i>Vita Sensore</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Calibrazione</div>
+        <h1>Vita Sensore</h1>
+        <p>A day counter that tells you how long the cell has been in service. It does not reset itself when you fit a new one, which is the whole problem with it.</p>
+      </div>
+
+      <main>
+        <section id="what">
+          <h2>What it shows</h2>
+          <p>The number of days the sensor has been running. Nothing else, and nothing is calculated from it: the instrument does not use this figure to correct the measurement or to warn you.</p>
+          <p>It is there so that whoever opens the instrument in two years can answer the first question support will ask, which is how old the cell is.</p>
+        </section>
+
+        <section id="reset">
+          <h2>Resetting it after a cell change</h2>
+          <div class="note crit">
+            <div class="tag">Not automatic</div>
+            <h4>Fitting a new cell does not zero this counter</h4>
+            <p>The instrument has no way of knowing a cell was replaced. If nobody comes into this menu and zeroes it, the counter keeps running from the date of the cell before, and every later judgement about cell age is wrong.</p>
+            <p>Make it the last step of every cell replacement, alongside checking <a href="../service/sensor-type.html">Sensor Type</a>.</p>
+          </div>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Calibration</b>, then <b>Sensor Life</b>.</li>
+            <li>Press <kbd>RIGHT</kbd> to zero the counter.</li>
+            <li>The instrument asks a second time. Press <kbd>RIGHT</kbd> again and the reset takes effect.</li>
+            <li><kbd>LEFT</kbd> at any point leaves the counter alone.</li>
+          </ol>
+          <p>The double confirmation is deliberate: there is no way to recover the old figure once it is gone.</p>
+        </section>
+
+        <section id="life">
+          <h2>Reading the number against expected life</h2>
+          <p>Expected life depends on the cell type, and the figures in the specification are measured under defined conditions. Cell life is <b>inversely proportional</b> to oxygen concentration, pressure and temperature: a cell seeing more oxygen, hotter, or at higher pressure will not reach its nominal figure.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Cell</th><th>Expected life</th><th>Measured at</th></tr></thead>
+              <tbody>
+                <tr><td>A59014, A59013, A59002, A59003</td><td>24 months</td><td>O<sub>2</sub> below 1000 ppm, 25 °C, sea level</td></tr>
+                <tr><td>A59031 (natural gas, H<sub>2</sub>S)</td><td>15 months</td><td>O<sub>2</sub> below 1000 ppm, 25 °C, sea level</td></tr>
+                <tr><td>A59023 (hybrid)</td><td>12 to 15 months</td><td>O<sub>2</sub> below 1000 ppm, 25 °C, sea level</td></tr>
+                <tr><td>A59021 (percent)</td><td>60 months</td><td>O<sub>2</sub> below 20.9%, 25 °C, sea level</td></tr>
+                <tr><td>A59022 (percent, acid)</td><td>24 months</td><td>O<sub>2</sub> below 20.9%, 25 °C, sea level</td></tr>
+                <tr><td>A59025 (purity)</td><td>120 months</td><td>O<sub>2</sub> below 20.9%, 25 °C, sea level</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The full table, with ranges and response times, is on the <a href="../cells.html">sensor cells</a> page. Warranty is twelve months on every cell.</p>
+        </section>
+
+        <section id="aging">
+          <h2>What an ageing cell looks like</h2>
+          <p>A cell near the end does not usually fail outright. It loses output.</p>
+          <ul>
+            <li>Check the raw cell current under <a href="../service/diagnostic.html">Service &rarr; Diagnostic</a>. A ppm cell should deliver between 285 and 590 µA; a percent cell between 28 and 74 µA.</li>
+            <li>A <a href="span.html">span calibration</a> that fails, or that only just succeeds at the edge of its window, points the same way.</li>
+            <li>Response time lengthening is another sign: the reading takes much longer to settle than it used to.</li>
+          </ul>
+          <p>Over ModBus, input register <b>40</b> carries the sensor life in hours.</p>
+        </section>
+        <div class="seq">
+          <a href="span.html"><div class="d">Precedente</div><div class="t">Calibrazione Span</div></a>
+          <a href="frozen.html"><div class="d">Successiva</div><div class="t">Uscita Bloccata in CAL</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — strumentazione per l’analisi dei gas</span>
+    <span>Assistenza tecnica: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Basato sul manuale utente mnOxyTrend rel. 2.4. Queste pagine non sostituiscono il manuale ufficiale.</span>
+  </div>
+</footer>
+
+<script src="../../../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schemi di collegamento — OxyTrend — ADEV</title>
+<meta name="description" content="Terminal layout and the three wiring configurations of the ADEV OxyTrend, drawn: 2-wire loop, 4-wire RS485, and 5-wire combined.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://adev-manuals.pages.dev/it/oxytrend/diagrams">
+<link rel="alternate" hreflang="en" href="https://adev-manuals.pages.dev/oxytrend/diagrams">
+<link rel="alternate" hreflang="it" href="https://adev-manuals.pages.dev/it/oxytrend/diagrams">
+<link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/diagrams">
+<meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/diagrams">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="Wiring diagrams — OxyTrend — ADEV">
+<meta property="og:description" content="Terminal layout and the three wiring configurations of the ADEV OxyTrend, drawn: 2-wire loop, 4-wire RS485, and 5-wire combined.">
+<meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body  data-root="../.." data-page="oxytrend/diagrams.html" data-lang="it">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../">Manuali ADEV</a><i>/</i><a href="./">OxyTrend</a><i>/</i>Schemi di collegamento</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Riferimento</div>
+        <h1>Schemi di collegamento</h1>
+        <p>The same drawings as the manual, redrawn so they stay readable on a phone screen at the instrument. Terminal layout first, then the three ways of wiring it.</p>
+      </div>
+
+      <main>
+        <section id="blocks">
+          <h2>Terminal layout</h2>
+          <figure class="schem">
+            <svg viewBox="0 0 720 300" role="img" aria-label="Layout of the three OxyTrend terminal blocks: J71 power and analog output, J70 RS485 serial, J108 cell holder.">
+              <rect class="body" x="60" y="26" width="600" height="248" rx="14"/>
+              <text class="t-lbl" x="88" y="58">OxyTrend &mdash; terminal blocks, seen from the back of the PCB assembly</text>
+
+              <text class="t-blk" x="88" y="92">J71 PWR</text>
+              <text class="t-ext" x="88" y="110">Supply and analog output</text>
+              <rect class="pad" x="300" y="78" width="54" height="30" rx="5"/><text class="t-pad" x="327" y="99" text-anchor="middle">+</text>
+              <rect class="pad" x="362" y="78" width="54" height="30" rx="5"/><text class="t-pad" x="389" y="99" text-anchor="middle">&minus;</text>
+              <rect class="pad" x="424" y="78" width="54" height="30" rx="5"/><text class="t-pad" x="451" y="99" text-anchor="middle">W&minus;</text>
+
+              <text class="t-blk" x="88" y="166">J70 COM</text>
+              <text class="t-ext" x="88" y="184">RS485 ModBus serial</text>
+              <rect class="pad" x="300" y="152" width="54" height="30" rx="5"/><text class="t-pad" x="327" y="173" text-anchor="middle">Sh</text>
+              <rect class="pad" x="362" y="152" width="54" height="30" rx="5"/><text class="t-pad" x="389" y="173" text-anchor="middle">D&minus;</text>
+              <rect class="pad" x="424" y="152" width="54" height="30" rx="5"/><text class="t-pad" x="451" y="173" text-anchor="middle">D+</text>
+
+              <text class="t-blk" x="88" y="238">J108</text>
+              <text class="t-ext" x="88" y="256">To the cell holder</text>
+              <rect class="pad off" x="300" y="224" width="178" height="30" rx="5"/>
+              <text class="t-w" x="389" y="244" text-anchor="middle">factory wired</text>
+            </svg>
+            <figcaption><b>The three terminal blocks.</b> Removable screw terminals, 5.08 mm pitch, conductors up to 2.5 mm². Redrawn from fig. 3.11 of user manual mnOxyTrend rel. 2.4.</figcaption>
+          </figure>
+          <figure class="orig">
+            <img src="../../assets/img/fig-3-11-terminals.jpg" alt="Figure 3.11 of the OxyTrend user manual: the position of the three terminal blocks on the back of the PCB." width="1320" height="870" loading="lazy">
+            <figcaption><b>Fig. 3.11 &mdash; Posizione morsettiere.</b> The real board, from user manual mnOxyTrend rel. 2.4, page 23. J71 PWR along the top edge, J108 to the cell holder on the left, J70 COM at the bottom.</figcaption>
+          </figure>
+        </section>
+
+        <section id="type1">
+          <h2>Type 1 &mdash; 4-20 mA current loop, two wires</h2>
+          <figure class="schem">
+            <svg viewBox="0 0 720 230" role="img" aria-label="Two-wire connection: loop plus to terminal plus, loop minus to terminal minus, W minus unused.">
+              <rect class="body" x="30" y="30" width="250" height="170" rx="12"/>
+              <text class="t-lbl" x="52" y="58">OxyTrend</text>
+              <text class="t-blk" x="52" y="78">J71 PWR</text>
+              <rect class="pad" x="212" y="92" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="112" text-anchor="middle">+</text>
+              <rect class="pad" x="212" y="128" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="148" text-anchor="middle">&minus;</text>
+              <rect class="pad off" x="212" y="164" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="184" text-anchor="middle" fill="#b6bcc6">W&minus;</text>
+
+              <path class="w" d="M264 106 H 470"/>
+              <path class="w" d="M264 142 H 470"/>
+              <circle class="dot" cx="264" cy="106" r="3.5"/><circle class="dot" cx="264" cy="142" r="3.5"/>
+              <text class="t-w" x="330" y="98">Loop +</text>
+              <text class="t-w" x="330" y="162">Loop &minus;</text>
+              <text class="t-note" x="330" y="190">W&minus; not used</text>
+
+              <rect class="ext" x="470" y="62" width="220" height="118" rx="10"/>
+              <text class="t-lbl" x="580" y="108" text-anchor="middle">PLC / DCS</text>
+              <text class="t-ext" x="580" y="130" text-anchor="middle">16.5 to 30 VDC supply</text>
+              <text class="t-ext" x="580" y="150" text-anchor="middle">+ 4-20 mA input</text>
+            </svg>
+            <figcaption><b>The passive two-wire loop.</b> The instrument takes its power from the same two wires that carry the signal. Maximum loop resistance depends on the supply voltage: about 325 Ω at 24 V.</figcaption>
+          </figure>
+        </section>
+
+        <section id="type2">
+          <h2>Type 2 &mdash; RS485 only, four wires</h2>
+          <figure class="schem">
+            <svg viewBox="0 0 720 320" role="img" aria-label="Four-wire connection: supply to plus and minus with a jumper between minus and W minus, serial to D minus and D plus.">
+              <rect class="body" x="30" y="26" width="250" height="268" rx="12"/>
+              <text class="t-lbl" x="52" y="54">OxyTrend</text>
+              <text class="t-blk" x="52" y="74">J71 PWR</text>
+              <rect class="pad" x="212" y="88" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="108" text-anchor="middle">+</text>
+              <rect class="pad hot" x="212" y="124" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="144" text-anchor="middle">&minus;</text>
+              <rect class="pad hot" x="212" y="160" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="180" text-anchor="middle">W&minus;</text>
+
+              <path class="w red" d="M206 138 H 190 V 174 H 206"/>
+              <path class="w red" d="M212 138 H 206 M212 174 H 206"/>
+              <text class="t-note" x="52" y="208">jumper &minus; to W&minus;</text>
+
+              <text class="t-blk" x="52" y="240">J70 COM</text>
+              <rect class="pad" x="212" y="226" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="246" text-anchor="middle">D&minus;</text>
+              <rect class="pad" x="212" y="258" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="278" text-anchor="middle">D+</text>
+
+              <path class="w" d="M264 102 H 470"/>
+              <path class="w" d="M264 138 H 300 V 102"/>
+              <path class="w" d="M264 240 H 470"/>
+              <path class="w" d="M264 272 H 470"/>
+              <circle class="dot" cx="300" cy="102" r="3.5"/>
+              <text class="t-w" x="330" y="94">supply +</text>
+              <text class="t-w" x="330" y="124">supply &minus;</text>
+              <text class="t-w" x="330" y="232">serial &minus;</text>
+              <text class="t-w" x="330" y="292">serial +</text>
+
+              <rect class="ext" x="470" y="70" width="220" height="70" rx="10"/>
+              <text class="t-lbl" x="580" y="100" text-anchor="middle">Power supply</text>
+              <text class="t-ext" x="580" y="122" text-anchor="middle">16.5 to 30 VDC</text>
+
+              <rect class="ext" x="470" y="212" width="220" height="80" rx="10"/>
+              <text class="t-lbl" x="580" y="244" text-anchor="middle">RS485 master</text>
+              <text class="t-ext" x="580" y="266" text-anchor="middle">PLC / DCS / converter</text>
+            </svg>
+            <figcaption><b>Serial only.</b> Note the jumper between <code>&minus;</code> and <code>W&minus;</code>, drawn in red. Without it the instrument will not work in this configuration, and this is the most common wiring mistake on the OxyTrend.</figcaption>
+          </figure>
+        </section>
+
+        <section id="original">
+          <h2>The original drawing</h2>
+          <p class="lede">The same three configurations as they appear in the user manual, which also show the control room side and the screen.</p>
+          <figure class="orig">
+            <img src="../../assets/img/fig-3-12-wiring.png" alt="Figure 3.12 of the OxyTrend user manual: the three electrical connection schemes, control room side and field side." width="1380" height="1750" loading="lazy">
+            <figcaption><b>Fig. 3.12 &mdash; Schema dei collegamenti elettrici OxyTrend.</b> From user manual mnOxyTrend rel. 2.4, page 25. Note the dash-dot line separating the control room from the field, safe or hazardous area, and that the cable screen is earthed on the control room side only.</figcaption>
+          </figure>
+        </section>
+
+        <section id="type3">
+          <h2>Type 3 &mdash; 4-20 mA and RS485 together, five wires</h2>
+          <figure class="schem">
+            <svg viewBox="0 0 720 320" role="img" aria-label="Five-wire connection: plus, minus and W minus all wired with no jumper, plus serial D minus and D plus.">
+              <rect class="body" x="30" y="26" width="250" height="268" rx="12"/>
+              <text class="t-lbl" x="52" y="54">OxyTrend</text>
+              <text class="t-blk" x="52" y="74">J71 PWR</text>
+              <rect class="pad" x="212" y="88" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="108" text-anchor="middle">+</text>
+              <rect class="pad" x="212" y="124" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="144" text-anchor="middle">&minus;</text>
+              <rect class="pad" x="212" y="160" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="180" text-anchor="middle">W&minus;</text>
+              <text class="t-note" x="52" y="208">no jumper</text>
+
+              <text class="t-blk" x="52" y="240">J70 COM</text>
+              <rect class="pad" x="212" y="226" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="246" text-anchor="middle">D&minus;</text>
+              <rect class="pad" x="212" y="258" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="278" text-anchor="middle">D+</text>
+
+              <path class="w" d="M264 102 H 470"/>
+              <path class="w" d="M264 138 H 470"/>
+              <path class="w" d="M264 174 H 440 V 140"/>
+              <path class="w" d="M264 240 H 470"/>
+              <path class="w" d="M264 272 H 470"/>
+              <text class="t-w" x="300" y="94">+</text>
+              <text class="t-w" x="300" y="130">&minus;</text>
+              <text class="t-w" x="300" y="166">W&minus;</text>
+              <text class="t-w" x="330" y="232">serial &minus;</text>
+              <text class="t-w" x="330" y="292">serial +</text>
+
+              <rect class="ext" x="470" y="62" width="220" height="110" rx="10"/>
+              <text class="t-lbl" x="580" y="100" text-anchor="middle">PLC / DCS</text>
+              <text class="t-ext" x="580" y="122" text-anchor="middle">supply + 4-20 mA input</text>
+              <text class="t-ext" x="580" y="144" text-anchor="middle">three conductors</text>
+
+              <rect class="ext" x="470" y="212" width="220" height="80" rx="10"/>
+              <text class="t-lbl" x="580" y="244" text-anchor="middle">RS485 master</text>
+              <text class="t-ext" x="580" y="266" text-anchor="middle">PLC / DCS / converter</text>
+            </svg>
+            <figcaption><b>Both outputs at once.</b> All three power terminals are wired and there is <b>no</b> jumper. If the analog and serial outputs are taken at points far apart in the plant, use two separate cables through the two 1/2" NPT-F entries.</figcaption>
+          </figure>
+        </section>
+
+        <section id="bus">
+          <h2>RS485 bus and termination</h2>
+          <figure class="schem">
+            <svg viewBox="0 0 720 230" role="img" aria-label="RS485 bus with a master and three OxyTrend units in parallel, with a 120 ohm termination resistor at the last unit.">
+              <rect class="ext" x="24" y="76" width="130" height="72" rx="10"/>
+              <text class="t-lbl" x="89" y="108" text-anchor="middle">Master</text>
+              <text class="t-ext" x="89" y="128" text-anchor="middle">PLC / DCS</text>
+
+              <path class="w" d="M154 100 H 690"/>
+              <path class="w" d="M154 124 H 690"/>
+              <text class="t-w" x="170" y="92">D+</text>
+              <text class="t-w" x="170" y="144">D&minus;</text>
+
+              <g>
+                <path class="w" d="M250 100 V 160 M274 124 V 160"/>
+                <circle class="dot" cx="250" cy="100" r="3.5"/><circle class="dot" cx="274" cy="124" r="3.5"/>
+                <rect class="body" x="214" y="160" width="96" height="48" rx="8"/>
+                <text class="t-w" x="262" y="190" text-anchor="middle">addr 1</text>
+              </g>
+              <g>
+                <path class="w" d="M410 100 V 160 M434 124 V 160"/>
+                <circle class="dot" cx="410" cy="100" r="3.5"/><circle class="dot" cx="434" cy="124" r="3.5"/>
+                <rect class="body" x="374" y="160" width="96" height="48" rx="8"/>
+                <text class="t-w" x="422" y="190" text-anchor="middle">addr 2</text>
+              </g>
+              <g>
+                <path class="w" d="M570 100 V 160 M594 124 V 160"/>
+                <circle class="dot" cx="570" cy="100" r="3.5"/><circle class="dot" cx="594" cy="124" r="3.5"/>
+                <rect class="body" x="534" y="160" width="96" height="48" rx="8"/>
+                <text class="t-w" x="582" y="190" text-anchor="middle">addr 3</text>
+              </g>
+
+              <path class="w red" d="M676 100 V 124"/>
+              <rect x="664" y="100" width="24" height="24" fill="#fdf2f4" stroke="#c8102e" stroke-width="2"/>
+              <text class="t-note" x="676" y="70" text-anchor="middle">120 Ω</text>
+              <text class="t-note" x="676" y="52" text-anchor="middle">last unit only</text>
+            </svg>
+            <figcaption><b>Several instruments on one line.</b> Same baud rate and parity on every unit, a different address on each, exactly one master. Termination is normally unnecessary; over about 5 metres the line may need a 120 Ω (120 ohm) resistor across the terminals of the last unit only.</figcaption>
+          </figure>
+          <p>Up to 256 nodes, isolation 1.5 kVAC, 4800 to 115200 bps. Factory setting as slave: 38400, no parity, address 1. Settings on the <a href="settings/modbus.html">ModBUS</a> page, registers on the <a href="modbus-registers.html">register map</a>.</p>
+        </section>
+
+        <section id="io">
+          <h2>External I/O board</h2>
+          <figure class="schem">
+            <svg viewBox="0 0 720 210" role="img" aria-label="OxyTrend set as ModBus master driving an external 8RO4DI board with eight relays and four digital inputs.">
+              <rect class="body" x="24" y="54" width="180" height="104" rx="12"/>
+              <text class="t-lbl" x="114" y="94" text-anchor="middle">OxyTrend</text>
+              <text class="t-w" x="114" y="118" text-anchor="middle">ModBUS Master</text>
+              <text class="t-w" x="114" y="138" text-anchor="middle">addr 20 on the board</text>
+
+              <path class="w" d="M204 94 H 300" /><path class="w" d="M204 118 H 300"/>
+              <text class="t-w" x="252" y="86" text-anchor="middle">RS485</text>
+
+              <rect class="ext" x="300" y="40" width="190" height="132" rx="10"/>
+              <text class="t-lbl" x="395" y="76" text-anchor="middle">8RO4DI</text>
+              <text class="t-ext" x="395" y="100" text-anchor="middle">8 relay outputs</text>
+              <text class="t-ext" x="395" y="122" text-anchor="middle">4 digital inputs</text>
+              <text class="t-ext" x="395" y="148" text-anchor="middle">38400, none, addr 20</text>
+
+              <path class="w" d="M490 86 H 600"/>
+              <path class="w dash" d="M600 132 H 490"/>
+              <text class="t-w" x="545" y="78" text-anchor="middle">relays out</text>
+              <text class="t-w" x="545" y="152" text-anchor="middle">5 to 30 VDC in</text>
+
+              <rect class="ext" x="600" y="54" width="96" height="104" rx="10"/>
+              <text class="t-lbl" x="648" y="104" text-anchor="middle">PLC</text>
+              <text class="t-ext" x="648" y="124" text-anchor="middle">supervision</text>
+            </svg>
+            <figcaption><b>How the relay module is driven.</b> The instrument acts as ModBus <b>master</b> on the RS485 line and the board must be configured to 38400 baud, no parity, address 20. See <a href="relays.html">relay outputs</a> and <a href="digital-inputs.html">digital inputs</a>.</figcaption>
+          </figure>
+        </section>
+        <div class="seq">
+          <a href="wiring.html"><div class="d">Precedente</div><div class="t">Collegamenti elettrici</div></a>
+          <a href="gas-flow.html"><div class="d">Successiva</div><div class="t">Collegamenti gas e portata</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — strumentazione per l’analisi dei gas</span>
+    <span>Assistenza tecnica: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Basato sul manuale utente mnOxyTrend rel. 2.4. Queste pagine non sostituiscono il manuale ufficiale.</span>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

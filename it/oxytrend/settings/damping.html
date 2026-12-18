@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smorzamento — OxyTrend — ADEV</title>
+<meta name="description" content="Setting the digital filter on the ADEV OxyTrend reading, with the coefficient to response time table.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://adev-manuals.pages.dev/it/oxytrend/settings/damping">
+<link rel="alternate" hreflang="en" href="https://adev-manuals.pages.dev/oxytrend/settings/damping">
+<link rel="alternate" hreflang="it" href="https://adev-manuals.pages.dev/it/oxytrend/settings/damping">
+<link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/settings/damping">
+<meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/settings/damping">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="Damping — OxyTrend — ADEV">
+<meta property="og:description" content="Setting the digital filter on the ADEV OxyTrend reading, with the coefficient to response time table.">
+<meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body  data-root="../../.." data-page="oxytrend/settings/damping.html" data-lang="it">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../../">Manuali ADEV</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Impostazioni</a><i>/</i>Smorzamento</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Impostazioni</div>
+        <h1>Smorzamento</h1>
+        <p>How heavily the reading is filtered. Raise it and the display steadies; raise it too far and the instrument stops telling you about the thing you installed it to catch.</p>
+      </div>
+
+      <main>
+        <section id="how">
+          <h2>Setting it</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Open <b>Settings</b>, then <b>Damping</b>.</li>
+            <li><kbd>UP</kbd> and <kbd>DOWN</kbd> change the value, <kbd>RIGHT</kbd> confirms. The factory setting is <b>30</b>.</li>
+            <li><kbd>LEFT</kbd> leaves it alone.</li>
+          </ol>
+        </section>
+
+        <section id="what">
+          <h2>What the number does</h2>
+          <p>It is the coefficient of a first order IIR low-pass filter applied to the reading:</p>
+          <p><code>new reading = [ (old reading &times; (Damping &minus; 1)) + acquired measurement ] / Damping</code></p>
+          <p>A higher coefficient means a more heavily filtered measurement, and a slower one. The relationship between the coefficient and the time to reach 63% of a step is not linear, so read it off the table rather than estimating.</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Damping value</th><th>Time to 63% of a step</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>2.15 s</td></tr>
+                <tr><td>10</td><td>3.98 s</td></tr>
+                <tr><td>20</td><td>6.38 s</td></tr>
+                <tr><td><b>30</b> <span style="color:#6b7280">factory</span></td><td><b>9.74 s</b></td></tr>
+                <tr><td>40</td><td>11.57 s</td></tr>
+                <tr><td>50</td><td>11.68 s</td></tr>
+                <tr><td>75</td><td>17.42 s</td></tr>
+                <tr><td>100</td><td>25.48 s</td></tr>
+                <tr><td>200</td><td>46.19 s</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="choosing">
+          <h2>Choosing a value</h2>
+          <div class="note crit">
+            <div class="tag">The trade</div>
+            <h4>Damping hides excursions as well as noise</h4>
+            <p>A customer complaining of a jumpy reading can be quietened by raising this number, and that is sometimes the right answer. But a short oxygen excursion, the kind that comes from a valve operation or a bottle change, is exactly what a heavy filter removes.</p>
+            <p>Before raising it, find out whether the instability is noise or process. <a href="../display/mode.html">Trend mode</a> will tell you which.</p>
+          </div>
+          <p>Remember also that the cell has its own response time, 7 or 13 seconds to T90 depending on type, and that the sampling system adds its own lag. At a damping of 100 the filter alone is slower than either.</p>
+          <p>The filter acts on the reading, so it affects the display, the 4-20 mA output and the ModBus values alike.</p>
+        </section>
+
+        <section id="modbus">
+          <h2>Over ModBus</h2>
+          <p>Holding register <b>16</b>, named Analog IIR Coefficient, carries this value.</p>
+        </section>
+        <div class="seq">
+          <a href="language.html"><div class="d">Precedente</div><div class="t">Lingua</div></a>
+          <a href="modbus.html"><div class="d">Successiva</div><div class="t">ModBUS</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — strumentazione per l’analisi dei gas</span>
+    <span>Assistenza tecnica: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Basato sul manuale utente mnOxyTrend rel. 2.4. Queste pagine non sostituiscono il manuale ufficiale.</span>
+  </div>
+</footer>
+
+<script src="../../../assets/js/site.js"></script>
+</body>
+</html>

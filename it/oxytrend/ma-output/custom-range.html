@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range Personalizzato — OxyTrend — ADEV</title>
+<meta name="description" content="How to define a custom 4-20 mA range on the ADEV OxyTrend oxygen transmitter and, just as important, how to activate it afterwards.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+<meta name="theme-color" content="#1b1e24">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://adev-manuals.pages.dev/it/oxytrend/ma-output/custom-range">
+<link rel="alternate" hreflang="en" href="https://adev-manuals.pages.dev/oxytrend/ma-output/custom-range">
+<link rel="alternate" hreflang="it" href="https://adev-manuals.pages.dev/it/oxytrend/ma-output/custom-range">
+<link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/ma-output/custom-range">
+<meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/ma-output/custom-range">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ADEV instruction manuals">
+<meta property="og:title" content="Custom Range — OxyTrend — ADEV">
+<meta property="og:description" content="How to define a custom 4-20 mA range on the ADEV OxyTrend oxygen transmitter and, just as important, how to activate it afterwards.">
+<meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body  data-root="../../.." data-page="oxytrend/ma-output/custom-range.html" data-lang="it">
+
+<header class="masthead">
+  <div class="in">
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <span class="prod">OxyTrend</span>
+    <button class="navtoggle" id="navtoggle" type="button">Menu</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="content">
+    <div class="topbar">
+      <div class="crumbs"><a href="../../">Manuali ADEV</a><i>/</i><a href="../">OxyTrend</a><i>/</i><a href="./">Uscita mA</a><i>/</i>Range Personalizzato</div>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">4-20 mA output</div>
+        <h1>Range Personalizzato</h1>
+        <p>When none of the eighteen preset ranges matches what the control system expects, you define your own start and end of scale here.</p>
+      </div>
+
+      <main>
+
+        <section id="watch">
+          <h2>Guarda prima il video</h2>
+          <p class="lede">A worked example: a customer needs 0 to 5 ppm on the 4-20 mA output.</p>
+          <figure class="clip">
+            <img src="../../../assets/media/oxytrend-ma-custom-range.gif"
+                 alt="Animation showing every key press needed to define a 0-5 ppm custom range on the OxyTrend and then activate it."
+                 width="640" height="560" loading="lazy">
+            <figcaption><b>Setting and activating a 0-5 ppm custom range.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sections 6.3, 6.7.1 and 6.7.3.</figcaption>
+          </figure>
+          <p class="getclip"><a href="../../../assets/media/oxytrend-ma-custom-range.gif" download>Download this animation</a> to attach it to an email.</p>
+        </section>
+
+        <section id="define">
+          <h2>Defining the range</h2>
+          <ol class="steps">
+            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
+            <li>Move to <b>mA output</b> and press <kbd>RIGHT</kbd>.</li>
+            <li>Move to <b>Custom Range</b>, the third entry, and press <kbd>RIGHT</kbd>.</li>
+            <li>Select <b>Range BEGIN</b> and press <kbd>RIGHT</kbd> to edit it. This is the concentration that will give 4 mA, normally zero.</li>
+            <li>Select <b>Range END</b> and press <kbd>RIGHT</kbd>. This is the concentration that will give 20 mA. Hold <kbd>UP</kbd> to reach the figure you want, then press <kbd>RIGHT</kbd> to store it.</li>
+          </ol>
+          <div class="lcdrow">
+            <div class="lcd">
+              <div class="bar">Custom Range</div>
+              <div class="rows">
+                <div class="r"><span class="cur"></span><span class="lb">Range BEGIN</span><span class="vl">0.00</span></div>
+                <div class="r sel"><span class="cur"></span><span class="lb">Range END</span><span class="vl">5.00</span></div>
+                <div class="r"><span class="cur"></span><span class="lb">&nbsp;</span><span class="vl"></span></div>
+                <div class="r"><span class="cur"></span><span class="lb">Meas. unit</span><span class="vl">ppm</span></div>
+              </div>
+            </div>
+          </div>
+          <p>While a value is being edited the <b>label</b> is highlighted, not the whole row. That is the cue that the keys are now changing a number rather than moving a cursor.</p>
+          <div class="note info">
+            <div class="tag">Unit of measure</div>
+            <h4>The unit on this screen is not yours to set</h4>
+            <p>It follows the <a href="../display/range.html">O2 Range Display</a> setting. With the factory setting <b>Auto ppm/%</b>, begin and end are expressed in ppm below 5000 ppm O<sub>2</sub> and in percent above it. Change that display setting and the numbers you typed here change unit with it.</p>
+          </div>
+        </section>
+
+        <section id="activate">
+          <h2>Activating it</h2>
+          <div class="note crit">
+            <div class="tag">The step most people miss</div>
+            <h4>Defining the range does not select it</h4>
+            <p>After setting BEGIN and END, the output is still on whatever range it was on before. You have written a definition; you have not chosen it.</p>
+            <p>Go back to <a href="output-range.html">mA Output Range</a>, page to screen <b>4/4</b>, put the cursor on <b>Custom R19</b> and press <kbd>RIGHT</kbd>. The asterisk <code>*</code> moves onto it. Only now is the new range in use, and the bottom line of the measurement page will show it.</p>
+          </div>
+        </section>
+
+        <section id="scaling">
+          <h2>Matching the control system</h2>
+          <p>The output is linear between the two ends you set. For a range of 0 to <em>FS</em>:</p>
+          <p class="path">ppm = (mA &minus; 4) &times; FS / 16</p>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Custom range</th><th>Multiplier</th><th>At 12 mA</th></tr></thead>
+              <tbody>
+                <tr><td>0-3 ppm</td><td>(mA &minus; 4) &times; 0.1875</td><td>1.5 ppm</td></tr>
+                <tr><td>0-5 ppm</td><td>(mA &minus; 4) &times; 0.3125</td><td>2.5 ppm</td></tr>
+                <tr><td>0-25 ppm</td><td>(mA &minus; 4) &times; 1.5625</td><td>12.5 ppm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Scale the PLC to exactly the same two end points. A transmitter sending 0-5 ppm into a loop scaled 0-3 ppm produces readings wrong by a factor of 1.67, and nothing on either screen looks obviously broken.</p>
+        </section>
+
+        <section id="cell">
+          <h2>Check the cell can do it</h2>
+          <div class="note crit">
+            <div class="tag">Hardware limit</div>
+            <h4>A narrow range is set in software but delivered by the cell</h4>
+            <p>Cells <code>A59014</code> and <code>A59013</code> are specified from a minimum range of <b>0-10 ppm</b>. Entering 5.00 as Range END on one of those is accepted by the menu, but the measurement underneath will not support it.</p>
+            <p>Full scales of a few ppm need <code>A59002</code> or <code>A59003</code>, specified from 0-1 ppm. Check what is fitted, and that <a href="../service/sensor-type.html">Service &rarr; Sensor Type</a> matches it.</p>
+          </div>
+        </section>
+
+        <section id="modbus">
+          <h2>Over ModBus</h2>
+          <div class="wrap-x">
+            <table>
+              <thead><tr><th>Register</th><th>Type</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>HR 73</td><td>Float, 2 words</td><td>Custom range begin</td></tr>
+                <tr><td>HR 75</td><td>Float, 2 words</td><td>Custom range end</td></tr>
+                <tr><td>HR 11</td><td>Integer</td><td>Output range selector. Write <b>18</b> to select Custom.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The same trap applies: writing 73 and 75 without writing 11 changes nothing.</p>
+        </section>
+
+        <div class="seq">
+          <a href="output-error.html"><div class="d">Precedente</div><div class="t">Errore Uscita mA</div></a>
+          <a href="manual-output.html"><div class="d">Successiva</div><div class="t">Uscita Manuale</div></a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <span>ADEV srl — strumentazione per l’analisi dei gas</span>
+    <span>Assistenza tecnica: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a></span>
+    <span class="sp">Basato sul manuale utente mnOxyTrend rel. 2.4. Queste pagine non sostituiscono il manuale ufficiale.</span>
+  </div>
+</footer>
+
+<script src="../../../assets/js/site.js"></script>
+</body>
+</html>

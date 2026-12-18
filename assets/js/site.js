@@ -2,77 +2,123 @@
    The tree below is the single source of truth for the sidebar.
    To add a page: create the HTML file, then add one line here.
 
-   path   : path from the site root, no leading slash
+   path   : path from the language root, no leading slash
+   it     : the label as the instrument itself shows it in Italian,
+            taken from user manual mnOxyTrend rel. 2.4_it
    ready  : true when the page has real content, false while in preparation
    clip   : true when the page carries an animation
+
+   The Italian site is the same tree under /it/, so one path serves both.
 */
 var NAV = {
   product: 'OxyTrend',
   home: 'oxytrend/',
   groups: [
     {
-      title: 'Calibration', path: 'oxytrend/calibration/', items: [
-        { title: 'Zero Calibration',     path: 'oxytrend/calibration/zero.html',    ready: true,  clip: true  },
-        { title: 'Span Calibration',     path: 'oxytrend/calibration/span.html',    ready: true,  clip: true  },
-        { title: 'Sensor Life',          path: 'oxytrend/calibration/life.html',    ready: true , clip: false },
-        { title: 'Frozen Output in CAL', path: 'oxytrend/calibration/frozen.html',  ready: true , clip: false }
+      title: 'Calibration', it: 'Calibrazione', path: 'oxytrend/calibration/', items: [
+        { title: 'Zero Calibration',     it: 'Calibrazione Zero',      path: 'oxytrend/calibration/zero.html',    ready: true,  clip: true  },
+        { title: 'Span Calibration',     it: 'Calibrazione Span',      path: 'oxytrend/calibration/span.html',    ready: true,  clip: true  },
+        { title: 'Sensor Life',          it: 'Vita Sensore',           path: 'oxytrend/calibration/life.html',    ready: true , clip: false },
+        { title: 'Frozen Output in CAL', it: 'Uscita Bloccata in CAL', path: 'oxytrend/calibration/frozen.html',  ready: true , clip: false }
       ]
     },
     {
-      title: 'Display', path: 'oxytrend/display/', items: [
-        { title: 'Display Mode',      path: 'oxytrend/display/mode.html',     ready: true , clip: false },
-        { title: 'O2 Range Display',  path: 'oxytrend/display/range.html',    ready: true , clip: true  },
-        { title: 'Temp. Meas. Unit',  path: 'oxytrend/display/temp.html',     ready: true , clip: false },
-        { title: 'Adjust Contrast',   path: 'oxytrend/display/contrast.html', ready: true , clip: false }
+      title: 'Display', it: 'Display', path: 'oxytrend/display/', items: [
+        { title: 'Display Mode',      it: 'Modo Display',               path: 'oxytrend/display/mode.html',     ready: true , clip: false },
+        { title: 'O2 Range Display',  it: 'Visualizzazione Range O2',   path: 'oxytrend/display/range.html',    ready: true , clip: true  },
+        { title: 'Temp. Meas. Unit',  it: 'Unit\u00e0 Misura Temperatura', path: 'oxytrend/display/temp.html',  ready: true , clip: false },
+        { title: 'Adjust Contrast',   it: 'Regola Contrasto',           path: 'oxytrend/display/contrast.html', ready: true , clip: false }
       ]
     },
     {
-      title: 'mA Output', path: 'oxytrend/ma-output/', items: [
-        { title: 'mA Output Range',  path: 'oxytrend/ma-output/output-range.html',     ready: true, clip: true  },
-        { title: 'mA Output Error',  path: 'oxytrend/ma-output/output-error.html',     ready: true, clip: false },
-        { title: 'Custom Range',     path: 'oxytrend/ma-output/custom-range.html',     ready: true, clip: true  },
-        { title: 'Manual Output',    path: 'oxytrend/ma-output/manual-output.html',    ready: true, clip: true  },
-        { title: 'Automatic Output', path: 'oxytrend/ma-output/automatic-output.html', ready: true, clip: false }
+      title: 'mA Output', it: 'Uscita mA', path: 'oxytrend/ma-output/', items: [
+        { title: 'mA Output Range',  it: 'Range Uscita mA',    path: 'oxytrend/ma-output/output-range.html',     ready: true, clip: true  },
+        { title: 'mA Output Error',  it: 'Errore Uscita mA',   path: 'oxytrend/ma-output/output-error.html',     ready: true, clip: false },
+        { title: 'Custom Range',     it: 'Range Personalizzato', path: 'oxytrend/ma-output/custom-range.html',   ready: true, clip: true  },
+        { title: 'Manual Output',    it: 'Uscita Manuale',     path: 'oxytrend/ma-output/manual-output.html',    ready: true, clip: true  },
+        { title: 'Automatic Output', it: 'Uscita Automatica',  path: 'oxytrend/ma-output/automatic-output.html', ready: true, clip: false }
       ]
     },
     {
-      title: 'Settings', path: 'oxytrend/settings/', items: [
-        { title: 'Alarms',   path: 'oxytrend/settings/alarms.html',   ready: true , clip: true  },
-        { title: 'Language', path: 'oxytrend/settings/language.html', ready: true , clip: false },
-        { title: 'Damping',  path: 'oxytrend/settings/damping.html',  ready: true , clip: false },
-        { title: 'ModBUS',   path: 'oxytrend/settings/modbus.html',   ready: true , clip: true  }
+      title: 'Settings', it: 'Impostazioni', path: 'oxytrend/settings/', items: [
+        { title: 'Alarms',   it: 'Allarmi',     path: 'oxytrend/settings/alarms.html',   ready: true , clip: true  },
+        { title: 'Language', it: 'Lingua',      path: 'oxytrend/settings/language.html', ready: true , clip: false },
+        { title: 'Damping',  it: 'Smorzamento', path: 'oxytrend/settings/damping.html',  ready: true , clip: false },
+        { title: 'ModBUS',   it: 'ModBUS',      path: 'oxytrend/settings/modbus.html',   ready: true , clip: true  }
       ]
     },
     {
-      title: 'Service', path: 'oxytrend/service/', items: [
-        { title: 'Diagnostic',            path: 'oxytrend/service/diagnostic.html',   ready: true , clip: true  },
-        { title: 'Sensor Type',           path: 'oxytrend/service/sensor-type.html',  ready: true , clip: true  },
-        { title: 'Force Output',          path: 'oxytrend/service/force-output.html', ready: true , clip: false },
-        { title: 'Load Factory Defaults', path: 'oxytrend/service/defaults.html',     ready: true , clip: false },
-        { title: 'HW Info',               path: 'oxytrend/service/hw-info.html',      ready: true , clip: false }
+      title: 'Service', it: 'Service', path: 'oxytrend/service/', items: [
+        { title: 'Diagnostic',            it: 'Diagnostica',                    path: 'oxytrend/service/diagnostic.html',   ready: true , clip: true  },
+        { title: 'Sensor Type',           it: 'Tipo Sensore',                   path: 'oxytrend/service/sensor-type.html',  ready: true , clip: true  },
+        { title: 'Force Output',          it: 'Forza Uscita',                   path: 'oxytrend/service/force-output.html', ready: true , clip: false },
+        { title: 'Load Factory Defaults', it: 'Carica Impostazioni di Fabbrica', path: 'oxytrend/service/defaults.html',    ready: true , clip: false },
+        { title: 'HW Info',               it: 'Info Hardware',                  path: 'oxytrend/service/hw-info.html',      ready: true , clip: false }
       ]
     }
   ],
   extra: {
-    title: 'Reference', path: null, items: [
-      { title: 'Getting into the menu',   path: 'oxytrend/menu-access.html',      ready: true, clip: true  },
-      { title: 'Electrical connections',  path: 'oxytrend/wiring.html',           ready: true, clip: false },
-      { title: 'Wiring diagrams',         path: 'oxytrend/diagrams.html',         ready: true, clip: false },
-      { title: 'Gas connections and flow',path: 'oxytrend/gas-flow.html',         ready: true, clip: false },
-      { title: 'Relay outputs',           path: 'oxytrend/relays.html',           ready: true, clip: false },
-      { title: 'Digital inputs',          path: 'oxytrend/digital-inputs.html',   ready: true, clip: false },
-      { title: 'Sensor cells',            path: 'oxytrend/cells.html',            ready: true, clip: false },
-      { title: 'ModBus register map',     path: 'oxytrend/modbus-registers.html', ready: true, clip: false },
-      { title: 'Common questions',        path: 'oxytrend/faq.html',              ready: true, clip: false }
+    title: 'Reference', it: 'Riferimento', path: null, items: [
+      { title: 'Getting into the menu',   it: 'Accedere ai menu',          path: 'oxytrend/menu-access.html',      ready: true, clip: true  },
+      { title: 'Electrical connections',  it: 'Collegamenti elettrici',    path: 'oxytrend/wiring.html',           ready: true, clip: false },
+      { title: 'Wiring diagrams',         it: 'Schemi di collegamento',    path: 'oxytrend/diagrams.html',         ready: true, clip: false },
+      { title: 'Gas connections and flow',it: 'Collegamenti gas e portata',path: 'oxytrend/gas-flow.html',         ready: true, clip: false },
+      { title: 'Relay outputs',           it: 'Uscite rel\u00e8',          path: 'oxytrend/relays.html',           ready: true, clip: false },
+      { title: 'Digital inputs',          it: 'Ingressi digitali',         path: 'oxytrend/digital-inputs.html',   ready: true, clip: false },
+      { title: 'Sensor cells',            it: 'Celle di misura',           path: 'oxytrend/cells.html',            ready: true, clip: false },
+      { title: 'ModBus register map',     it: 'Mappa registri ModBus',     path: 'oxytrend/modbus-registers.html', ready: true, clip: false },
+      { title: 'Common questions',        it: 'Domande frequenti',         path: 'oxytrend/faq.html',              ready: true, clip: false }
     ]
   }
 };
 
+/* Every piece of interface text, in both languages. Nothing user-visible
+   should be written inline below this point. */
+var STR = {
+  en: {
+    filter: 'Filter pages', overview: 'Overview', all: 'All ',
+    soon: 'In preparation',
+    written: function (d, t) { return d + ' of ' + t + ' pages written'; },
+    menu: 'Menu', close: 'Close', onThisPage: 'On this page',
+    copy: 'Copy link', copied: 'Link copied', copyPrompt: 'Copy this link:',
+    download: 'Download PDF',
+    askPlaceholder: 'Ask the manual \u2014 e.g. why is the PLC reading negative?',
+    askLabel: 'Search the manual',
+    passages: function (n) { return n + (n === 1 ? ' passage' : ' passages') + ' in the manual'; },
+    noneA: 'Nothing in the manual matches ', noneB: '.',
+    noneHint: 'Try a term from the instrument itself, such as a menu entry, a terminal name or an alarm letter. Or open ',
+    faqName: 'Common questions',
+    askFoot: 'Word search across every page. It finds passages, it does not write answers.',
+    otherLang: 'Italiano', otherCode: 'IT', thisCode: 'EN'
+  },
+  it: {
+    filter: 'Filtra le pagine', overview: 'Panoramica', all: 'Tutto: ',
+    soon: 'In preparazione',
+    written: function (d, t) { return d + ' pagine scritte su ' + t; },
+    menu: 'Menu', close: 'Chiudi', onThisPage: 'In questa pagina',
+    copy: 'Copia link', copied: 'Link copiato', copyPrompt: 'Copia questo link:',
+    download: 'Scarica PDF',
+    askPlaceholder: 'Chiedi al manuale \u2014 es. perch\u00e9 il PLC legge un valore negativo?',
+    askLabel: 'Cerca nel manuale',
+    passages: function (n) { return n + (n === 1 ? ' passaggio' : ' passaggi') + ' nel manuale'; },
+    noneA: 'Nel manuale non c\u2019\u00e8 niente che corrisponda a ', noneB: '.',
+    noneHint: 'Prova con una parola presa dallo strumento: una voce di menu, il nome di un morsetto, la lettera di un allarme. Oppure apri ',
+    faqName: 'Domande frequenti',
+    askFoot: 'Ricerca testuale su tutte le pagine. Trova i passaggi, non scrive risposte.',
+    otherLang: 'English', otherCode: 'EN', thisCode: 'IT'
+  }
+};
 (function () {
   var body = document.body;
-  var root = body.getAttribute('data-root') || '.';
-  var here = body.getAttribute('data-page') || '';
-  var url = function (p) { return root + '/' + p; };
+  var root = body.getAttribute("data-root") || ".";        // to the site root, for assets
+  var lang = body.getAttribute("data-lang") || "en";
+  var T    = STR[lang] || STR.en;
+  // The Italian site is the same tree under /it/, so navigation is relative
+  // to the language root while assets stay relative to the site root.
+  var base = root + (lang === "it" ? "/it" : "");
+  var here = body.getAttribute("data-page") || "";
+  var url  = function (p) { return base + "/" + p; };
+  var tt   = function (o) { return (lang === "it" && o.it) ? o.it : o.title; };
   var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
 
   /* ------------------------------------------------ sidebar */
@@ -89,13 +135,13 @@ var NAV = {
     var html = '';
 
     html += '<div class="sfilter">' +
-            '<input type="search" id="navfilter" placeholder="Filter pages" ' +
-            'autocomplete="off" spellcheck="false" aria-label="Filter pages">' +
+            '<input type="search" id="navfilter" placeholder="' + T.filter + '" ' +
+            'autocomplete="off" spellcheck="false" aria-label="' + T.filter + '">' +
             '</div>';
 
     html += '<div class="snav">';
     html += '<a class="shome' + (here === NAV.home ? ' here' : '') + '" href="' + url(NAV.home) + '">' +
-            '<span class="t">' + esc(NAV.product) + '</span><span class="s">Overview</span></a>';
+            '<span class="t">' + esc(NAV.product) + '</span><span class="s">' + T.overview + '</span></a>';
 
     groups.forEach(function (gr, gi) {
       var open = gr.items.some(function (it) { return it.path === here; }) ||
@@ -106,26 +152,26 @@ var NAV = {
       html += '<button type="button" class="ghead" aria-expanded="' + (open ? 'true' : 'false') + '">' +
               '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" ' +
               'stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>' +
-              '<span class="gt">' + esc(gr.title) + '</span>' +
+              '<span class="gt">' + esc(tt(gr)) + '</span>' +
               '<span class="gc">' + gdone + '/' + gr.items.length + '</span>' +
               '</button>';
       html += '<div class="gitems">';
       if (gr.path) {
         html += '<a class="sub idx' + (here === gr.path ? ' here' : '') + '" href="' + url(gr.path) + '">' +
-                'All ' + esc(gr.title) + '</a>';
+                esc(T.all + tt(gr)) + '</a>';
       }
       gr.items.forEach(function (it) {
         html += '<a class="sub' + (it.path === here ? ' here' : '') + (it.ready ? '' : ' na') +
-                '" href="' + url(it.path) + '">' + esc(it.title) +
-                (it.ready ? '' : '<span class="soon" title="In preparation"></span>') + '</a>';
+                '" href="' + url(it.path) + '">' + esc(tt(it)) +
+                (it.ready ? '' : '<span class="soon" title="' + T.soon + '"></span>') + '</a>';
       });
       html += '</div></div>';
     });
     html += '</div>';
 
-    html += '<div class="sprog" title="' + done + ' of ' + total + ' pages written">' +
+    html += '<div class="sprog" title="' + T.written(done, total) + '">' +
             '<div class="bar"><i style="width:' + Math.round(done / total * 100) + '%"></i></div>' +
-            '<span>' + done + ' of ' + total + ' pages written</span></div>';
+            '<span>' + T.written(done, total) + '</span></div>';
 
     side.innerHTML = html;
 
@@ -167,7 +213,7 @@ var NAV = {
   if (tg && side) {
     tg.addEventListener('click', function () {
       var open = side.classList.toggle('open');
-      tg.textContent = open ? 'Close' : 'Menu';
+      tg.textContent = open ? T.close : T.menu;
     });
   }
 
@@ -184,7 +230,7 @@ var NAV = {
     if (secs.length >= 3) {
       var aside = document.createElement('aside');
       aside.className = 'toc';
-      var t = '<div class="tl">On this page</div><nav>';
+      var t = '<div class="tl">' + T.onThisPage + '</div><nav>';
       secs.forEach(function (s) {
         t += '<a href="#' + s.id + '" data-s="' + s.id + '">' + esc(s.text) + '</a>';
       });
@@ -221,15 +267,15 @@ var NAV = {
 
     var bCopy = document.createElement('button');
     bCopy.type = 'button';
-    bCopy.innerHTML = ICON_LINK + '<span>Copy link</span>';
+    bCopy.innerHTML = ICON_LINK + "<span>" + T.copy + "</span>";
     bCopy.addEventListener('click', function () {
       var text = location.href.split('#')[0];
       var done = function () {
         bCopy.classList.add('done');
-        bCopy.innerHTML = ICON_OK + '<span>Link copied</span>';
+        bCopy.innerHTML = ICON_OK + "<span>" + T.copied + "</span>";
         setTimeout(function () {
           bCopy.classList.remove('done');
-          bCopy.innerHTML = ICON_LINK + '<span>Copy link</span>';
+          bCopy.innerHTML = ICON_LINK + "<span>" + T.copy + "</span>";
         }, 2000);
       };
       function fallback() {
@@ -240,7 +286,7 @@ var NAV = {
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { window.prompt('Copy this link:', text); }
+        try { document.execCommand('copy'); done(); } catch (e) { window.prompt(T.copyPrompt, text); }
         document.body.removeChild(ta);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -263,7 +309,7 @@ var NAV = {
     bDown.className = "dl";
     bDown.href = root + "/assets/pdf/" + slug + ".pdf";
     bDown.setAttribute("download", fname);
-    bDown.innerHTML = ICON_DOWN + "<span>Download PDF</span>";
+    bDown.innerHTML = ICON_DOWN + "<span>" + T.download + "</span>";
 
     tools.appendChild(bCopy);
     tools.appendChild(bDown);
@@ -292,8 +338,11 @@ var NAV = {
    ------------------------------------------------------------------ */
 (function () {
   var body = document.body;
-  var root = body.getAttribute('data-root') || '.';
-  var bar = document.querySelector('.masthead .in');
+  var root = body.getAttribute("data-root") || ".";
+  var lang = body.getAttribute("data-lang") || "en";
+  var T    = STR[lang] || STR.en;
+  var base = root + (lang === "it" ? "/it" : "");
+  var bar = document.querySelector(".masthead .in");
   if (!bar) return;
 
   /* Italian -> English, for the words people actually type */
@@ -372,7 +421,7 @@ var NAV = {
     if (loading) return;
     loading = true;
     var x = new XMLHttpRequest();
-    x.open('GET', root + '/assets/search-index.json', true);
+    x.open("GET", root + "/assets/search-index" + (lang === "it" ? "-it" : "") + ".json", true);
     x.onreadystatechange = function () {
       if (x.readyState !== 4) return;
       loading = false;
@@ -483,7 +532,7 @@ var NAV = {
   wrap.innerHTML =
     '<span class="ico"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></span>' +
     '<input class="askbox" type="search" autocomplete="off" spellcheck="false" ' +
-    'placeholder="Ask the manual — e.g. why is the PLC reading negative?" aria-label="Search the manual">' +
+    'placeholder="' + T.askPlaceholder + '" aria-label="' + T.askLabel + '">' +
     '<span class="kbdhint">/</span>' +
     '<div class="askres" role="listbox"></div>';
   var tog = bar.querySelector('.navtoggle');
@@ -498,22 +547,21 @@ var NAV = {
     hits = search(q); sel = -1;
     var h = '';
     if (!hits.length) {
-      h = '<div class="none">Nothing in the manual matches <b>' + esc(q) + '</b>.' +
-          '<br>Try a term from the instrument itself, such as a menu entry, a terminal name or an alarm letter. ' +
-          'Or open <a href="' + root + '/oxytrend/faq.html">Common questions</a>.</div>';
+      h = '<div class="none">' + T.noneA + '<b>' + esc(q) + '</b>' + T.noneB +
+          '<br>' + T.noneHint +
+          '<a href="' + base + '/oxytrend/faq.html">' + T.faqName + '</a>.</div>';
     } else {
-      h = '<div class="hd">' + hits.length + (hits.length === 1 ? ' passage' : ' passages') + ' in the manual</div>';
+      h = '<div class="hd">' + T.passages(hits.length) + '</div>';
       hits.forEach(function (o) {
         var r = o.r;
-        var href = root + '/' + r.p + (r.a ? '#' + r.a : '');
+        var href = base + "/" + r.p + (r.a ? "#" + r.a : "");
         var crumb = esc(r.t) + (r.s && r.s !== r.t ? ' &middot; ' + esc(r.s) : '');
         h += '<a class="hit" href="' + href + '">' +
              '<div class="crumb">' + crumb + '</div>' +
              '<div class="ttl">' + esc(r.h || r.t) + '</div>' +
              '<div class="snip">' + snippet(r.x || '', o.ts) + '</div></a>';
       });
-      h += '<div class="ft">Word search across all ' +
-           '31 pages. It finds passages, it does not write answers.</div>';
+      h += '<div class="ft">' + T.askFoot + '</div>';
     }
     panel.innerHTML = h;
     panel.classList.add('on');
@@ -572,4 +620,65 @@ var NAV = {
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', reveal);
   } else { reveal(); }
+})();
+
+/* ------------------------------------------------------------------
+   Language switch.
+
+   The Italian site is the same tree under /it/, so switching is just
+   adding or removing that one path segment: every page keeps its place
+   and its anchor.
+
+   The flags are drawn as SVG rather than written as the emoji
+   characters. Windows ships no country-flag glyphs, so an emoji flag
+   shows up there as two grey letters, which is exactly where most of
+   these readers are.
+   ------------------------------------------------------------------ */
+(function () {
+  var bar = document.querySelector('.masthead .in');
+  if (!bar) return;
+  var lang = document.body.getAttribute('data-lang') || 'en';
+
+  var FLAG_IT =
+    '<svg viewBox="0 0 60 40" aria-hidden="true">' +
+    '<rect width="20" height="40" fill="#008c45"/>' +
+    '<rect x="20" width="20" height="40" fill="#f4f5f0"/>' +
+    '<rect x="40" width="20" height="40" fill="#cd212a"/></svg>';
+
+  var FLAG_GB =
+    '<svg viewBox="0 0 60 40" aria-hidden="true">' +
+    '<clipPath id="ukc"><rect width="60" height="40"/></clipPath>' +
+    '<g clip-path="url(#ukc)">' +
+    '<rect width="60" height="40" fill="#012169"/>' +
+    '<path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/>' +
+    '<path d="M0,0 L60,40 M60,0 L0,40" stroke="#c8102e" stroke-width="4"/>' +
+    '<path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="13"/>' +
+    '<path d="M30,0 V40 M0,20 H60" stroke="#c8102e" stroke-width="8"/>' +
+    '</g></svg>';
+
+  /* /oxytrend/diagrams  <->  /it/oxytrend/diagrams */
+  function swap(toIt) {
+    var p = location.pathname;
+    var isIt = /^\/it(\/|$)/.test(p);
+    if (toIt && !isIt) p = '/it' + (p === '/' ? '/' : p);
+    else if (!toIt && isIt) p = p.replace(/^\/it/, '') || '/';
+    return p + location.search + location.hash;
+  }
+
+  var wrap = document.createElement('div');
+  wrap.className = 'langsw';
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', lang === 'it' ? 'Lingua' : 'Language');
+  wrap.innerHTML =
+    '<a class="lg' + (lang === 'en' ? ' on' : '') + '" href="' + swap(false) +
+      '" hreflang="en" title="English"><span class="fl">' + FLAG_GB + '</span><b>EN</b></a>' +
+    '<a class="lg' + (lang === 'it' ? ' on' : '') + '" href="' + swap(true) +
+      '" hreflang="it" title="Italiano"><span class="fl">' + FLAG_IT + '</span><b>IT</b></a>';
+
+  /* before the ask box if there is one, otherwise before the menu button */
+  var ask = bar.querySelector('.askwrap');
+  var tog = bar.querySelector('.navtoggle');
+  if (ask) bar.insertBefore(wrap, ask);
+  else if (tog) bar.insertBefore(wrap, tog);
+  else bar.appendChild(wrap);
 })();

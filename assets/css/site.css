@@ -736,3 +736,32 @@ figure.orig.narrow img{max-width:560px;margin:0 auto}
   figure.clip img{display:block;margin-left:auto;margin-right:auto}
   figure.orig img{max-width:100%;height:auto}
 }
+
+/* ------------------------------------------------------------------
+   Language switch in the masthead.
+   ------------------------------------------------------------------ */
+.langsw{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  margin-left:auto;padding:3px;border-radius:9px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+}
+.askwrap+.langsw,.langsw+.askwrap{margin-left:14px}
+.langsw .lg{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 9px 4px 5px;border-radius:7px;
+  text-decoration:none!important;color:rgba(255,255,255,.62);
+  font:600 11.5px/1 var(--mono);letter-spacing:.06em;
+  transition:background .13s,color .13s,opacity .13s;
+}
+.langsw .lg:hover{color:#fff;background:rgba(255,255,255,.1)}
+.langsw .lg.on{color:#fff;background:rgba(255,255,255,.17)}
+.langsw .fl{
+  display:block;width:21px;height:14px;border-radius:2.5px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(0,0,0,.28);opacity:.62;transition:opacity .13s;
+}
+.langsw .lg:hover .fl,.langsw .lg.on .fl{opacity:1}
+.langsw .fl svg{display:block;width:21px;height:14px}
+.langsw b{font-weight:600}
+@media (max-width:1180px){.langsw b{display:none}.langsw .lg{padding:4px 6px}}
+@media (max-width:760px){.langsw{order:2;margin-left:auto}}
+@media print{.langsw{display:none}}
