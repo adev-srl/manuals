@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uscita Bloccata in CAL — OxyTrend — ADEV</title>
-<meta name="description" content="Holding the 4-20 mA output steady while calibrating an ADEV OxyTrend, so calibration gas does not trigger the control system.">
+<meta name="description" content="Tenere ferma l’uscita 4-20 mA mentre si calibra un ADEV OxyTrend, così il gas di calibrazione non fa reagire il sistema di controllo.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -16,9 +16,9 @@
 <link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/calibration/frozen">
 <meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/calibration/frozen">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ADEV instruction manuals">
-<meta property="og:title" content="Frozen Output in CAL — OxyTrend — ADEV">
-<meta property="og:description" content="Holding the 4-20 mA output steady while calibrating an ADEV OxyTrend, so calibration gas does not trigger the control system.">
+<meta property="og:site_name" content="Manuali di istruzioni ADEV">
+<meta property="og:title" content="Uscita Bloccata in CAL — OxyTrend — ADEV">
+<meta property="og:description" content="Tenere ferma l’uscita 4-20 mA mentre si calibra un ADEV OxyTrend, così il gas di calibrazione non fa reagire il sistema di controllo.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
 
 <header class="masthead">
   <div class="in">
-    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Manuali di istruzioni</span></a>
     <span class="prod">OxyTrend</span>
     <button class="navtoggle" id="navtoggle" type="button">Menu</button>
   </div>
@@ -48,34 +48,34 @@
       <div class="hero">
         <div class="eyebrow">Calibrazione</div>
         <h1>Uscita Bloccata in CAL</h1>
-        <p>During a calibration the instrument reads calibration gas, not process gas. Left alone, the output follows it and the control system reacts to a concentration that was never in the process.</p>
+        <p>Durante una calibrazione lo strumento legge gas di calibrazione, non gas di processo. Lasciata libera, l’uscita lo segue e il sistema di controllo reagisce a una concentrazione che nel processo non c’è mai stata.</p>
       </div>
 
       <main>
         <section id="problem">
-          <h2>The problem this solves</h2>
-          <p>The 4-20 mA output goes to an acquisition system, and that system normally has actions or alarms attached to oxygen going above or below set values.</p>
-          <p>Feed the analyser a calibration gas whose concentration is nothing like the process, leave the output live, and the output will faithfully follow it. The control system sees a real excursion and acts on it: alarms, interlocks, possibly a trip.</p>
+          <h2>Il problema che risolve</h2>
+          <p>L’uscita 4-20 mA va a un sistema di acquisizione, e quel sistema di norma ha azioni o allarmi legati all’ossigeno che sale sopra o scende sotto valori stabiliti.</p>
+          <p>Manda all’analizzatore un gas di calibrazione con una concentrazione che col processo non c’entra nulla, lascia viva l’uscita, e l’uscita lo seguirà fedelmente. Il sistema di controllo vede un’escursione vera e agisce: allarmi, interblocchi, magari un blocco impianto.</p>
           <div class="note info">
             <div class="tag">Factory setting</div>
-            <h4>Out of the box the output stays live during calibration</h4>
-            <p>The factory setting is <b>no</b>, meaning no freezing. That is the right default for a bench instrument, and the wrong one for a unit wired into a running plant. Decide deliberately which of the two you have.</p>
+            <h4>Appena uscito di fabbrica, durante la calibrazione l’uscita resta viva</h4>
+            <p>L’impostazione di fabbrica è <b>no</b>, cioè nessun blocco. È il valore giusto per uno strumento da banco e quello sbagliato per un’unità cablata in un impianto in marcia. Decidi consapevolmente quale dei due hai davanti.</p>
           </div>
         </section>
 
         <section id="how">
-          <h2>Setting it</h2>
+          <h2>Come si imposta</h2>
           <ol class="steps">
-            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
-            <li>Open <b>Calibration</b>, then <b>Frozen Output in CAL</b>.</li>
-            <li>Choose with <kbd>UP</kbd> and <kbd>DOWN</kbd>, confirm with <kbd>RIGHT</kbd>. The asterisk <code>*</code> marks the setting in force.</li>
+            <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
+            <li>Apri <b>Calibrazione</b>, poi <b>Uscita Bloccata in CAL</b>.</li>
+            <li>Scegli con <kbd>SU</kbd> e <kbd>GIÙ</kbd>, conferma con <kbd>DESTRO</kbd>. L’asterisco <code>*</code> indica l’impostazione in vigore.</li>
           </ol>
           <div class="wrap-x">
             <table>
               <thead><tr><th>Option</th><th>Effect</th></tr></thead>
               <tbody>
-                <tr><td>no <span style="color:#6b7280">(factory)</span></td><td>The output stays live throughout the calibration.</td></tr>
-                <tr><td>30 sec</td><td rowspan="4">The output freezes at the value read just before you entered the zero or span calibration menu, and stays frozen until the selected time has elapsed <b>after you leave</b> the calibration menu.</td></tr>
+                <tr><td>no <span style="color:#6b7280">(factory)</span></td><td>L’uscita resta viva per tutta la calibrazione.</td></tr>
+                <tr><td>30 sec</td><td rowspan="4">L’uscita si blocca sul valore letto appena prima di entrare nel menu di calibrazione zero o span, e resta bloccata finché non è trascorso il tempo scelto <b>dopo che sei uscito</b> dal menu di calibrazione.</td></tr>
                 <tr><td>60 sec</td></tr>
                 <tr><td>2 min</td></tr>
                 <tr><td>5 min</td></tr>
@@ -85,30 +85,30 @@
         </section>
 
         <section id="timing">
-          <h2>When the clock starts and stops</h2>
-          <p class="lede">This catches people out, so it is worth being precise.</p>
+          <h2>Quando il cronometro parte e quando si ferma</h2>
+          <p class="lede">Su questo si cade spesso, quindi vale la pena essere precisi.</p>
           <ul>
-            <li>The freeze begins the <b>moment you enter</b> the zero or span calibration menu.</li>
-            <li>It does <b>not</b> end when the calibration ends. The countdown starts the moment you <b>leave</b> the calibration menu, and runs for the time you selected.</li>
+            <li>Il blocco comincia <b>nel momento in cui entri</b> nel menu di calibrazione zero o span.</li>
+            <li><b>Non</b> finisce quando finisce la calibrazione. Il conto alla rovescia parte nel momento in cui <b>esci</b> dal menu di calibrazione, e dura per il tempo che hai scelto.</li>
           </ul>
-          <p>While the output is frozen the measurement page shows <code>OUT LOCK</code> for the whole period, so anyone looking at the instrument can see what is happening.</p>
+          <p>Mentre l’uscita è bloccata la pagina di misura mostra <code>OUT LOCK</code> per tutto il periodo, così chi guarda lo strumento capisce cosa sta succedendo.</p>
           <div class="note crit">
-            <div class="tag">Also frozen</div>
-            <h4>The alarms are inactive while the output is held</h4>
-            <p>For the whole freeze period the instrument will not raise its alarms. A genuine process excursion arriving in that window goes unreported. Keep the time no longer than you need.</p>
+            <div class="tag">Bloccati anche loro</div>
+            <h4>Mentre l’uscita è tenuta ferma, gli allarmi sono inattivi</h4>
+            <p>Per tutta la durata del blocco lo strumento non alza i suoi allarmi. Un’escursione di processo vera che arrivi in quella finestra non viene segnalata. Non tenere il tempo più lungo del necessario.</p>
           </div>
         </section>
 
         <section id="choosing">
-          <h2>Choosing the time</h2>
-          <p>The right figure is not about the calibration, it is about the plumbing. When you switch back from calibration gas to sample, the pneumatic circuit still holds calibration gas and takes real time to purge.</p>
-          <p>Pick a freeze time long enough that when the output unlocks, the reading has already settled close to its final value. Otherwise the control system gets a live output that is still travelling, which is the problem you were trying to avoid.</p>
-          <p>Recovery can be slow. A ppm cell exposed to air for sixty seconds needs about an hour of nitrogen purge to read below 10 ppm again, so the length of tubing between the calibration point and the cell matters more than the instrument does.</p>
+          <h2>Scegliere il tempo</h2>
+          <p>Il valore giusto non dipende dalla calibrazione, dipende dalla tubazione. Quando torni dal gas di calibrazione al campione, il circuito pneumatico contiene ancora gas di calibrazione e per lavarsi impiega tempo vero.</p>
+          <p>Scegli un tempo di blocco abbastanza lungo perché, quando l’uscita si sblocca, la lettura si sia già assestata vicino al valore finale. Altrimenti il sistema di controllo riceve un’uscita viva ancora in movimento, cioè esattamente il problema che volevi evitare.</p>
+          <p>Il recupero può essere lento. Una cella ppm esposta all’aria per sessanta secondi ha bisogno di circa un’ora di lavaggio in azoto per tornare sotto i 10 ppm, quindi la lunghezza del tubo fra il punto di calibrazione e la cella conta più dello strumento.</p>
         </section>
 
         <section id="modbus">
-          <h2>Over ModBus</h2>
-          <p>Holding register <b>5</b> carries this setting: 0 disabled, 1 for 30 seconds, 2 for 60 seconds, 3 for 2 minutes, 4 for 5 minutes. See the <a href="../modbus-registers.html">register map</a>.</p>
+          <h2>Via ModBus</h2>
+          <p>Il registro di mantenimento <b>5</b> porta questa impostazione: 0 disattivato, 1 per 30 secondi, 2 per 60 secondi, 3 per 2 minuti, 4 per 5 minuti. Vedi la <a href="../modbus-registers.html">mappa dei registri</a>.</p>
         </section>
         <div class="seq">
           <a href="life.html"><div class="d">Precedente</div><div class="t">Vita Sensore</div></a>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modo Display — OxyTrend — ADEV</title>
-<meta name="description" content="Choosing between the numeric reading and the trend graph on the ADEV OxyTrend display.">
+<meta name="description" content="Scegliere fra lettura numerica e grafico dell’andamento sul display dell’ADEV OxyTrend.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -16,9 +16,9 @@
 <link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/display/mode">
 <meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/display/mode">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ADEV instruction manuals">
-<meta property="og:title" content="Display Mode — OxyTrend — ADEV">
-<meta property="og:description" content="Choosing between the numeric reading and the trend graph on the ADEV OxyTrend display.">
+<meta property="og:site_name" content="Manuali di istruzioni ADEV">
+<meta property="og:title" content="Modo Display — OxyTrend — ADEV">
+<meta property="og:description" content="Scegliere fra lettura numerica e grafico dell’andamento sul display dell’ADEV OxyTrend.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
 
 <header class="masthead">
   <div class="in">
-    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Manuali di istruzioni</span></a>
     <span class="prod">OxyTrend</span>
     <button class="navtoggle" id="navtoggle" type="button">Menu</button>
   </div>
@@ -48,46 +48,46 @@
       <div class="hero">
         <div class="eyebrow">Display</div>
         <h1>Modo Display</h1>
-        <p>Whether the measurement page shows a number or a graph over time. The graph is the only way to catch something the number hides.</p>
+        <p>Se la pagina di misura mostra un numero o un grafico nel tempo. Il grafico è l’unico modo per cogliere ciò che il numero nasconde.</p>
       </div>
 
       <main>
         <section id="options">
-          <h2>The two ways of reading</h2>
+          <h2>I due modi di leggere</h2>
           <div class="grid c2">
             <div class="card">
               <div class="n">FACTORY SETTING</div>
               <h3>Value</h3>
-              <p>The concentration as a large figure, with the temperature top left and the active range along the bottom. What you want on a stable process.</p>
+              <p>La concentrazione in cifre grandi, con la temperatura in alto a sinistra e il range attivo lungo il bordo inferiore. Quello che serve su un processo stabile.</p>
             </div>
             <div class="card">
               <div class="n">TREND</div>
-              <h3>Graph over time</h3>
-              <p>The reading plotted against time. The vertical axis is the full scale currently selected; the horizontal axis is a period you choose from the preset ones.</p>
+              <h3>Grafico nel tempo</h3>
+              <p>La lettura tracciata nel tempo. L’asse verticale è il fondo scala attualmente selezionato; l’asse orizzontale è un periodo che scegli fra quelli predefiniti.</p>
             </div>
           </div>
           <ol class="steps">
-            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
-            <li>Open <b>Display</b>, then <b>Display Mode</b>.</li>
-            <li>Pick with <kbd>UP</kbd> and <kbd>DOWN</kbd>, confirm with <kbd>RIGHT</kbd>. The asterisk <code>*</code> marks the mode in force.</li>
+            <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
+            <li>Apri <b>Display</b>, poi <b>Display Mode</b>.</li>
+            <li>Scegli con <kbd>SU</kbd> e <kbd>GIÙ</kbd>, conferma con <kbd>DESTRO</kbd>. L’asterisco <code>*</code> indica il modo in vigore.</li>
           </ol>
         </section>
 
         <section id="trend">
-          <h2>How the trend behaves</h2>
-          <p>The vertical axis follows the full scale set in <a href="../ma-output/output-range.html">mA Output Range</a>, so changing the range changes the shape of the graph.</p>
-          <p>When the selected period runs out, the plot <b>starts again from the left and overwrites the previous trace</b>. It is a rolling window, not a recorder: nothing is stored and nothing can be read back later. For a permanent record, log the 4-20 mA output or the ModBus registers in the control system.</p>
+          <h2>Come si comporta il grafico</h2>
+          <p>L’asse verticale segue il fondo scala impostato in <a href="../ma-output/output-range.html">Range Uscita mA</a>, quindi cambiare range cambia la forma del grafico.</p>
+          <p>Quando il periodo scelto finisce, il tracciato <b>riparte da sinistra e sovrascrive quello precedente</b>. È una finestra scorrevole, non un registratore: non viene salvato nulla e nulla si può rileggere dopo. Per una registrazione permanente, archivia l’uscita 4-20 mA o i registri ModBus nel sistema di controllo.</p>
           <div class="note info">
-            <div class="tag">When it earns its place</div>
-            <h4>A peak that the numeric display cannot show you</h4>
-            <p>A short oxygen excursion, the kind that comes from a valve operation or a bottle change, is over before anyone reads the number. On the trend it leaves a visible spike.</p>
-            <p>If a customer reports readings that are fine whenever anybody looks, put the instrument in trend mode and come back later.</p>
+            <div class="tag">Quando si rende utile</div>
+            <h4>Un picco che il display numerico non può mostrarti</h4>
+            <p>Un’escursione breve di ossigeno, del tipo che nasce da una manovra di valvola o da un cambio bombola, è finita prima che qualcuno legga il numero. Sul grafico lascia un picco visibile.</p>
+            <p>Se un cliente segnala letture sempre regolari ogni volta che qualcuno guarda, metti lo strumento in modo grafico e torna più tardi.</p>
           </div>
         </section>
 
         <section id="output">
-          <h2>It does not touch the output</h2>
-          <p>Display Mode changes nothing but the screen. The 4-20 mA output and the ModBus values are unaffected.</p>
+          <h2>Non tocca l’uscita</h2>
+          <p>Modo Display non cambia nulla al di fuori dello schermo. L’uscita 4-20 mA e i valori ModBus non sono toccati.</p>
         </section>
 
         <div class="seq">

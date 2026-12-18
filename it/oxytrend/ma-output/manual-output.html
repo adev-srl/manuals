@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uscita Manuale — OxyTrend — ADEV</title>
-<meta name="description" content="What Manual Output does on the ADEV OxyTrend, when it is legitimate to use it, and how to get back out of it.">
+<meta name="description" content="Cosa fa Uscita Manuale sull’ADEV OxyTrend, quando è legittimo usarla e come uscirne.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -16,9 +16,9 @@
 <link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/ma-output/manual-output">
 <meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/ma-output/manual-output">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ADEV instruction manuals">
-<meta property="og:title" content="Manual Output — OxyTrend — ADEV">
-<meta property="og:description" content="What Manual Output does on the ADEV OxyTrend, when it is legitimate to use it, and how to get back out of it.">
+<meta property="og:site_name" content="Manuali di istruzioni ADEV">
+<meta property="og:title" content="Uscita Manuale — OxyTrend — ADEV">
+<meta property="og:description" content="Cosa fa Uscita Manuale sull’ADEV OxyTrend, quando è legittimo usarla e come uscirne.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
 
 <header class="masthead">
   <div class="in">
-    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Manuali di istruzioni</span></a>
     <span class="prod">OxyTrend</span>
     <button class="navtoggle" id="navtoggle" type="button">Menu</button>
   </div>
@@ -48,24 +48,24 @@
       <div class="hero">
         <div class="eyebrow">4-20 mA output</div>
         <h1>Uscita Manuale</h1>
-        <p>Manual Output disconnects the current from the measurement and holds it at a fixed value. It is a commissioning tool, and it is the single most common cause of a reading that will not match the instrument.</p>
+        <p>Uscita Manuale scollega la corrente dalla misura e la tiene a un valore fisso. È uno strumento da messa in servizio, ed è in assoluto la causa più frequente di una lettura che non coincide con lo strumento.</p>
       </div>
 
       <main>
 
         <section id="warning">
-          <h2>Read this first</h2>
+          <h2>Leggi prima questo</h2>
           <div class="note crit">
-            <div class="tag">Do not leave it here</div>
-            <h4>For normal operation the setting must always be Automatic Output</h4>
-            <p>This is the manufacturer's instruction, not a preference. While Manual Output is selected, the transmitter keeps measuring and the display keeps showing the truth, but the 4-20 mA loop carries a fixed figure that has nothing to do with the gas.</p>
-            <p>Nothing on the measurement page announces it. The display looks completely normal. The only indication is the asterisk in the mA Output menu.</p>
+            <div class="tag">Non lasciarla così</div>
+            <h4>In funzionamento normale l’impostazione deve sempre essere Uscita Automatica</h4>
+            <p>È una prescrizione del costruttore, non una preferenza. Finché Uscita Manuale è selezionata, il trasmettitore continua a misurare e il display continua a dire la verità, ma l’anello 4-20 mA porta un numero fisso che col gas non c’entra nulla.</p>
+            <p>Nella pagina di misura non c’è niente che lo annunci. Il display sembra del tutto normale. L’unica indicazione è l’asterisco nel menu Uscita mA.</p>
           </div>
         </section>
 
         <section id="where">
-          <h2>Where the setting lives</h2>
-          <p>Manual Output and Automatic Output are not sub-menus. They are the last two rows of the <b>mA Output</b> menu itself, and the asterisk <code>*</code> marks whichever one is in force. Pressing <kbd>RIGHT</kbd> on a row selects it.</p>
+          <h2>Dove sta l’impostazione</h2>
+          <p>Uscita Manuale e Uscita Automatica non sono sottomenu. Sono le ultime due righe del menu <b>Uscita mA</b> stesso, e l’asterisco <code>*</code> indica quale delle due è in vigore. Premendo <kbd>DESTRO</kbd> su una riga la si seleziona.</p>
           <div class="lcdrow">
             <div class="lcd">
               <div class="bar">mA OUTPUT</div>
@@ -78,51 +78,51 @@
               </div>
             </div>
           </div>
-          <p>In the screen above the asterisk is on <b>Manual Output</b>. That instrument is not sending its measurement anywhere.</p>
+          <p>Nella schermata qui sopra l’asterisco è su <b>Uscita Manuale</b>. Quello strumento non sta mandando la sua misura da nessuna parte.</p>
         </section>
 
         <section id="use">
-          <h2>When it is the right tool</h2>
+          <h2>Quando è lo strumento giusto</h2>
           <ul>
-            <li><b>Proving the loop.</b> Force a known current and confirm the control system displays the matching concentration. It separates a wiring or scaling problem from a measurement problem in one step.</li>
-            <li><b>Checking the receiving instrument.</b> Verify that a recorder or indicator is reading the loop correctly without waiting for the process to move.</li>
-            <li><b>Holding the loop steady during work</b> that would otherwise trip alarms downstream.</li>
+            <li><b>Collaudare l’anello.</b> Forza una corrente nota e verifica che il sistema di controllo visualizzi la concentrazione corrispondente. In un solo passo separa un problema di cablaggio o di scalatura da un problema di misura.</li>
+            <li><b>Controllare lo strumento ricevente.</b> Verifica che un registratore o un indicatore stia leggendo correttamente l’anello, senza aspettare che il processo si muova.</li>
+            <li><b>Tenere fermo l’anello durante un intervento</b> che altrimenti farebbe scattare allarmi a valle.</li>
           </ul>
-          <p>In all three cases, put it back to Automatic Output the moment you are finished. If the work is a calibration rather than a loop test, use <a href="../calibration/frozen.html">Frozen Output in CAL</a> instead, which comes back on its own.</p>
+          <p>In tutti e tre i casi, rimettila su Uscita Automatica appena hai finito. Se l’intervento è una calibrazione e non una prova dell’anello, usa invece <a href="../calibration/frozen.html">Uscita Bloccata in CAL</a>, che si ripristina da sola.</p>
         </section>
 
         <section id="watch">
-          <h2>Getting back to Automatic</h2>
+          <h2>Tornare in Automatica</h2>
           <figure class="clip">
             <img src="../../../assets/media/oxytrend-ma-automatic-output.gif"
-                 alt="Animation showing the asterisk being moved from Manual Output to Automatic Output in the mA Output menu of the OxyTrend."
+                 alt="Animazione dell’asterisco che viene spostato da Uscita Manuale a Uscita Automatica nel menu Uscita mA dell’OxyTrend."
                  width="640" height="560" loading="lazy">
-            <figcaption><b>Finding the asterisk on Manual Output and moving it back.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, section 6.7.4.</figcaption>
+            <figcaption><b>Trovare l’asterisco su Uscita Manuale e riportarlo indietro.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sezione 6.7.4.</figcaption>
           </figure>
-          <p class="getclip"><a href="../../../assets/media/oxytrend-ma-automatic-output.gif" download>Download this animation</a> to attach it to an email.</p>
+          <p class="getclip"><a href="../../../assets/media/oxytrend-ma-automatic-output.gif" download>Scarica questa animazione</a> da allegare a una mail.</p>
           <ol class="steps">
-            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
-            <li>Open <b>mA output</b> with <kbd>RIGHT</kbd>.</li>
-            <li>Look at the last two rows and note where the asterisk is.</li>
-            <li>Move the cursor onto <b>Automatic Output</b> and press <kbd>RIGHT</kbd>. The asterisk moves.</li>
-            <li>Press <kbd>LEFT</kbd> twice to return to the measurement page. The loop now follows the measurement.</li>
+            <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
+            <li>Apri <b>Uscita mA</b> con <kbd>DESTRO</kbd>.</li>
+            <li>Guarda le ultime due righe e osserva dove sta l’asterisco.</li>
+            <li>Porta il cursore su <b>Uscita Automatica</b> e premi <kbd>DESTRO</kbd>. L’asterisco si sposta.</li>
+            <li>Premi due volte <kbd>SINISTRO</kbd> per tornare alla pagina di misura. Adesso l’anello segue la misura.</li>
           </ol>
         </section>
 
         <section id="diagnose">
-          <h2>Diagnosing it from a distance</h2>
-          <p class="lede">If you cannot get to the instrument, these two checks separate Manual Output from the other causes.</p>
+          <h2>Diagnosticarla a distanza</h2>
+          <p class="lede">Se non puoi raggiungere lo strumento, questi due controlli distinguono Uscita Manuale dalle altre cause.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Observation</th><th>What it points to</th></tr></thead>
+              <thead><tr><th>Observation</th><th>Cosa indica</th></tr></thead>
               <tbody>
-                <tr><td>The control system value never moves, whatever the process does</td><td>Manual Output, or a broken loop. Check this page first.</td></tr>
-                <tr><td>The value moves but is wrong by a constant factor</td><td>A range mismatch between the transmitter and the PLC scaling. See <a href="output-range.html">mA Output Range</a>.</td></tr>
-                <tr><td>The value is negative or pinned high</td><td>Out of range. See <a href="output-error.html">mA Output Error</a>.</td></tr>
+                <tr><td>Il valore nel sistema di controllo non si muove mai, qualunque cosa faccia il processo</td><td>Uscita Manuale, oppure anello interrotto. Guarda prima questa pagina.</td></tr>
+                <tr><td>Il valore si muove ma è sbagliato di un fattore costante</td><td>Discordanza di range fra il trasmettitore e la scalatura del PLC. Vedi <a href="output-range.html">Range Uscita mA</a>.</td></tr>
+                <tr><td>Il valore è negativo o inchiodato in alto</td><td>Fuori range. Vedi <a href="output-error.html">Errore Uscita mA</a>.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Over ModBus the state can be read directly: holding register <b>250</b> carries the output routing, and <b>251</b> the value held for manual output. Register 251 updates without resetting the instrument.</p>
+          <p>Via ModBus lo stato si legge direttamente: il registro di mantenimento <b>250</b> porta l’instradamento dell’uscita, e il <b>251</b> il valore tenuto per l’uscita manuale. Il registro 251 si aggiorna senza resettare lo strumento.</p>
         </section>
 
         <div class="seq">

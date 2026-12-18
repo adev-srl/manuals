@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unità Misura Temperatura — OxyTrend — ADEV</title>
-<meta name="description" content="Switching the temperature shown on the ADEV OxyTrend between Celsius and Fahrenheit, and why that reading matters.">
+<meta name="description" content="Passare da Celsius a Fahrenheit per la temperatura mostrata dall’ADEV OxyTrend, e perché quella lettura conta.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -16,9 +16,9 @@
 <link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/display/temp">
 <meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/display/temp">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ADEV instruction manuals">
-<meta property="og:title" content="Temp. Meas. Unit — OxyTrend — ADEV">
-<meta property="og:description" content="Switching the temperature shown on the ADEV OxyTrend between Celsius and Fahrenheit, and why that reading matters.">
+<meta property="og:site_name" content="Manuali di istruzioni ADEV">
+<meta property="og:title" content="Unità Misura Temperatura — OxyTrend — ADEV">
+<meta property="og:description" content="Passare da Celsius a Fahrenheit per la temperatura mostrata dall’ADEV OxyTrend, e perché quella lettura conta.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
 
 <header class="masthead">
   <div class="in">
-    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Manuali di istruzioni</span></a>
     <span class="prod">OxyTrend</span>
     <button class="navtoggle" id="navtoggle" type="button">Menu</button>
   </div>
@@ -48,39 +48,39 @@
       <div class="hero">
         <div class="eyebrow">Display</div>
         <h1>Unità Misura Temperatura</h1>
-        <p>Celsius or Fahrenheit for the temperature in the corner of the measurement page. A one-line setting attached to a reading worth paying attention to.</p>
+        <p>Celsius o Fahrenheit per la temperatura nell’angolo della pagina di misura. Un’impostazione da una riga, attaccata a una lettura che merita attenzione.</p>
       </div>
 
       <main>
         <section id="how">
           <h2>Changing it</h2>
           <ol class="steps">
-            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>.</li>
-            <li>Open <b>Display</b>, then <b>Temp. Meas. Unit</b>.</li>
-            <li>Pick with <kbd>UP</kbd> and <kbd>DOWN</kbd>, confirm with <kbd>RIGHT</kbd>. The asterisk <code>*</code> marks the unit in force. The factory setting is <b>degrees Celsius</b>.</li>
+            <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
+            <li>Apri <b>Display</b>, poi <b>Temp. Meas. Unit</b>.</li>
+            <li>Scegli con <kbd>SU</kbd> e <kbd>GIÙ</kbd>, conferma con <kbd>DESTRO</kbd>. L’asterisco <code>*</code> indica l’unità in vigore. L’impostazione di fabbrica è <b>gradi Celsius</b>.</li>
           </ol>
-          <p>The only thing that changes is the unit of the temperature displayed at the top left of the measurement page. Nothing else in the instrument is affected.</p>
+          <p>L’unica cosa che cambia è l’unità della temperatura mostrata in alto a sinistra nella pagina di misura. Nient’altro nello strumento viene toccato.</p>
         </section>
 
         <section id="where">
-          <h2>Where that temperature comes from</h2>
-          <p>It is measured by the compensation thermistor built into the <b>cell holder</b>, not by a sensor on the electronics board. It is the temperature of the gas at the cell, which is the one that matters.</p>
+          <h2>Da dove viene quella temperatura</h2>
+          <p>È misurata dal termistore di compensazione integrato nel <b>porta-cella</b>, non da un sensore sulla scheda elettronica. È la temperatura del gas in corrispondenza della cella, cioè quella che conta.</p>
           <div class="note info">
-            <div class="tag">Why it is there</div>
-            <h4>The cell output varies about 2.5% per degree</h4>
-            <p>Diffusion through the membrane is strongly temperature dependent, so the instrument corrects the raw cell current using this reading. A temperature measurement that is wrong produces an oxygen measurement that is wrong, with no other symptom.</p>
+            <div class="tag">Perché c’è</div>
+            <h4>Il segnale della cella varia di circa il 2,5% per grado</h4>
+            <p>La diffusione attraverso la membrana dipende fortemente dalla temperatura, quindi lo strumento corregge la corrente grezza di cella usando questa lettura. Una misura di temperatura sbagliata produce una misura di ossigeno sbagliata, senza nessun altro sintomo.</p>
           </div>
         </section>
 
         <section id="diagnosis">
           <h2>Using it as a diagnostic</h2>
-          <p class="lede">This small figure is one of the most useful things on the screen.</p>
-          <p>If a reading drifts on a daily cycle, lower at night and recovering during the day, compare the displayed temperature with an independent thermometer at the instrument, once at night and once at midday.</p>
+          <p class="lede">Questo numerino è una delle cose più utili che ci siano sullo schermo.</p>
+          <p>Se una lettura deriva con ciclo giornaliero, più bassa di notte e in ripresa di giorno, confronta la temperatura visualizzata con un termometro indipendente sullo strumento, una volta di notte e una a mezzogiorno.</p>
           <ul>
-            <li>If the displayed temperature tracks reality, the compensation is working and the cause is elsewhere.</li>
-            <li>If it does not, the thermistor or its connection through <code>J108</code> is suspect, and the correction is being applied from a false figure. Replacing the cell will not fix it, because the thermistor lives in the cell holder.</li>
+            <li>Se la temperatura visualizzata segue la realtà, la compensazione funziona e la causa è altrove.</li>
+            <li>Se non la segue, il sospetto cade sul termistore o sul suo collegamento attraverso <code>J108</code>, e la correzione viene applicata a partire da un numero falso. Sostituire la cella non risolve, perché il termistore sta nel porta-cella.</li>
           </ul>
-          <p>The same figure is shown with the raw cell current under <a href="../service/diagnostic.html">Service &rarr; Diagnostic</a>, which is the page to photograph before calling support.</p>
+          <p>Lo stesso numero compare insieme alla corrente grezza di cella in <a href="../service/diagnostic.html">Service &rarr; Diagnostica</a>, che è la schermata da fotografare prima di chiamare l’assistenza.</p>
         </section>
 
         <div class="seq">

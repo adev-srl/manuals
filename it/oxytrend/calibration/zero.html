@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calibrazione Zero — OxyTrend — ADEV</title>
-<meta name="description" content="When a zero calibration on the ADEV OxyTrend is justified, how to prepare for it, and how to carry it out without making the reading worse.">
+<meta name="description" content="Quando una calibrazione di zero sull’ADEV OxyTrend è giustificata, come prepararla e come eseguirla senza peggiorare la lettura.">
 <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
@@ -16,9 +16,9 @@
 <link rel="alternate" hreflang="x-default" href="https://adev-manuals.pages.dev/oxytrend/calibration/zero">
 <meta property="og:url" content="https://adev-manuals.pages.dev/it/oxytrend/calibration/zero">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ADEV instruction manuals">
-<meta property="og:title" content="Zero Calibration — OxyTrend — ADEV">
-<meta property="og:description" content="When a zero calibration on the ADEV OxyTrend is justified, how to prepare for it, and how to carry it out without making the reading worse.">
+<meta property="og:site_name" content="Manuali di istruzioni ADEV">
+<meta property="og:title" content="Calibrazione Zero — OxyTrend — ADEV">
+<meta property="og:description" content="Quando una calibrazione di zero sull’ADEV OxyTrend è giustificata, come prepararla e come eseguirla senza peggiorare la lettura.">
 <meta property="og:image" content="https://adev-manuals.pages.dev/assets/img/og-oxytrend.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
 
 <header class="masthead">
   <div class="in">
-    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Instruction manuals</span></a>
+    <a class="brand" href="../../"><span class="mark">ADEV</span><span class="sub">Manuali di istruzioni</span></a>
     <span class="prod">OxyTrend</span>
     <button class="navtoggle" id="navtoggle" type="button">Menu</button>
   </div>
@@ -48,90 +48,90 @@
       <div class="hero">
         <div class="eyebrow">Calibrazione</div>
         <h1>Calibrazione Zero</h1>
-        <p>The procedure is short. Deciding whether to run it at all is the part that takes judgement, and getting that wrong is the usual way a good instrument starts reading badly.</p>
+        <p>La procedura è breve. La parte che richiede giudizio è decidere se farla, e sbagliare quella decisione è il modo più comune in cui un buono strumento comincia a leggere male.</p>
       </div>
 
       <main>
 
         <section id="whether">
-          <h2>Read this before you start</h2>
+          <h2>Leggi prima di cominciare</h2>
           <div class="note crit">
-            <div class="tag">Most installations never need it</div>
-            <h4>Zero calibration is not part of routine maintenance</h4>
-            <p>It is justified only for in-line analysers that need extreme precision in the bottom few percent of the two lowest ranges, for example around 0.5 ppm on a 0-10 ppm scale. Everywhere else the factory zero is better than anything a field calibration will produce.</p>
-            <p>Run it <b>once</b>, when a new sensor is installed or after the sampling system has been changed. Repeating it regularly accumulates error rather than removing it.</p>
+            <div class="tag">Quasi nessun impianto ne ha bisogno</div>
+            <h4>La calibrazione di zero non fa parte della manutenzione ordinaria</h4>
+            <p>Si giustifica solo per analizzatori in linea che richiedono precisione estrema nei primi punti percentuali dei due range più bassi, per esempio attorno a 0,5 ppm su una scala 0-10 ppm. In tutti gli altri casi lo zero di fabbrica è migliore di qualsiasi calibrazione fatta in campo.</p>
+            <p>Falla <b>una volta sola</b>, quando installi un sensore nuovo o dopo aver modificato il sistema di campionamento. Ripeterla con regolarità accumula errore invece di toglierlo.</p>
           </div>
-          <p>A reading that will not come down to zero is usually not a zero-point problem. Before calibrating, rule out the four things that actually cause it:</p>
+          <p>Una lettura che non scende a zero quasi mai è un problema di punto di zero. Prima di calibrare, escludi le quattro cose che lo causano davvero:</p>
           <ul>
-            <li><b>Micro-leaks in the pneumatic connections.</b> By far the most common cause. Air is drawn in at fittings under slight negative pressure.</li>
-            <li><b>The quality of the zero gas itself.</b> A nitrogen bottle with a few ppm of residual oxygen cannot produce a zero reading.</li>
-            <li><b>Dissolved oxygen in the cell electrolyte</b>, which takes time to purge out of a newly fitted sensor.</li>
-            <li><b>The tolerance of the analyser electronics</b>, which is what a zero calibration is actually there to correct.</li>
+            <li><b>Micro-perdite nei collegamenti pneumatici.</b> Di gran lunga la causa più frequente. L’aria viene aspirata nei raccordi in leggera depressione.</li>
+            <li><b>La qualità del gas di zero.</b> Una bombola di azoto con qualche ppm di ossigeno residuo non può dare una lettura di zero.</li>
+            <li><b>Ossigeno disciolto nell’elettrolita della cella</b>, che da un sensore appena montato impiega tempo a uscire.</li>
+            <li><b>La tolleranza dell’elettronica dell’analizzatore</b>, che è l’unica cosa che la calibrazione di zero serve davvero a correggere.</li>
           </ul>
         </section>
 
         <section id="prep">
-          <h2>Preparation</h2>
+          <h2>Preparazione</h2>
           <ol class="steps">
-            <li>Purge the sampling line and the cell with <b>pure nitrogen for about 24 hours</b>. This is not a round figure chosen for convenience: a cell that has seen air needs that long to come down.</li>
-            <li>Check that the reading is <b>stable and below 3 ppm</b>. If it is drifting, or sitting higher than that, stop and find the leak. Calibrating on an unstable reading writes the leak into the instrument.</li>
-            <li>Decide what the output should do while you work. By factory setting the 4-20 mA output stays live during calibration and will follow what you do on screen. If the control system must not see it, freeze it first in <a href="frozen.html">Frozen Output in CAL</a>.</li>
+            <li>Lava la linea di campionamento e la cella con <b>azoto puro per circa 24 ore</b>. Non è una cifra tonda scelta per comodità: una cella che ha visto aria ha bisogno di tutto quel tempo per scendere.</li>
+            <li>Verifica che la lettura sia <b>stabile e sotto 3 ppm</b>. Se deriva, o se sta più in alto, fermati e trova la perdita. Calibrare su una lettura instabile scrive la perdita dentro lo strumento.</li>
+            <li>Decidi cosa deve fare l’uscita mentre lavori. Di fabbrica l’uscita 4-20 mA resta viva durante la calibrazione e segue quello che fai a schermo. Se il sistema di controllo non deve vederlo, bloccala prima in <a href="frozen.html">Frozen Output in CAL</a>.</li>
           </ol>
         </section>
 
         <section id="watch">
-          <h2>The procedure</h2>
+          <h2>La procedura</h2>
           <figure class="clip">
             <img src="../../../assets/media/oxytrend-cal-zero.gif"
-                 alt="Animation of a zero calibration on the OxyTrend, from the measurement page through the Calibration menu to the confirmation message."
+                 alt="Animazione di una calibrazione di zero sull’OxyTrend, dalla pagina di misura al menu Calibrazione fino al messaggio di conferma."
                  width="640" height="560" loading="lazy">
-            <figcaption><b>Zero calibration, start to finish.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, section 6.5.1.</figcaption>
+            <figcaption><b>Calibrazione di zero, dall’inizio alla fine.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sezione 6.5.1.</figcaption>
           </figure>
-          <p class="getclip"><a href="../../../assets/media/oxytrend-cal-zero.gif" download>Download this animation</a> to attach it to an email.</p>
+          <p class="getclip"><a href="../../../assets/media/oxytrend-cal-zero.gif" download>Scarica questa animazione</a> da allegare a una mail.</p>
 
           <ol class="steps">
-            <li>From the measurement page press <kbd>DOWN</kbd>, <kbd>LEFT</kbd>, <kbd>RIGHT</kbd>. See <a href="../menu-access.html">Getting into the menu</a>.</li>
-            <li><b>Calibration</b> is the first entry of the main menu. Press <kbd>RIGHT</kbd>.</li>
-            <li><b>Zero Calibration</b> is the first entry. Press <kbd>RIGHT</kbd>.</li>
-            <li>The screen shows the present reading on zero gas. Use <kbd>UP</kbd> and <kbd>DOWN</kbd> to bring it to zero. A single tap moves one digit; holding the key moves faster.</li>
-            <li>Press <kbd>RIGHT</kbd> to confirm, or <kbd>LEFT</kbd> to leave without changing anything.</li>
+            <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>. Vedi <a href="../menu-access.html">Accedere ai menu</a>.</li>
+            <li><b>Calibrazione</b> è la prima voce del menu principale. Premi <kbd>DESTRO</kbd>.</li>
+            <li><b>Calibrazione Zero</b> è la prima voce. Premi <kbd>DESTRO</kbd>.</li>
+            <li>La schermata mostra la lettura corrente sul gas di zero. Usa <kbd>SU</kbd> e <kbd>GIÙ</kbd> per portarla a zero. Un tocco singolo sposta di una cifra; tenendo premuto va più veloce.</li>
+            <li>Premi <kbd>DESTRO</kbd> per confermare, oppure <kbd>SINISTRO</kbd> per uscire senza cambiare niente.</li>
           </ol>
 
           <div class="note info">
-            <div class="tag">Resolution</div>
-            <h4>An exact 0.000 is hard to hit, and you do not need it</h4>
-            <p>On the lowest ranges the display carries three decimals, so the last digit is difficult to land on. Settling at the first or at most the second decimal is normal practice and makes no practical difference to the measurement.</p>
+            <div class="tag">Risoluzione</div>
+            <h4>Lo 0,000 esatto è difficile da centrare, e non ti serve</h4>
+            <p>Sui range più bassi il display porta tre decimali, quindi l’ultima cifra è difficile da centrare. Fermarsi al primo o al massimo al secondo decimale è prassi normale e nella misura non fa alcuna differenza pratica.</p>
           </div>
         </section>
 
         <section id="result">
-          <h2>What the instrument answers</h2>
+          <h2>Cosa risponde lo strumento</h2>
           <div class="grid c2">
             <div class="card">
-              <div class="n">ACCEPTED</div>
+              <div class="n">ACCETTATA</div>
               <h3>CALIBRATION SAVED</h3>
-              <p>The correction is stored and the instrument returns to the Calibration menu.</p>
+              <p>La correzione viene memorizzata e lo strumento torna al menu Calibrazione.</p>
             </div>
             <div class="card">
-              <div class="n">REFUSED</div>
+              <div class="n">RIFIUTATA</div>
               <h3>CALIBRATION FAILED</h3>
-              <p>The correction asked for was outside what the instrument accepts. The previous calibration is kept and it returns to the Calibration menu just the same.</p>
+              <p>La correzione richiesta era fuori da quanto lo strumento accetta. La calibrazione precedente viene mantenuta e si torna comunque al menu Calibrazione.</p>
             </div>
           </div>
           <div class="note crit">
-            <div class="tag">The limit</div>
-            <h4>About 2 to 3 ppm is the most the zero can be moved</h4>
-            <p>If the instrument refuses the correction, it is telling you the offset is too large to be an electronics tolerance. That is a leak, a contaminated zero gas or a cell that has not finished purging. Fix the cause; do not look for a way to force the figure through.</p>
+            <div class="tag">Il limite</div>
+            <h4>Lo zero si può spostare al massimo di circa 2-3 ppm</h4>
+            <p>Se lo strumento rifiuta la correzione, ti sta dicendo che lo scostamento è troppo grande per essere una tolleranza dell’elettronica. È una perdita, un gas di zero contaminato o una cella che non ha finito di lavarsi. Rimuovi la causa; non cercare il modo di far passare il numero a forza.</p>
           </div>
         </section>
 
         <section id="after">
-          <h2>Afterwards</h2>
-          <p>Zero calibration must be done <b>before</b> span calibration, never after it. Once the zero is set, move on to <a href="span.html">Span Calibration</a> with a certified gas.</p>
+          <h2>Dopo</h2>
+          <p>La calibrazione di zero va fatta <b>prima</b> di quella di span, mai dopo. Una volta sistemato lo zero, passa alla <a href="span.html">Calibrazione Span</a> con un gas certificato.</p>
         </section>
 
         <div class="seq">
-          <a href="./"><div class="d">Up</div><div class="t">Calibrazione</div></a>
+          <a href="./"><div class="d">Su</div><div class="t">Calibrazione</div></a>
           <a href="span.html"><div class="d">Successiva</div><div class="t">Calibrazione Span</div></a>
         </div>
 
