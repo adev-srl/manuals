@@ -1,0 +1,10 @@
+TITLE=ADEV OxyTrend  -  Language
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=3 | key=RIGHT | d=90 | cap=Open Settings, then Language. The menu structure is identical in every language, so this path works even when you cannot read the words.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=0 | d=70 | cap=Settings is the fourth entry of the main menu, Language the second of Settings.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=1 | key=DOWN | d=70 | cap=Settings is the fourth entry of the main menu, Language the second of Settings.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=1 | key=RIGHT | d=70 | cap=Settings is the fourth entry of the main menu, Language the second of Settings.
+list | title=Language | rows=English;Italiano;Francais;Deutsch;Espanol | cur=0 | star=0 | d=250 | cap=Five languages, written in their own language, so the list is readable whichever one the instrument is currently set to.
+list | title=Language | rows=English;Italiano;Francais;Deutsch;Espanol | cur=1 | key=DOWN | star=0 | d=90 | cap=Choose with UP and DOWN, confirm with RIGHT. LEFT leaves it alone.
+list | title=Language | rows=English;Italiano;Francais;Deutsch;Espanol | cur=1 | key=RIGHT | star=0 | d=80 | cap=Choose with UP and DOWN, confirm with RIGHT. LEFT leaves it alone.
+list | title=Lingua | rows=English;Italiano;Francais;Deutsch;Espanol | cur=1 | star=1 | d=280 | cap=The menus change at once. Nothing else does: the measurement, the output and every stored value are untouched.

@@ -1,0 +1,11 @@
+TITLE=ADEV OxyTrend  -  Damping
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=3 | key=RIGHT | d=90 | cap=Open Settings, then Damping.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=0 | d=70 | cap=Open Settings, then Damping.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=2 | key=DOWN | d=70 | cap=Open Settings, then Damping.
+list | title=SETTINGS | rows=Alarms;Language;Damping;ModBUS | cur=2 | key=RIGHT | d=70 | cap=Open Settings, then Damping.
+bigval | title=Damping | val=30 | unit=coeff | hint=Up/down to change | sl=< Return | sr=Set > | d=280 | cap=The factory setting is 30, which gives about 9.74 seconds to reach 63% of a step. It is a low-pass IIR filter on the reading.
+bigval | title=Damping | val=20 | unit=coeff | hint=Up/down to change | sl=< Return | sr=Set > | key=DOWN | d=90 | cap=Lower is faster and noisier: 20 gives about 6.38 s, 10 about 3.98 s, 1 about 2.15 s.
+bigval | title=Damping | val=10 | unit=coeff | hint=Up/down to change | sl=< Return | sr=Set > | key=DOWN | d=90 | cap=Lower is faster and noisier: 20 gives about 6.38 s, 10 about 3.98 s, 1 about 2.15 s.
+bigval | title=Damping | val=10 | unit=coeff | hint=Up/down to change | sl=< Return | sr=Set > | key=RIGHT | d=80 | cap=RIGHT confirms, LEFT leaves it alone.
+measure | ticks=0 | val=1.907 | range=0-10ppm | pct=19 | d=280 | cap=The filter acts on the displayed reading and on the output together. Raise it if the control system is seeing noise, lower it if a real excursion arrives too late to act on.

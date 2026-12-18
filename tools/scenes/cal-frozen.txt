@@ -1,0 +1,15 @@
+TITLE=ADEV OxyTrend  -  Frozen Output in CAL
+
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | d=170 | cap=Decide this before the first calibration on a unit wired into a running plant, not during one.
+measure | ticks=1 | val=1.842 | range=0-10ppm | pct=18 | key=DOWN | d=60 | cap=From the measurement page press DOWN, LEFT, RIGHT.
+measure | ticks=2 | val=1.842 | range=0-10ppm | pct=18 | key=LEFT | d=60 | cap=From the measurement page press DOWN, LEFT, RIGHT.
+measure | ticks=3 | val=1.842 | range=0-10ppm | pct=18 | key=RIGHT | d=60 | cap=From the measurement page press DOWN, LEFT, RIGHT.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=0 | key=RIGHT | d=90 | cap=Open Calibration, then Frozen Output in CAL.
+list | title=CALIBRATION | rows=Zero Calibration;Span Calibration;Sensor Life;Frozen Output in CAL | cur=0 | d=70 | cap=Open Calibration, then Frozen Output in CAL.
+list | title=CALIBRATION | rows=Zero Calibration;Span Calibration;Sensor Life;Frozen Output in CAL | cur=3 | key=DOWN | d=70 | cap=Open Calibration, then Frozen Output in CAL.
+list | title=CALIBRATION | rows=Zero Calibration;Span Calibration;Sensor Life;Frozen Output in CAL | cur=3 | key=RIGHT | d=70 | cap=Open Calibration, then Frozen Output in CAL.
+list | title=Frozen Out in CAL | rows=no;30 s;60 s;2 min;5 min | cur=0 | star=0 | d=250 | cap=Five options. The asterisk marks the one in force. The factory setting is no: the output stays live during calibration.
+list | title=Frozen Out in CAL | rows=no;30 s;60 s;2 min;5 min | cur=3 | key=DOWN | star=0 | d=90 | cap=Choose a freeze long enough to cover the whole procedure. Two minutes suits a routine span.
+list | title=Frozen Out in CAL | rows=no;30 s;60 s;2 min;5 min | cur=3 | key=RIGHT | star=0 | d=80 | cap=RIGHT confirms. LEFT leaves the setting alone.
+list | title=Frozen Out in CAL | rows=no;30 s;60 s;2 min;5 min | cur=3 | star=3 | d=250 | cap=The asterisk moves. From now on the output holds the last value read before the calibration, for two minutes.
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | msg=OUT LOCK | d=280 | cap=While the freeze is running the measurement page shows OUT LOCK. Note that the alarms are inactive for that whole time.

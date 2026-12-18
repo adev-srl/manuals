@@ -1,0 +1,10 @@
+TITLE=ADEV OxyTrend  -  Load Factory Def.
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=4 | key=RIGHT | d=90 | cap=Open Service, then Load Factory Def.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=0 | d=70 | cap=Open Service, then Load Factory Def.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=3 | key=DOWN | d=70 | cap=Open Service, then Load Factory Def.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=3 | key=RIGHT | d=70 | cap=Open Service, then Load Factory Def.
+msg | title=Load Factory Def. | msg=LOAD FACTORY;SETTINGS?;RIGHT = YES | d=300 | cap=Everything configured on site goes back to how the instrument left the factory: range, alarms, damping, language, ModBus address.
+msg | title=Load Factory Def. | msg=LOAD FACTORY;SETTINGS?;RIGHT = YES | key=RIGHT | d=80 | cap=RIGHT confirms. LEFT leaves at this point and nothing is changed.
+msg | title=Load Factory Def. | msg=LOADING;DEFAULTS... | d=220 | cap=The instrument restarts and comes back with the settings it was supplied with.
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | d=280 | cap=Worth doing when an instrument has been configured by several people and nobody is sure what it is set to. Write down what you need to put back first.

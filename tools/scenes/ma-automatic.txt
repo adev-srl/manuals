@@ -1,0 +1,12 @@
+TITLE=ADEV OxyTrend  -  Automatic Output
+
+measure | ticks=0 | val=4.120 | range=0-10ppm | pct=41 | msg=OUT LOCK | d=250 | cap=OUT LOCK on the measurement page means the output is not following the reading. This is how you put it back.
+measure | ticks=1 | val=4.120 | range=0-10ppm | pct=41 | msg=OUT LOCK | key=DOWN | d=60 | cap=From the measurement page press DOWN, LEFT, RIGHT.
+measure | ticks=2 | val=4.120 | range=0-10ppm | pct=41 | msg=OUT LOCK | key=LEFT | d=60 | cap=From the measurement page press DOWN, LEFT, RIGHT.
+measure | ticks=3 | val=4.120 | range=0-10ppm | pct=41 | msg=OUT LOCK | key=RIGHT | d=60 | cap=From the measurement page press DOWN, LEFT, RIGHT.
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=2 | key=RIGHT | d=90 | cap=Open mA output. Manual and Automatic are chosen directly from this menu page.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=0 | star=3 | d=160 | cap=The asterisk is on Manual Output, which is why the output is held.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=4 | key=DOWN | star=3 | d=120 | cap=Move down to Automatic Output.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=4 | key=RIGHT | star=3 | d=80 | cap=RIGHT confirms.
+list | title=mA OUTPUT | rows=mA Output Range;mA Output Error;Custom Range;Manual Output;Automatic Output | cur=4 | star=4 | d=250 | cap=The asterisk moves to Automatic Output. This is the factory setting and the only correct one for normal operation.
+measure | ticks=0 | val=4.120 | range=0-10ppm | pct=41 | d=280 | cap=OUT LOCK is gone. The 4-20 mA output is proportional to the selected range again and follows the measurement.

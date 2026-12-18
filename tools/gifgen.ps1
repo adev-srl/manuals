@@ -240,7 +240,11 @@ public static class OxyGif
 
             using (var pL = new Pen(LCD_TRACK, 1))
                 g.DrawLine(pL, LX + 7, LY + 100, LX + LW - 7, LY + 100);
-            g.DrawString("Range Lock", fSm, b, LX + 8, LY + 104);
+            // The left-hand label is normally the range-lock indication. When
+            // the output is held (Force Output, Manual Output, or a calibration
+            // freeze) the instrument writes OUT LOCK there instead, so a scene
+            // can say msg=OUT LOCK and get the screen the operator really sees.
+            g.DrawString((f.Msg != null && f.Msg.Length > 0) ? f.Msg : "Range Lock", fSm, b, LX + 8, LY + 104);
             g.DrawString(f.RangeTxt, fSm, b, LX + LW - 8, LY + 104, sfR);
 
             using (var bT = new SolidBrush(LCD_BAR))

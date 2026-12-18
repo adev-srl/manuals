@@ -1,0 +1,8 @@
+TITLE=ADEV OxyTrend  -  HW Info
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=4 | key=RIGHT | d=90 | cap=Open Service, then HW Info.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=0 | d=70 | cap=Open Service, then HW Info.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=4 | key=DOWN | d=70 | cap=Open Service, then HW Info.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=4 | key=RIGHT | d=70 | cap=Open Service, then HW Info.
+list | title=HW Info | rows=ADEV srl;Via Trieste 11;20060 Pessano - IT;;www.adev.it | cur=-1 | d=250 | cap=A read-only page. Nothing here can be changed.
+list | title=HW Info | rows=Model:OxyTrend;FW ver.:x.xx;HW ver.:x.xx;Serial:--------;Built:--/---- | cur=-1 | d=320 | cap=The firmware and hardware version, the serial number and the build date. Your instrument shows its own figures here. These are what to quote when you ask ADEV about a unit, along with the certificate supplied with it.

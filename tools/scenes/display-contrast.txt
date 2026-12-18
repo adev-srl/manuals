@@ -1,0 +1,11 @@
+TITLE=ADEV OxyTrend  -  Adjust Contrast
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=1 | key=RIGHT | d=90 | cap=Open Display, then Adjust Contrast.
+list | title=DISPLAY | rows=Display Mode;O2 Range Display;Temp. Meas. Unit;Adjust Contrast | cur=0 | d=70 | cap=Open Display, then Adjust Contrast.
+list | title=DISPLAY | rows=Display Mode;O2 Range Display;Temp. Meas. Unit;Adjust Contrast | cur=3 | key=DOWN | d=70 | cap=Open Display, then Adjust Contrast.
+list | title=DISPLAY | rows=Display Mode;O2 Range Display;Temp. Meas. Unit;Adjust Contrast | cur=3 | key=RIGHT | d=70 | cap=Open Display, then Adjust Contrast.
+bigval | title=Adjust Contrast | val=50 | unit=% | hint=Up/down to adjust | sl=< Return | sr=Set > | d=250 | cap=The factory setting is about 50%, which suits most installations. The screen responds as you move, so you see the result before you commit to it.
+bigval | title=Adjust Contrast | val=58 | unit=% | hint=Up/down to adjust | sl=< Return | sr=Set > | key=UP | d=70 | cap=Move it a little at a time. Going too far in one step is the usual way of ending up with a screen you cannot read well enough to correct.
+bigval | title=Adjust Contrast | val=66 | unit=% | hint=Up/down to adjust | sl=< Return | sr=Set > | key=UP | d=70 | cap=Move it a little at a time. Going too far in one step is the usual way of ending up with a screen you cannot read well enough to correct.
+bigval | title=Adjust Contrast | val=66 | unit=% | hint=Up/down to adjust | sl=< Return | sr=Set > | key=RIGHT | d=80 | cap=RIGHT confirms, LEFT leaves it alone.
+bigval | title=Adjust Contrast | val=25 | unit=% | hint=Up/down to adjust | sl=< Return | sr=Set > | key=DOWN | d=230 | cap=Downwards the instrument stops at 25% of the bar and will go no lower, deliberately, so the screen can always be read. Upwards it does reach 100%, where it is almost illegible.

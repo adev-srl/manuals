@@ -1,0 +1,11 @@
+TITLE=ADEV OxyTrend  -  Sensor Life
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=0 | key=RIGHT | d=90 | cap=Open Calibration, then Sensor Life.
+list | title=CALIBRATION | rows=Zero Calibration;Span Calibration;Sensor Life;Frozen Output in CAL | cur=0 | d=70 | cap=Open Calibration, then Sensor Life.
+list | title=CALIBRATION | rows=Zero Calibration;Span Calibration;Sensor Life;Frozen Output in CAL | cur=2 | key=DOWN | d=70 | cap=Open Calibration, then Sensor Life.
+list | title=CALIBRATION | rows=Zero Calibration;Span Calibration;Sensor Life;Frozen Output in CAL | cur=2 | key=RIGHT | d=70 | cap=Open Calibration, then Sensor Life.
+bigval | title=Sensor Life | val=418 | unit=days | hint=Right to reset | sl=< Return | sr=Reset > | d=280 | cap=The number of days the cell has been in service. Read it against the expected life of the cell type before deciding anything.
+bigval | title=Sensor Life | val=418 | unit=days | hint=Right to reset | sl=< Return | sr=Reset > | key=RIGHT | d=80 | cap=RIGHT asks for the reset. Do this only when a cell has actually been replaced.
+msg | title=Sensor Life | msg=CONFIRM RESET?;RIGHT = YES | d=260 | cap=The instrument asks a second time, because the counter cannot be put back once it is cleared.
+msg | title=Sensor Life | msg=CONFIRM RESET?;RIGHT = YES | key=RIGHT | d=80 | cap=RIGHT again confirms. LEFT at either screen leaves the counter alone.
+bigval | title=Sensor Life | val=0 | unit=days | hint=Right to reset | sl=< Return | sr=Reset > | d=280 | cap=The counter starts again from zero. It does not reset itself when a cell is changed, so this step is yours.

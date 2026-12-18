@@ -1,0 +1,11 @@
+TITLE=ADEV OxyTrend  -  Temp. Meas. Unit
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=1 | key=RIGHT | d=90 | cap=Open Display, then Temp. Meas. Unit.
+list | title=DISPLAY | rows=Display Mode;O2 Range Display;Temp. Meas. Unit;Adjust Contrast | cur=0 | d=70 | cap=Open Display, then Temp. Meas. Unit.
+list | title=DISPLAY | rows=Display Mode;O2 Range Display;Temp. Meas. Unit;Adjust Contrast | cur=2 | key=DOWN | d=70 | cap=Open Display, then Temp. Meas. Unit.
+list | title=DISPLAY | rows=Display Mode;O2 Range Display;Temp. Meas. Unit;Adjust Contrast | cur=2 | key=RIGHT | d=70 | cap=Open Display, then Temp. Meas. Unit.
+list | title=Temp. Meas. Unit | rows=Celsius;Fahrenheit | cur=0 | star=0 | d=250 | cap=The unit of the temperature in the corner of the measurement page. The factory setting is degrees Celsius.
+list | title=Temp. Meas. Unit | rows=Celsius;Fahrenheit | cur=1 | key=DOWN | star=0 | d=90 | cap=Pick with UP and DOWN, confirm with RIGHT.
+list | title=Temp. Meas. Unit | rows=Celsius;Fahrenheit | cur=1 | key=RIGHT | star=0 | d=80 | cap=Pick with UP and DOWN, confirm with RIGHT.
+list | title=Temp. Meas. Unit | rows=Celsius;Fahrenheit | cur=1 | star=1 | d=230 | cap=The asterisk moves. Nothing else in the instrument is affected, and the compensation itself is unchanged.
+measure | ticks=0 | val=1.842 | temp=73.4 F | range=0-10ppm | pct=18 | d=260 | cap=That temperature comes from the thermistor inside the cell holder, so it is the temperature of the gas at the cell.

@@ -1,0 +1,10 @@
+TITLE=ADEV OxyTrend  -  Display Mode
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=1 | key=RIGHT | d=90 | cap=Open Display, then Display Mode.
+list | title=DISPLAY | rows=Display Mode;O2 Range Display;Temp. Meas. Unit;Adjust Contrast | cur=0 | d=70 | cap=Open Display, then Display Mode.
+list | title=DISPLAY | rows=Display Mode;O2 Range Display;Temp. Meas. Unit;Adjust Contrast | cur=0 | key=RIGHT | d=70 | cap=Open Display, then Display Mode.
+list | title=Display Mode | rows=VALUE display;TREND display | cur=0 | star=0 | d=250 | cap=Two ways of reading the same measurement. The factory setting is VALUE, the large figure.
+list | title=Display Mode | rows=VALUE display;TREND display | cur=1 | key=DOWN | star=0 | d=90 | cap=TREND plots the reading against time. Pick it when something is happening that the number will not show you.
+list | title=Display Mode | rows=VALUE display;TREND display | cur=1 | key=RIGHT | star=0 | d=80 | cap=RIGHT confirms. LEFT leaves it alone.
+list | title=Display Mode | rows=VALUE display;TREND display | cur=1 | star=1 | d=220 | cap=The asterisk moves. Nothing but the screen changes: the 4-20 mA output and the ModBus values are untouched.
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | d=260 | cap=The vertical axis is the full scale currently selected. When the period runs out the plot starts again from the left and overwrites the previous trace.

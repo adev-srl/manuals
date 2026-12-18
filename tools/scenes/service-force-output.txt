@@ -1,0 +1,13 @@
+TITLE=ADEV OxyTrend  -  Force Output
+
+list | title=MAIN MENU | rows=Calibration;Display;mA output;Settings;Service | cur=4 | key=RIGHT | d=90 | cap=Open Service, then Force Output.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=0 | d=70 | cap=Open Service, then Force Output.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=2 | key=DOWN | d=70 | cap=Open Service, then Force Output.
+list | title=SERVICE | rows=Diagnostic;Sensor Type;Force Output;Load Factory Def.;HW Info | cur=2 | key=RIGHT | d=70 | cap=Open Service, then Force Output.
+list | title=Force Output | rows=Normal Mode;Force 4 mA;Force 20 mA | cur=0 | star=0 | d=250 | cap=Three modes. Normal Mode is the factory setting, where the output follows the measurement.
+list | title=Force Output | rows=Normal Mode;Force 4 mA;Force 20 mA | cur=2 | key=DOWN | star=0 | d=130 | cap=Force 20 mA pins the output at a fixed 20 mA whatever the oxygen reading is.
+list | title=Force Output | rows=Normal Mode;Force 4 mA;Force 20 mA | cur=2 | key=RIGHT | star=0 | d=80 | cap=RIGHT confirms.
+list | title=Force Output | rows=Normal Mode;Force 4 mA;Force 20 mA | cur=2 | star=2 | d=230 | cap=Now read the current at the control system. If it does not see 20 mA, the fault is in the loop, not in the measurement.
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | msg=OUT LOCK | d=250 | cap=The measurement page shows OUT LOCK the whole time the output is forced. Read it as a reminder, not as a fault.
+list | title=Force Output | rows=Normal Mode;Force 4 mA;Force 20 mA | cur=0 | key=UP | star=2 | d=130 | cap=When the test is over, go back to Normal Mode. Leave it forced and the control system is reading a number nobody is measuring.
+list | title=Force Output | rows=Normal Mode;Force 4 mA;Force 20 mA | cur=0 | star=0 | key=RIGHT | d=250 | cap=The asterisk is back on Normal Mode and OUT LOCK clears from the measurement page.
