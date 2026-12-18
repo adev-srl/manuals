@@ -67,7 +67,7 @@
           <h2>Le tre modalità</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Mode</th><th>A cosa serve</th></tr></thead>
+              <thead><tr><th>Modalità</th><th>A cosa serve</th></tr></thead>
               <tbody>
                 <tr><td><b>ModBUS Off</b></td><td>Lascialo qui se non è collegata nessuna unità remota. Impostazione di fabbrica su uno strumento fornito senza scheda I/O esterna.</td></tr>
                 <tr><td><b>ModBUS Slave</b></td><td>Selezionalo quando è collegato un dispositivo master, perché possa leggere i registri dello strumento. È quello che serve a un PLC o a uno SCADA.</td></tr>
@@ -76,7 +76,7 @@
             </table>
           </div>
           <div class="note crit">
-            <div class="tag">Common mistake</div>
+            <div class="tag">Errore frequente</div>
             <h3>Master non è l’impostazione per un sistema di controllo</h3>
             <p>La parola porta fuori strada. Se un cliente vuole che il suo PLC legga lo strumento, lo strumento è lo <b>Slave</b>. Master è per le schede I/O ADEV e nient’altro, e uno strumento lasciato in Master al loro master non risponde.</p>
             <p>Allo stesso modo, uno strumento fornito <b>con</b> una scheda I/O sta in Master per poterla pilotare. Portarlo su Slave fa smettere di funzionare i relè.</p>
@@ -93,14 +93,14 @@
         </section>
 
         <section id="params">
-          <h2>Line settings</h2>
+          <h2>Impostazioni di linea</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th></th><th>As Slave (factory)</th><th>As Master, driving an ADEV I/O board</th></tr></thead>
+              <thead><tr><th></th><th>Come Slave (di fabbrica)</th><th>Come Master, pilotando una scheda I/O ADEV</th></tr></thead>
               <tbody>
-                <tr><td>Baud rate</td><td>38400</td><td>38400</td></tr>
-                <tr><td>Parity</td><td>None</td><td>None</td></tr>
-                <tr><td>Address</td><td>1</td><td>la scheda deve essere impostata a <b>20</b></td></tr>
+                <tr><td>Velocità</td><td>38400</td><td>38400</td></tr>
+                <tr><td>Parità</td><td>Nessuna</td><td>Nessuna</td></tr>
+                <tr><td>Indirizzo</td><td>1</td><td>la scheda deve essere impostata a <b>20</b></td></tr>
               </tbody>
             </table>
           </div>

@@ -183,15 +183,15 @@
             <details class="qa" id="q-what-flow-should-the-sample-be"><summary>Che portata deve avere il campione?</summary>
             <div class="ans">
               <ul>
-                <li>Safe area version: <b>500 to 1000 cc/min</b>.</li>
-                <li>Ex-Proof (ATEX) version: <b>maximum 500 cc/min</b> recommended.</li>
+                <li>Versione per area sicura: <b>da 500 a 1000 cc/min</b>.</li>
+                <li>Versione Ex-Proof (ATEX): consigliati <b>massimo 500 cc/min</b>.</li>
                 <li>Mai sopra 2 l/min attraverso il trasmettitore; 1 l/min consigliato. Nel bypass esterno si può impostare qualsiasi portata.</li>
-                <li>Sample pressure 30 to 200 kPa gauge (0.3 to 2 barg), vent free to atmosphere.</li>
+                <li>Pressione del campione da 30 a 200 kPa relativi (da 0,3 a 2 barg), sfiato libero verso l’atmosfera.</li>
               </ul>
               <p>A livello di ppm usa tubo AISI 316 con raccordi a doppia ogiva. Altro nella pagina <a href="gas-flow.html">collegamenti gas e portata</a>.</p>
             </div></details>
 
-            <details class="qa" id="q-can-it-be-installed-outdoors"><summary>Can it be installed outdoors?</summary>
+            <details class="qa" id="q-can-it-be-installed-outdoors"><summary>Si può installare all’aperto?</summary>
             <div class="ans">
               <p>Sì. Il gruppo custodia e porta-cella è IP65 e si può installare al chiuso o all’aperto, purché la temperatura ambiente resti fra <b>0 °C e +50 °C</b>.</p>
               <p>Sotto 0 °C per le celle standard, o sotto &minus;20 °C per quelle per flussi acidi, l’elettrolita può cristallizzare. Sopra 50 °C può evaporare parzialmente. In entrambi i casi si perde efficienza, si accorcia la vita, o tutte e due.</p>
@@ -211,13 +211,13 @@
                 <li><b>Tracce, sotto 0-10 ppm:</b> A59002, oppure A59003 per flussi acidi. Range minimo 0-1 ppm.</li>
                 <li><b>Percento:</b> A59021, oppure A59022 per flussi acidi.</li>
                 <li><b>Sia tracce sia percento, o esposizione periodica all’aria:</b> l’ibrida A59023.</li>
-                <li><b>Oxygen purity above 21%:</b> A59025.</li>
+                <li><b>Purezza di ossigeno sopra il 21%:</b> A59025.</li>
                 <li><b>Gas naturale con H<sub>2</sub>S fino a 500 ppm:</b> A59031.</li>
               </ul>
               <p>Per flusso acido si intende CO<sub>2</sub> sopra lo 0,1% o un qualsiasi componente acido. Tabella completa nella pagina <a href="cells.html">celle di misura</a>.</p>
             </div></details>
 
-            <details class="qa" id="q-do-i-need-to-do-a"><summary>Do I need to do a zero calibration?</summary>
+            <details class="qa" id="q-do-i-need-to-do-a"><summary>Devo fare una calibrazione di zero?</summary>
             <div class="ans">
               <p>Quasi nessun impianto ne ha mai bisogno. Serve solo per analizzatori in linea che richiedono precisione estrema sotto circa il 5% dei due range più bassi.</p>
               <p>Quando serve: lava con azoto puro per circa <b>24 ore</b>, e procedi solo quando la lettura è stabile e sotto i 3 ppm. La correzione massima dello zero è di 2-3 ppm; se te ne serve di più, il problema è una perdita, la qualità del gas di zero o la cella, e la calibrazione non lo risolve.</p>
@@ -228,7 +228,7 @@
             <div class="ans">
               <p>La finestra di accettazione è specifica della cella e viene applicata automaticamente, quindi un fallimento significa che il segnale della cella è fuori da quello che quel tipo di cella dovrebbe dare. La calibrazione precedente viene mantenuta, e compare l’allarme <b>S</b> con il triangolo di avviso.</p>
               <ol>
-                <li>Controlla <code>O2 µA</code> in Diagnostica rispetto alla banda: da 285 a 590 µA per una cella ppm, da 28 a 74 µA per una cella percento. Sotto, la cella è esaurita o avvelenata.</li>
+                <li>Controlla <code>O2 µA</code> in Diagnostica rispetto alla banda della cella effettivamente montata, elencata nella pagina <a href="cells.html">celle di misura</a>. Una cella ppm deve dare da 285 a 590 µA; le celle percento differiscono fra loro, da 38 a 74 µA per una A59021 ma da 28 a 52 µA per una A59025. Sotto la propria banda, la cella è esaurita o avvelenata.</li>
                 <li>Controlla che <a href="service/sensor-type.html">Tipo Sensore</a> corrisponda alla cella effettivamente montata. Un tipo sbagliato qui è una causa frequente di fallimento della calibrazione, perché le famiglie differiscono di un ordine di grandezza nel segnale.</li>
                 <li>Verifica che il gas di calibrazione sia quello dichiarato dal certificato, e che sia arrivato alla cella. Metti in conto il tempo di lavaggio.</li>
                 <li>Cerca una perdita fra la bombola e la cella.</li>
@@ -250,7 +250,7 @@
         </section>
 
         <section id="comms">
-          <h2>Communication</h2>
+          <h2>Comunicazione</h2>
           <div class="qagroup">
 
             <details class="qa" id="q-the-plc-cannot-read-the-instrument"><summary>Il PLC non riesce a leggere lo strumento via ModBus</summary>
@@ -274,7 +274,7 @@
               <p>Ricorda che i registri partono da 1, quindi il registro 18 si richiede all’offset 17, i float occupano due registri consecutivi, e non più di 16 registri per richiesta. Mappa completa nella pagina <a href="modbus-registers.html">mappa registri ModBus</a>.</p>
             </div></details>
 
-            <details class="qa" id="q-do-i-need-a-termination-resistor"><summary>Do I need a termination resistor?</summary>
+            <details class="qa" id="q-do-i-need-a-termination-resistor"><summary>Serve una resistenza di terminazione?</summary>
             <div class="ans">
               <p>Di norma no. Oltre i 5 metri circa la linea può averne bisogno: 120 Ω ai morsetti della sola <b>ultima</b> unità della linea. Se il cavo non è a impedenza controllata, la terminazione conta meno. Prova prima senza.</p>
             </div></details>
@@ -283,22 +283,22 @@
         </section>
 
         <section id="defaults">
-          <h2>Factory settings at a glance</h2>
+          <h2>Impostazioni di fabbrica a colpo d’occhio</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Setting</th><th>Factory value</th></tr></thead>
+              <thead><tr><th>Impostazione</th><th>Valore di fabbrica</th></tr></thead>
               <tbody>
-                <tr><td>O2 Range Display</td><td>Auto ppm/%</td></tr>
-                <tr><td>Display Mode</td><td>Value</td></tr>
-                <tr><td>Temperature unit</td><td>°C</td></tr>
-                <tr><td>Display contrast</td><td>circa il 50% della barra, valore di registro 15</td></tr>
-                <tr><td>mA Output Range</td><td>secondo l’ordine, riportato sul certificato dello strumento</td></tr>
-                <tr><td>mA Output Error</td><td>NAMUR NE43, cioè 3,6 mA sotto e 21 mA sopra</td></tr>
-                <tr><td>Output routing</td><td><b>Automatic Output</b></td></tr>
-                <tr><td>Force Output</td><td>Normal Mode</td></tr>
-                <tr><td>Frozen Output in CAL</td><td>no, l’uscita resta viva</td></tr>
-                <tr><td>Damping</td><td>30, circa 9,74 s al 63%</td></tr>
-                <tr><td>Sensor Type</td><td>secondo la cella ordinata</td></tr>
+                <tr><td>Visualizzazione Range O2</td><td>Auto ppm/%</td></tr>
+                <tr><td>Modo Display</td><td>Valore</td></tr>
+                <tr><td>Unità di temperatura</td><td>°C</td></tr>
+                <tr><td>Contrasto display</td><td>circa il 50% della barra, valore di registro 15</td></tr>
+                <tr><td>Range Uscita mA</td><td>secondo l’ordine, riportato sul certificato dello strumento</td></tr>
+                <tr><td>Errore Uscita mA</td><td>NAMUR NE43, cioè 3,6 mA sotto e 21 mA sopra</td></tr>
+                <tr><td>Instradamento uscita</td><td><b>Uscita Automatica</b></td></tr>
+                <tr><td>Forza Uscita</td><td>Modo Normale</td></tr>
+                <tr><td>Uscita Bloccata in CAL</td><td>no, l’uscita resta viva</td></tr>
+                <tr><td>Smorzamento</td><td>30, circa 9,74 s al 63%</td></tr>
+                <tr><td>Tipo Sensore</td><td>secondo la cella ordinata</td></tr>
                 <tr><td>ModBUS</td><td>Master con una scheda I/O, Off senza. Come slave: 38400, nessuna, indirizzo 1</td></tr>
               </tbody>
             </table>
@@ -306,19 +306,19 @@
         </section>
 
         <section id="symbols">
-          <h2>Display symbols at a glance</h2>
+          <h2>Simboli del display a colpo d’occhio</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+              <thead><tr><th>Simbolo</th><th>Significato</th></tr></thead>
               <tbody>
-                <tr><td><b>P</b></td><td>Supply voltage below 16 V or above 30 V</td></tr>
+                <tr><td><b>P</b></td><td>Tensione di alimentazione sotto 16 V o sopra 30 V</td></tr>
                 <tr><td><b>T</b></td><td>Temperatura fuori dal campo di funzionamento</td></tr>
                 <tr><td><b>H</b> / <b>L</b></td><td>Ossigeno sopra / sotto la soglia che hai impostato</td></tr>
                 <tr><td><b>S</b></td><td>Una calibrazione di span è fallita</td></tr>
-                <tr><td><b>RS</b></td><td>RS485 communication problem</td></tr>
+                <tr><td><b>RS</b></td><td>Problema di comunicazione RS485</td></tr>
                 <tr><td><b>R</b></td><td>Lettura fuori dal range selezionato</td></tr>
                 <tr><td><code>OUT LOCK</code></td><td>L’uscita è tenuta ferma: Forza Uscita, Uscita Manuale, o un blocco da calibrazione</td></tr>
-                <tr><td>warning triangle</td><td>Errore di stato, insieme a uno o più dei precedenti</td></tr>
+                <tr><td>triangolo di avviso</td><td>Errore di stato, insieme a uno o più dei precedenti</td></tr>
               </tbody>
             </table>
           </div>
@@ -333,7 +333,7 @@
             <li>Il tipo di cella e da quanto è in servizio.</li>
             <li>L’applicazione: gas, concentrazione attesa, pressione, portata, e cosa è cambiato prima che comparisse il guasto.</li>
           </ol>
-          <p>Technical support: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a>.</p>
+          <p>Assistenza tecnica: <a href="mailto:lorenzo.novati@adev.it">lorenzo.novati@adev.it</a>.</p>
         </section>
         <div class="seq">
           <a href="modbus-registers.html"><div class="d">Precedente</div><div class="t">Mappa registri ModBus</div></a>

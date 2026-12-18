@@ -57,12 +57,12 @@
           <div class="grid c3">
             <div class="card">
               <div class="n">01</div>
-              <h3>1-based addressing</h3>
+              <h3>Indirizzamento a partire da 1</h3>
               <p>I registri sono elencati a partire da 1. Per arrivare al registro 1 la richiesta ModBus chiede l’<b>offset 0</b>.</p>
             </div>
             <div class="card">
               <div class="n">02</div>
-              <h3>Maximum 16 at a time</h3>
+              <h3>Massimo 16 alla volta</h3>
               <p>Le letture multiple sono limitate a <b>16 registri consecutivi</b>. Te ne servono 20? Spezzale come preferisci: 16 e 4, oppure due da 10.</p>
             </div>
             <div class="card">
@@ -75,27 +75,27 @@
         </section>
 
         <section id="functions">
-          <h2>Supported function codes</h2>
+          <h2>Codici funzione supportati</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Code</th><th>Function</th></tr></thead>
+              <thead><tr><th>Codice</th><th>Funzione</th></tr></thead>
               <tbody>
                 <tr><td><code>0x01</code></td><td>Lettura coil (singolo)</td></tr>
                 <tr><td><code>0x02</code></td><td>Lettura ingresso discreto (singolo)</td></tr>
                 <tr><td><code>0x03</code></td><td>Lettura multipla di registri di mantenimento</td></tr>
                 <tr><td><code>0x04</code></td><td>Lettura multipla di registri di ingresso</td></tr>
-                <tr><td><code>0x05</code></td><td>Write coil (single)</td></tr>
-                <tr><td><code>0x06</code></td><td>Write holding register (single)</td></tr>
+                <tr><td><code>0x05</code></td><td>Scrittura coil (singolo)</td></tr>
+                <tr><td><code>0x06</code></td><td>Scrittura registro di mantenimento (singolo)</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="interface">
-          <h2>Interface registers</h2>
+          <h2>Registri di interfaccia</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Addr</th><th>Type</th><th>Name</th><th>Notes</th></tr></thead>
+              <thead><tr><th>Indir.</th><th>Tipo</th><th>Nome</th><th>Nota</th></tr></thead>
               <tbody>
                 <tr><td><b>1</b></td><td>Holding</td><td>ModBus DataRate Code</td><td>Codice di velocità e parità, dalla tabella qui sotto</td></tr>
                 <tr><td><b>2</b></td><td>Holding</td><td>ModBus Address</td><td>1 to 247</td></tr>
@@ -105,13 +105,13 @@
           <p><b>Entrambi diventano effettivi solo dopo un reset dello strumento.</b></p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Baud</th><th>None</th><th>Odd</th><th>Even</th><th>Mark</th><th>Space</th></tr></thead>
+              <thead><tr><th>Baud</th><th>Nessuna</th><th>Dispari</th><th>Pari</th><th>Indicazione</th><th>Space</th></tr></thead>
               <tbody>
                 <tr><td>4800</td><td><code>0x03</code></td><td><code>0x13</code></td><td><code>0x23</code></td><td><code>0x33</code></td><td><code>0x43</code></td></tr>
                 <tr><td>9600</td><td><code>0x04</code></td><td><code>0x14</code></td><td><code>0x24</code></td><td><code>0x34</code></td><td><code>0x44</code></td></tr>
                 <tr><td>14400</td><td><code>0x05</code></td><td><code>0x15</code></td><td><code>0x25</code></td><td><code>0x35</code></td><td><code>0x45</code></td></tr>
                 <tr><td>19200</td><td><code>0x06</code></td><td><code>0x16</code></td><td><code>0x26</code></td><td><code>0x36</code></td><td><code>0x46</code></td></tr>
-                <tr><td><b>38400</b></td><td><code><b>0x07</b></code> <span style="color:#6b7280">factory</span></td><td><code>0x17</code></td><td><code>0x27</code></td><td><code>0x37</code></td><td><code>0x47</code></td></tr>
+                <tr><td><b>38400</b></td><td><code><b>0x07</b></code> <span style="color:#6b7280">di fabbrica</span></td><td><code>0x17</code></td><td><code>0x27</code></td><td><code>0x37</code></td><td><code>0x47</code></td></tr>
                 <tr><td>57600</td><td><code>0x08</code></td><td><code>0x18</code></td><td><code>0x28</code></td><td><code>0x38</code></td><td><code>0x48</code></td></tr>
                 <tr><td>115200</td><td><code>0x09</code></td><td><code>0x19</code></td><td><code>0x29</code></td><td><code>0x39</code></td><td><code>0x49</code></td></tr>
               </tbody>
@@ -124,46 +124,46 @@
           <p class="lede">I registri di ingresso si possono leggere liberamente senza alcun rischio di alterare il funzionamento dello strumento.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Addr</th><th>Type</th><th>Words</th><th>Name</th><th>Notes</th></tr></thead>
+              <thead><tr><th>Indir.</th><th>Tipo</th><th>Word</th><th>Nome</th><th>Nota</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Input</td><td>1</td><td>FW/HW Version</td><td>MSB firmware version (&times;0.01), LSB hardware code</td></tr>
-                <tr><td><b>2</b></td><td>Input</td><td>1</td><td><b>Instrument Status</b></td><td>Bit array, see below</td></tr>
+                <tr><td>1</td><td>Input</td><td>1</td><td>FW/HW Version</td><td>MSB versione firmware (&times;0,01), LSB codice hardware</td></tr>
+                <tr><td><b>2</b></td><td>Input</td><td>1</td><td><b>Instrument Status</b></td><td>Array di bit, vedi sotto</td></tr>
                 <tr><td>3</td><td>Input</td><td>1</td><td>BER Counter</td><td>Contatore di bit error rate, misura diretta della qualità della linea</td></tr>
-                <tr><td>9</td><td>Input</td><td>1</td><td>Power Supply Monitor</td><td>Supply voltage [mV]</td></tr>
-                <tr><td>10</td><td>Float input</td><td>2</td><td>Cell Temperature</td><td></td></tr>
-                <tr><td>12</td><td>Float input</td><td>2</td><td>Cell NTC Resistance</td><td>[Ω]</td></tr>
-                <tr><td>14</td><td>DW input</td><td>2</td><td>Input Measure</td><td>Raw ADC value, 32-bit long</td></tr>
-                <tr><td>16</td><td>Float input</td><td>2</td><td>Input Measure (float)</td><td>[nA]</td></tr>
-                <tr><td><b>18</b></td><td>Float input</td><td>2</td><td><b>Input Linearized Measure</b></td><td><b>La lettura di ossigeno in unità ingegneristiche [ppm]</b></td></tr>
-                <tr><td><b>24</b></td><td>Float input</td><td>2</td><td><b>Analog Output Value</b></td><td><b>La corrente realmente generata [µA]</b></td></tr>
-                <tr><td>40</td><td>Input</td><td>1</td><td>Sensor Life</td><td>[hours]</td></tr>
+                <tr><td>9</td><td>Input</td><td>1</td><td>Power Supply Monitor</td><td>Tensione di alimentazione [mV]</td></tr>
+                <tr><td>10</td><td>Input float</td><td>2</td><td>Cell Temperature</td><td></td></tr>
+                <tr><td>12</td><td>Input float</td><td>2</td><td>Cell NTC Resistance</td><td>[Ω]</td></tr>
+                <tr><td>14</td><td>Ingresso DW</td><td>2</td><td>Input Measure</td><td>Valore grezzo dell’ADC, long a 32 bit</td></tr>
+                <tr><td>16</td><td>Input float</td><td>2</td><td>Input Measure (float)</td><td>[nA]</td></tr>
+                <tr><td><b>18</b></td><td>Input float</td><td>2</td><td><b>Input Linearized Measure</b></td><td><b>La lettura di ossigeno in unità ingegneristiche [ppm]</b></td></tr>
+                <tr><td><b>24</b></td><td>Input float</td><td>2</td><td><b>Analog Output Value</b></td><td><b>La corrente realmente generata [µA]</b></td></tr>
+                <tr><td>40</td><td>Input</td><td>1</td><td>Sensor Life</td><td>[ore]</td></tr>
               </tbody>
             </table>
           </div>
           <p>I registri <b>18</b> e <b>24</b> sono i due che alla maggior parte delle installazioni bastano.</p>
-          <h3>Instrument Status bits, register 2</h3>
+          <h3>Bit di Instrument Status, registro 2</h3>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Bit</th><th>Meaning</th></tr></thead>
+              <thead><tr><th>Bit</th><th>Significato</th></tr></thead>
               <tbody>
-                <tr><td>7</td><td>Invalid data</td></tr>
-                <tr><td>6</td><td>Supply undervoltage</td></tr>
-                <tr><td>5</td><td>Supply overvoltage</td></tr>
+                <tr><td>7</td><td>Dati non validi</td></tr>
+                <tr><td>6</td><td>Sottotensione di alimentazione</td></tr>
+                <tr><td>5</td><td>Sovratensione di alimentazione</td></tr>
                 <tr><td>4</td><td>Nessuna risposta dallo slave</td></tr>
                 <tr><td>3</td><td>Temperatura fuori range</td></tr>
-                <tr><td>2</td><td>Input overrange</td></tr>
-                <tr><td>1</td><td>Input overload</td></tr>
-                <tr><td>0</td><td>Alarms cumulative</td></tr>
+                <tr><td>2</td><td>Fuori range in ingresso</td></tr>
+                <tr><td>1</td><td>Sovraccarico in ingresso</td></tr>
+                <tr><td>0</td><td>Allarmi cumulativi</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="control">
-          <h2>Control register</h2>
+          <h2>Registro di controllo</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Addr</th><th>Type</th><th>Name</th><th>Notes</th></tr></thead>
+              <thead><tr><th>Indir.</th><th>Tipo</th><th>Nome</th><th>Nota</th></tr></thead>
               <tbody>
                 <tr><td>1</td><td>Coil</td><td>Reset Instrument</td><td>Reset firmware. <b>Non</b> cancella le impostazioni. È così che si rende effettiva una modifica ai registri 1 e 2.</td></tr>
               </tbody>
@@ -172,7 +172,7 @@
         </section>
 
         <section id="holding">
-          <h2>Setting registers</h2>
+          <h2>Registri di impostazione</h2>
           <div class="note crit">
             <div class="tag">Leggi prima di scrivere</div>
             <h3>Questi registri possono compromettere lo strumento con la stessa facilità con cui lo configurano</h3>
@@ -180,33 +180,33 @@
           </div>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Addr</th><th>Words</th><th>Name</th><th>Values</th></tr></thead>
+              <thead><tr><th>Indir.</th><th>Word</th><th>Nome</th><th>Valori</th></tr></thead>
               <tbody>
                 <tr><td>3</td><td>1</td><td>Fluid Type</td><td>0 O<sub>2</sub>, 1 H<sub>2</sub>O</td></tr>
-                <tr><td>4</td><td>1</td><td>PPM or PERCENT</td><td>0 ppm, 1 %, 2 auto ppm/% (switch threshold 5000 ppm)</td></tr>
-                <tr><td>5</td><td>1</td><td>Output Frozen in calibration</td><td>0 disabled, 1 30 s, 2 60 s, 3 2 min, 4 5 min</td></tr>
-                <tr><td>6</td><td>1</td><td>Menu Language</td><td>0 English, 1 Italian, 2 French, 3 German, 4 Spanish</td></tr>
-                <tr><td>7</td><td>1</td><td>Display Contrast</td><td>8 to 24, default 15</td></tr>
-                <tr><td>8</td><td>1</td><td>Opto Threshold</td><td>Optical key detection threshold</td></tr>
-                <tr><td>9</td><td>1</td><td>Opto Hysteresis</td><td>Optical key detection hysteresis</td></tr>
-                <tr><td><b>10</b></td><td>1</td><td><b>Sensor Type</b></td><td>0 A59014, 1 A59013, 2 A59021, 3 A59022, 4 A59023, 5 A59002, 6 A59003, 7 A59025, 8 A59031</td></tr>
+                <tr><td>4</td><td>1</td><td>PPM o PERCENTO</td><td>0 ppm, 1 %, 2 auto ppm/% (soglia di commutazione 5000 ppm)</td></tr>
+                <tr><td>5</td><td>1</td><td>Output Frozen in calibration</td><td>0 disabilitato, 1 30 s, 2 60 s, 3 2 min, 4 5 min</td></tr>
+                <tr><td>6</td><td>1</td><td>Menu Language</td><td>0 inglese, 1 italiano, 2 francese, 3 tedesco, 4 spagnolo</td></tr>
+                <tr><td>7</td><td>1</td><td>Display Contrast</td><td>da 8 a 24, predefinito 15</td></tr>
+                <tr><td>8</td><td>1</td><td>Opto Threshold</td><td>Soglia di rilevamento dei tasti ottici</td></tr>
+                <tr><td>9</td><td>1</td><td>Opto Hysteresis</td><td>Isteresi di rilevamento dei tasti ottici</td></tr>
+                <tr><td><b>10</b></td><td>1</td><td><b>Tipo Sensore</b></td><td>0 A59014, 1 A59013, 2 A59021, 3 A59022, 4 A59023, 5 A59002, 6 A59003, 7 A59025, 8 A59031</td></tr>
                 <tr><td><b>11</b></td><td>1</td><td><b>Output Range</b></td><td>Da 0 a 17 per i range predefiniti nell’ordine del menu, <b>18 Custom</b></td></tr>
                 <tr><td>12</td><td>1</td><td>Temp Unit</td><td>comprende 2 per K</td></tr>
                 <tr><td>13</td><td>1</td><td>Communication Mode</td><td>0 off, 1 Slave, 2 Master</td></tr>
-                <tr><td>14</td><td>1</td><td>Output Error</td><td>1 none, 2 5%, 3 10%, 4 15%, 5 NAMUR NE43</td></tr>
+                <tr><td>14</td><td>1</td><td>Output Error</td><td>1 nessuno, 2 5%, 3 10%, 4 15%, 5 NAMUR NE43</td></tr>
                 <tr><td>15</td><td>1</td><td>Output Error Delay</td><td>[&times;10 ms]</td></tr>
                 <tr><td>16</td><td>1</td><td>Analog IIR Coefficient</td><td>Smorzamento. Più alto, più filtrato.</td></tr>
-                <tr><td>17</td><td>1</td><td>Battery Operated</td><td>0 disabled, 1 enabled</td></tr>
-                <tr><td>18</td><td>1</td><td>Auto Shut Off Time</td><td>[minutes], battery mode</td></tr>
-                <tr><td>19</td><td>1</td><td>Output Autorange</td><td>0 disabled, 1 enabled. Thresholds rising 19000 µA, falling 5000 µA</td></tr>
-                <tr><td>20</td><td>1</td><td>Calibration Status</td><td>LSb zero uncal, LSb+1 span uncal</td></tr>
+                <tr><td>17</td><td>1</td><td>Battery Operated</td><td>0 disabilitato, 1 abilitato</td></tr>
+                <tr><td>18</td><td>1</td><td>Auto Shut Off Time</td><td>[minuti], modo a batteria</td></tr>
+                <tr><td>19</td><td>1</td><td>Output Autorange</td><td>0 disabilitato, 1 abilitato. Soglie in salita 19000 µA, in discesa 5000 µA</td></tr>
+                <tr><td>20</td><td>1</td><td>Calibration Status</td><td>LSb zero non calibrato, LSb+1 span non calibrato</td></tr>
                 <tr><td>21</td><td>2</td><td>User Autorange Mask</td><td>Riservato. Accesso con ADEV Configurator.</td></tr>
                 <tr><td>23</td><td>1</td><td>Cell Holder NTC type</td><td>0 per 10 kΩ, 1 per 16 kΩ a 25 °C</td></tr>
                 <tr><td><b>73</b></td><td>2</td><td><b>Custom Out Range Begin</b></td><td>Float. Il valore al quale l’uscita è 4 mA.</td></tr>
                 <tr><td><b>75</b></td><td>2</td><td><b>Custom Out Range End</b></td><td>Float. Il valore al quale l’uscita è 20 mA.</td></tr>
-                <tr><td>81</td><td>2</td><td>Calibration Zero</td><td>Reserved</td></tr>
-                <tr><td>83</td><td>2</td><td>Calibration Span</td><td>Reserved</td></tr>
-                <tr><td><b>250</b></td><td>1</td><td><b>Output Routing</b></td><td>0 manual output, 1 automatic output</td></tr>
+                <tr><td>81</td><td>2</td><td>Calibration Zero</td><td>Riservato</td></tr>
+                <tr><td>83</td><td>2</td><td>Calibration Span</td><td>Riservato</td></tr>
+                <tr><td><b>250</b></td><td>1</td><td><b>Output Routing</b></td><td>0 uscita manuale, 1 uscita automatica</td></tr>
                 <tr><td><b>251</b></td><td>1</td><td><b>Manual Output Value</b></td><td>[µA]. Si aggiorna senza resettare lo strumento.</td></tr>
               </tbody>
             </table>
@@ -220,7 +220,7 @@
         </section>
 
         <section id="exceptions">
-          <h2>Exceptions</h2>
+          <h2>Eccezioni</h2>
           <p>Lo strumento risponde con un’eccezione quando gli viene chiesto un codice funzione che non supporta, un indirizzo che non esiste, o dati illegali come più di 16 registri in una sola richiesta.</p>
           <p>Un’eccezione non provoca blocchi né comportamenti anomali, né sull’OxyTrend né su altre unità della rete. Dice semplicemente al master che la richiesta era malformata.</p>
           <p class="fine">Esempio. La richiesta <code>02 04 00 28 00 20 71 E9</code> chiede all’unità 2 trentadue registri di ingresso consecutivi a partire dal registro 40. Trentadue supera il limite di 16, quindi la risposta è <code>02 84 03 F3 01</code>: funzione <code>0x04</code> con il bit alto impostato, eccezione di tipo <code>03</code>, Illegal Data Value.</p>

@@ -67,17 +67,17 @@
           <h2>Le tre impostazioni</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Setting</th><th>Output behaviour</th></tr></thead>
+              <thead><tr><th>Impostazione</th><th>Comportamento dell’uscita</th></tr></thead>
               <tbody>
-                <tr><td><b>Normal Mode</b> <span style="color:#6b7280">factory</span></td><td>L’uscita è proporzionale al range e segue dinamicamente l’ossigeno misurato.</td></tr>
-                <tr><td>Force 4 mA</td><td>L’uscita viene tenuta a 4 mA fissi, indipendentemente dalla lettura reale di ossigeno.</td></tr>
-                <tr><td>Force 20 mA</td><td>L’uscita viene tenuta a 20 mA fissi, indipendentemente dalla lettura reale di ossigeno.</td></tr>
+                <tr><td><b>Modo Normale</b> <span style="color:#6b7280">di fabbrica</span></td><td>L’uscita è proporzionale al range e segue dinamicamente l’ossigeno misurato.</td></tr>
+                <tr><td>Forza 4 mA</td><td>L’uscita viene tenuta a 4 mA fissi, indipendentemente dalla lettura reale di ossigeno.</td></tr>
+                <tr><td>Forza 20 mA</td><td>L’uscita viene tenuta a 20 mA fissi, indipendentemente dalla lettura reale di ossigeno.</td></tr>
               </tbody>
             </table>
           </div>
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
-            <li>Apri <b>Service</b>, poi <b>Force Output</b>.</li>
+            <li>Apri <b>Service</b>, poi <b>Forza Uscita</b>.</li>
             <li>Scegli con <kbd>SU</kbd> e <kbd>GIÙ</kbd>, conferma con <kbd>DESTRO</kbd>. L’asterisco <code>*</code> indica l’impostazione in vigore.</li>
           </ol>
         </section>
@@ -87,11 +87,11 @@
           <p>Dimostra che l’uscita analogica funziona, e separa un guasto dello strumento da tutto quello che gli sta a valle. Forza 4 mA, poi forza 20 mA, e leggi cosa mostra il sistema di controllo in ciascun caso.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Tu forzi</th><th>Il sistema di controllo mostra</th><th>Conclusion</th></tr></thead>
+              <thead><tr><th>Tu forzi</th><th>Il sistema di controllo mostra</th><th>Conclusione</th></tr></thead>
               <tbody>
                 <tr><td>4 mA poi 20 mA</td><td>4 mA poi 20 mA</td><td>L’uscita e l’anello sono sani. La discordanza sta nella scalatura, oppure nel range su cui è impostato lo strumento.</td></tr>
                 <tr><td>4 mA poi 20 mA</td><td>nessuna variazione, o niente</td><td>L’anello, il cablaggio o la scheda di ingresso. Misura la corrente ai morsetti con un tester.</td></tr>
-                <tr><td>20 mA</td><td>a value well below 20 mA</td><td>Resistenza dell’anello troppo alta per la tensione di alimentazione. Verificala con la formula qui sotto.</td></tr>
+                <tr><td>20 mA</td><td>un valore ben sotto i 20 mA</td><td>Resistenza dell’anello troppo alta per la tensione di alimentazione. Verificala con la formula qui sotto.</td></tr>
               </tbody>
             </table>
           </div>

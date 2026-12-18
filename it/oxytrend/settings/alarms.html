@@ -54,7 +54,7 @@
       <main>
         <section id="watch">
           <h2>Guarda prima il video</h2>
-          <p class="lede">Setting alarm 2 to trip at 200 ppm.</p>
+          <p class="lede">Impostare l’allarme 2 perché intervenga a 200 ppm.</p>
           <figure class="clip">
             <img src="../../../assets/media/it-oxytrend-settings-alarms.gif"
                  alt="Animazione di un allarme OxyTrend configurato come allarme HIGH con soglia a 200 ppm."
@@ -69,7 +69,7 @@
           <div class="grid c2">
             <div class="card">
               <div class="n">THRESHOLD ALARMS</div>
-              <h3>Real alarms</h3>
+              <h3>Allarmi veri</h3>
               <p>Impostati su un parametro misurato. Funzionano come indicazioni a display e, con una scheda I/O esterna, come uscite a relè.</p>
             </div>
             <div class="card">
@@ -86,7 +86,7 @@
         </section>
 
         <section id="setting">
-          <h2>Setting an alarm</h2>
+          <h2>Impostare un allarme</h2>
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
             <li>Apri <b>Impostazioni</b>, poi <b>Allarmi</b>. Gli otto allarmi occupano due schermate.</li>
@@ -98,21 +98,21 @@
         </section>
 
         <section id="types">
-          <h2>Alarm types</h2>
+          <h2>Tipi di allarme</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Type</th><th>Condition</th><th>Notes</th></tr></thead>
+              <thead><tr><th>Tipo</th><th>Condizione</th><th>Nota</th></tr></thead>
               <tbody>
-                <tr><td><b>HIGH</b></td><td>High oxygen concentration</td><td>Mostra <b>H</b> sul display, oltre a pilotare un relè.</td></tr>
-                <tr><td><b>LOW</b></td><td>Low oxygen concentration</td><td>Mostra <b>L</b> sul display, oltre a pilotare un relè.</td></tr>
-                <tr><td>PwrS&gt;</td><td>Supply voltage high</td><td>La tensione è leggibile in Diagnostica.</td></tr>
-                <tr><td>PwrS&lt;</td><td>Supply voltage low</td><td>La tensione è leggibile in Diagnostica.</td></tr>
-                <tr><td>Temp &gt;</td><td>Temperature high</td><td>La temperatura è sulla pagina di misura e in Diagnostica.</td></tr>
-                <tr><td>Temp &lt;</td><td>Temperature low</td><td></td></tr>
+                <tr><td><b>HIGH</b></td><td>Alta concentrazione di ossigeno</td><td>Mostra <b>H</b> sul display, oltre a pilotare un relè.</td></tr>
+                <tr><td><b>LOW</b></td><td>Bassa concentrazione di ossigeno</td><td>Mostra <b>L</b> sul display, oltre a pilotare un relè.</td></tr>
+                <tr><td>PwrS&gt;</td><td>Tensione di alimentazione alta</td><td>La tensione è leggibile in Diagnostica.</td></tr>
+                <tr><td>PwrS&lt;</td><td>Tensione di alimentazione bassa</td><td>La tensione è leggibile in Diagnostica.</td></tr>
+                <tr><td>Temp &gt;</td><td>Temperatura alta</td><td>La temperatura è sulla pagina di misura e in Diagnostica.</td></tr>
+                <tr><td>Temp &lt;</td><td>Temperatura bassa</td><td></td></tr>
                 <tr><td>On CAL</td><td>Lo strumento sta calibrando</td><td>Un contatto che dice al sistema di supervisione che è in corso una calibrazione.</td></tr>
-                <tr><td>StsERR</td><td>Status error</td><td>Cumulativo. Interviene su uno qualsiasi, o su più d’uno, degli eventi qui sopra.</td></tr>
-                <tr><td>Range contact</td><td>Identifica il range selezionato</td><td>Si può assegnare a uno o più range.</td></tr>
-                <tr><td>Disabled</td><td>Non assegnato</td><td>Nella lista allarmi risulta sempre OFF.</td></tr>
+                <tr><td>StsERR</td><td>Errore di stato</td><td>Cumulativo. Interviene su uno qualsiasi, o su più d’uno, degli eventi qui sopra.</td></tr>
+                <tr><td>Contatto di range</td><td>Identifica il range selezionato</td><td>Si può assegnare a uno o più range.</td></tr>
+                <tr><td>Disabilitato</td><td>Non assegnato</td><td>Nella lista allarmi risulta sempre OFF.</td></tr>
               </tbody>
             </table>
           </div>
@@ -122,12 +122,12 @@
           <h2>I quattro parametri</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Parameter</th><th>Meaning</th></tr></thead>
+              <thead><tr><th>Parametro</th><th>Significato</th></tr></thead>
               <tbody>
-                <tr><td>Threshold</td><td>Il valore di intervento. Impostabile solo per PwrS&gt;, PwrS&lt;, Temp&gt;, Temp&lt;, HIGH e LOW. L’unità segue <a href="../display/range.html">Visualizzazione Range O2</a>; non si imposta qui.</td></tr>
-                <tr><td>Hysteresis</td><td>Espressa come percentuale della soglia che hai inserito.</td></tr>
-                <tr><td>Attack</td><td>Ritardo di eccitazione del relè. Default 0, in unità da 100 ms.</td></tr>
-                <tr><td>Release</td><td>Ritardo di diseccitazione del relè. Default 10, in unità da 100 ms, quindi un secondo.</td></tr>
+                <tr><td>Soglia</td><td>Il valore di intervento. Impostabile solo per PwrS&gt;, PwrS&lt;, Temp&gt;, Temp&lt;, HIGH e LOW. L’unità segue <a href="../display/range.html">Visualizzazione Range O2</a>; non si imposta qui.</td></tr>
+                <tr><td>Isteresi</td><td>Espressa come percentuale della soglia che hai inserito.</td></tr>
+                <tr><td>Attacco</td><td>Ritardo di eccitazione del relè. Default 0, in unità da 100 ms.</td></tr>
+                <tr><td>Rilascio</td><td>Ritardo di diseccitazione del relè. Default 10, in unità da 100 ms, quindi un secondo.</td></tr>
               </tbody>
             </table>
           </div>
@@ -138,7 +138,7 @@
           <p class="lede">Compaiono in alto a destra nella pagina di misura. Vale la pena saperli a memoria, perché di solito è la prima cosa che un cliente fotografa.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+              <thead><tr><th>Simbolo</th><th>Significato</th></tr></thead>
               <tbody>
                 <tr><td><b>P</b></td><td>Tensione di alimentazione fuori dal campo ottimale, sotto 16 V o sopra 30 V.</td></tr>
                 <tr><td><b>T</b></td><td>Temperatura fuori dal campo di funzionamento ottimale.</td></tr>
@@ -147,7 +147,7 @@
                 <tr><td><b>S</b></td><td>Una <a href="../calibration/span.html">calibrazione di span</a> è fallita.</td></tr>
                 <tr><td><b>RS</b></td><td>Un problema nella comunicazione seriale RS485.</td></tr>
                 <tr><td><b>R</b></td><td>La lettura di ossigeno è fuori dal range selezionato. Vedi <a href="../ma-output/output-error.html">Errore Uscita mA</a>.</td></tr>
-                <tr><td>warning triangle</td><td>Errore di stato. Si accende insieme a uno o più dei precedenti.</td></tr>
+                <tr><td>triangolo di avviso</td><td>Errore di stato. Si accende insieme a uno o più dei precedenti.</td></tr>
               </tbody>
             </table>
           </div>

@@ -77,11 +77,11 @@
           <h2>Le tre morsettiere</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Block</th><th>Purpose</th><th>Terminals</th></tr></thead>
+              <thead><tr><th>Morsettiera</th><th>Funzione</th><th>Morsetti</th></tr></thead>
               <tbody>
                 <tr><td><code>J71 PWR</code></td><td>Alimentazione e uscita analogica</td><td><code>+</code> &nbsp; <code>&minus;</code> &nbsp; <code>W&minus;</code></td></tr>
-                <tr><td><code>J70 COM</code></td><td>RS485 ModBus serial output</td><td><code>Sh</code> &nbsp; <code>D&minus;</code> &nbsp; <code>D+</code></td></tr>
-                <tr><td><code>J108</code></td><td>Collegamento al porta-cella</td><td>factory wired</td></tr>
+                <tr><td><code>J70 COM</code></td><td>Uscita seriale RS485 ModBus</td><td><code>Sh</code> &nbsp; <code>D&minus;</code> &nbsp; <code>D+</code></td></tr>
+                <tr><td><code>J108</code></td><td>Collegamento al porta-cella</td><td>cablata in fabbrica</td></tr>
               </tbody>
             </table>
           </div>
@@ -92,10 +92,10 @@
           <h2>Tre modi di cablarlo</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Mode</th><th>Wires</th><th>Connections</th></tr></thead>
+              <thead><tr><th>Modalità</th><th>Fili</th><th>Collegamenti</th></tr></thead>
               <tbody>
-                <tr><td>4-20 mA current loop transmitter</td><td>2</td><td>Loop <code>+</code> to <code>+</code>, loop <code>&minus;</code> to <code>&minus;</code>. <code>W&minus;</code> unused.</td></tr>
-                <tr><td>RS485 serial output</td><td>4</td><td>Alimentazione su <code>+</code> e <code>&minus;</code>, <b>più un ponticello fra <code>&minus;</code> e <code>W&minus;</code></b>. Seriale <code>&minus;</code> su <code>D&minus;</code>, seriale <code>+</code> su <code>D+</code>.</td></tr>
+                <tr><td>Trasmettitore su anello di corrente 4-20 mA</td><td>2</td><td>Anello <code>+</code> su <code>+</code>, anello <code>&minus;</code> su <code>&minus;</code>. <code>W&minus;</code> non usato.</td></tr>
+                <tr><td>Uscita seriale RS485</td><td>4</td><td>Alimentazione su <code>+</code> e <code>&minus;</code>, <b>più un ponticello fra <code>&minus;</code> e <code>W&minus;</code></b>. Seriale <code>&minus;</code> su <code>D&minus;</code>, seriale <code>+</code> su <code>D+</code>.</td></tr>
                 <tr><td>4-20 mA e RS485 insieme</td><td>5</td><td><code>+</code>, <code>&minus;</code> e <code>W&minus;</code> tutti cablati, <b>nessun ponticello</b>. Seriale <code>&minus;</code> su <code>D&minus;</code>, seriale <code>+</code> su <code>D+</code>.</td></tr>
               </tbody>
             </table>
@@ -114,7 +114,7 @@
           <p><code>RL max = [(VDC &minus; 16.5) / 23] &times; 1000</code></p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Supply</th><th>Maximum loop resistance</th></tr></thead>
+              <thead><tr><th>Alimentazione</th><th>Resistenza massima dell’anello</th></tr></thead>
               <tbody>
                 <tr><td>20 V</td><td>circa 152 Ω</td></tr>
                 <tr><td>24 V</td><td>circa 325 Ω</td></tr>
@@ -138,7 +138,7 @@
         </section>
 
         <section id="cables">
-          <h2>Choosing cable</h2>
+          <h2>Scegliere il cavo</h2>
           <ul>
             <li><b>Solo uscita analogica:</b> nessun requisito particolare. Normale cavo bipolare, preferibilmente schermato e intrecciato.</li>
             <li><b>Analogica e seriale portate nello stesso punto, un solo cavo:</b> è importante un multipolare schermato a <b>coppie intrecciate</b>, per non generare disturbi.</li>

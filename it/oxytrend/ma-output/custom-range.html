@@ -46,7 +46,7 @@
 
     <div class="inner">
       <div class="hero">
-        <div class="eyebrow">4-20 mA output</div>
+        <div class="eyebrow">Uscita 4-20 mA</div>
         <h1>Range Personalizzato</h1>
         <p>Quando nessuno dei diciotto range predefiniti corrisponde a quello che si aspetta il sistema di controllo, qui definisci inizio e fondo scala a tuo piacere.</p>
       </div>
@@ -76,12 +76,12 @@
           </ol>
           <div class="lcdrow">
             <div class="lcd">
-              <div class="bar">Custom Range</div>
+              <div class="bar">Range Personaliz.</div>
               <div class="rows">
-                <div class="r"><span class="cur"></span><span class="lb">Range BEGIN</span><span class="vl">0.00</span></div>
-                <div class="r sel"><span class="cur"></span><span class="lb">Range END</span><span class="vl">5.00</span></div>
+                <div class="r"><span class="cur"></span><span class="lb">Range INIZIO</span><span class="vl">0.00</span></div>
+                <div class="r sel"><span class="cur"></span><span class="lb">Range FINE</span><span class="vl">5.00</span></div>
                 <div class="r"><span class="cur"></span><span class="lb">&nbsp;</span><span class="vl"></span></div>
-                <div class="r"><span class="cur"></span><span class="lb">Meas. unit</span><span class="vl">ppm</span></div>
+                <div class="r"><span class="cur"></span><span class="lb">Unità misura</span><span class="vl">ppm</span></div>
               </div>
             </div>
           </div>
@@ -94,7 +94,7 @@
         </section>
 
         <section id="activate">
-          <h2>Activating it</h2>
+          <h2>Come si attiva</h2>
           <div class="note crit">
             <div class="tag">Il passaggio che quasi tutti saltano</div>
             <h3>Definire il range non lo seleziona</h3>
@@ -109,7 +109,7 @@
           <p class="path">ppm = (mA &minus; 4) &times; FS / 16</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Custom range</th><th>Multiplier</th><th>At 12 mA</th></tr></thead>
+              <thead><tr><th>Range personalizzato</th><th>Moltiplicatore</th><th>At 12 mA</th></tr></thead>
               <tbody>
                 <tr><td>0-3 ppm</td><td>(mA &minus; 4) &times; 0.1875</td><td>1.5 ppm</td></tr>
                 <tr><td>0-5 ppm</td><td>(mA &minus; 4) &times; 0.3125</td><td>2.5 ppm</td></tr>
@@ -123,7 +123,7 @@
         <section id="cell">
           <h2>Verifica che la cella ce la faccia</h2>
           <div class="note crit">
-            <div class="tag">Hardware limit</div>
+            <div class="tag">Limite hardware</div>
             <h3>Un range stretto si imposta via software ma lo deve garantire la cella</h3>
             <p>Le celle <code>A59014</code> e <code>A59013</code> sono specificate a partire da un range minimo di <b>0-10 ppm</b>. Inserire 5,00 come Range END su una di quelle viene accettato dal menu, ma la misura sottostante non lo regge.</p>
             <p>Fondi scala di pochi ppm richiedono <code>A59002</code> o <code>A59003</code>, specificate a partire da 0-1 ppm. Controlla cosa è montato, e che <a href="../service/sensor-type.html">Service &rarr; Tipo Sensore</a> corrisponda.</p>
@@ -134,11 +134,11 @@
           <h2>Via ModBus</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Register</th><th>Type</th><th>Meaning</th></tr></thead>
+              <thead><tr><th>Registro</th><th>Tipo</th><th>Significato</th></tr></thead>
               <tbody>
-                <tr><td>HR 73</td><td>Float, 2 words</td><td>Custom range begin</td></tr>
-                <tr><td>HR 75</td><td>Float, 2 words</td><td>Custom range end</td></tr>
-                <tr><td>HR 11</td><td>Integer</td><td>Output range selector. Write <b>18</b> to select Custom.</td></tr>
+                <tr><td>HR 73</td><td>Float, 2 word</td><td>Inizio del range personalizzato</td></tr>
+                <tr><td>HR 75</td><td>Float, 2 word</td><td>Fine del range personalizzato</td></tr>
+                <tr><td>HR 11</td><td>Intero</td><td>Selettore del range di uscita. Scrivi <b>18</b> per selezionare Custom.</td></tr>
               </tbody>
             </table>
           </div>

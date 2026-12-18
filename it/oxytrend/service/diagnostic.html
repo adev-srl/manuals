@@ -67,40 +67,40 @@
           <h2>Cosa significa ogni riga</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Entry</th><th>Meaning</th><th>Come si presenta se è a posto</th></tr></thead>
+              <thead><tr><th>Voce</th><th>Significato</th><th>Come si presenta se è a posto</th></tr></thead>
               <tbody>
-                <tr><td><b>O2 µA</b></td><td>Corrente grezza in uscita dalla cella, senza alcuna normalizzazione.</td><td>Celle ppm da 285 a 590 µA; celle percento da 28 a 74 µA. Sotto la banda significa cella esaurita o avvelenata.</td></tr>
+                <tr><td><b>O2 µA</b></td><td>Corrente grezza in uscita dalla cella, senza alcuna normalizzazione.</td><td>Celle ppm da 285 a 590 µA. Le celle percento hanno ciascuna la propria banda, elencata nella pagina <a href="../cells.html">celle di misura</a>. Sotto la propria banda significa cella esaurita o avvelenata.</td></tr>
                 <tr><td><b>Out µA</b></td><td>La corrente realmente presente nell’anello, in microampere.</td><td>Da 4000 a 20000. Confrontala con quello che riporta il sistema di controllo.</td></tr>
                 <tr><td>Out ppm</td><td>La lettura di ossigeno. Lo stesso numero della pagina di misura.</td><td></td></tr>
                 <tr><td>Temp</td><td>La temperatura. Lo stesso numero della pagina di misura.</td><td>Confrontala con un termometro indipendente se sospetti la compensazione.</td></tr>
                 <tr><td><b>Temp res. ohm</b></td><td>Resistenza del termistore di compensazione nel porta-cella.</td><td>Circa 10 kΩ a 25 °C per il tipo 10k, 16 kΩ per il tipo 16k. Una lettura aperta o in corto condanna il termistore o il suo collegamento.</td></tr>
-                <tr><td>Gain</td><td>Gain factor.</td><td></td></tr>
+                <tr><td>Gain</td><td>Fattore di guadagno.</td><td></td></tr>
                 <tr><td><b>O2 Sensor</b></td><td>Il tipo di cella che lo strumento <b>crede</b> sia montata.</td><td>Deve corrispondere alla cella effettivamente installata. Vedi <a href="sensor-type.html">Tipo Sensore</a>.</td></tr>
-                <tr><td><b>Supply Voltage</b></td><td>Supply voltage currently applied.</td><td>Da 16,5 a 30 VDC. Fuori da lì si accende l’allarme <b>P</b>.</td></tr>
-                <tr><td>ModBUS Link</td><td>L’impostazione ModBus corrente.</td><td>Off, Slave or Master. See <a href="../settings/modbus.html">ModBUS</a>.</td></tr>
+                <tr><td><b>Supply Voltage</b></td><td>Tensione di alimentazione applicata in questo momento.</td><td>Da 16,5 a 30 VDC. Fuori da lì si accende l’allarme <b>P</b>.</td></tr>
+                <tr><td>ModBUS Link</td><td>L’impostazione ModBus corrente.</td><td>Off, Slave o Master. Vedi <a href="../settings/modbus.html">ModBUS</a>.</td></tr>
                 <tr><td><b>CALIB State</b></td><td>Se le ultime calibrazioni di zero e di span sono riuscite.</td><td></td></tr>
               </tbody>
             </table>
           </div>
           <div class="note info">
             <div class="tag">Leggi gli asterischi</div>
-            <h3>An asterisk beside a value marks an abnormal condition</h3>
+            <h3>Un asterisco accanto a un valore segnala una condizione anomala</h3>
             <p>Qui lo strumento segnala da solo i propri valori fuori norma. Quando un cliente manda una fotografia, cercali per primi.</p>
           </div>
         </section>
 
         <section id="using">
-          <h2>Using it to separate causes</h2>
+          <h2>Usarlo per separare le cause</h2>
           <p class="lede">Tre letture di questa pagina separano la maggior parte delle segnalazioni in problemi diversi.</p>
           <div class="grid c3">
             <div class="card">
               <div class="n">01</div>
-              <h3>Reading looks wrong</h3>
+              <h3>La lettura sembra sbagliata</h3>
               <p>Confronta <b>O2 µA</b> con la banda del tipo di cella. Dentro banda allontana il sospetto dalla cella; sotto banda lo punta sulla cella.</p>
             </div>
             <div class="card">
               <div class="n">02</div>
-              <h3>Control system disagrees</h3>
+              <h3>Il sistema di controllo non concorda</h3>
               <p>Confronta <b>Out µA</b> con la corrente riportata dal sistema di controllo. Se coincidono il problema si sposta nella loro scalatura; se non coincidono nell’anello.</p>
             </div>
             <div class="card">

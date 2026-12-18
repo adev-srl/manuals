@@ -69,12 +69,12 @@
           </ol>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Input</th><th>Example assignment</th></tr></thead>
+              <thead><tr><th>Input</th><th>Esempio di assegnazione</th></tr></thead>
               <tbody>
-                <tr><td>Digital input #1</td><td>R02, 0-20 ppm</td></tr>
-                <tr><td>Digital input #2</td><td>R06, 0-500 ppm</td></tr>
-                <tr><td>Digital input #3</td><td>R07, 0-1000 ppm</td></tr>
-                <tr><td>Digital input #4</td><td>disabled</td></tr>
+                <tr><td>Ingresso digitale #1</td><td>R02, 0-20 ppm</td></tr>
+                <tr><td>Ingresso digitale #2</td><td>R06, 0-500 ppm</td></tr>
+                <tr><td>Ingresso digitale #3</td><td>R07, 0-1000 ppm</td></tr>
+                <tr><td>Ingresso digitale #4</td><td>disabilitato</td></tr>
               </tbody>
             </table>
           </div>
@@ -82,7 +82,7 @@
         </section>
 
         <section id="driving">
-          <h2>Driving them</h2>
+          <h2>Come si pilotano</h2>
           <p>Una volta configurati, applica <b>da 5 a 30 VDC</b> all’ingresso che vuoi e l’uscita analogica viene scalata sul range di misura corrispondente.</p>
           <p>Quale ingresso è attivo viene mostrato con una sequenza tipo <code>0001</code>, dove l’<code>1</code> indica l’ingresso attivo. Nell’esempio qui sopra corrisponde all’ingresso #1, quindi al range R02.</p>
           <p>Con <b>nessuna tensione su alcun ingresso</b>, il range è quello impostato a mano, oppure il default di fabbrica.</p>
@@ -93,12 +93,12 @@
           <div class="grid c3">
             <div class="card">
               <div class="n">01</div>
-              <h3>AutoRange wins by ignoring them</h3>
+              <h3>AutoRange vince ignorandoli</h3>
               <p>Se lo strumento è impostato su <b>AutoRange</b>, gli ingressi digitali <b>non</b> cambiano il range, nemmeno con tensione applicata. Non viene segnalato niente; gli ingressi semplicemente non hanno effetto.</p>
             </div>
             <div class="card">
               <div class="n">02</div>
-              <h3>Remote beats local</h3>
+              <h3>Il remoto batte il locale</h3>
               <p>Un cambio di range comandato da un ingresso digitale <b>prevale</b> sull’impostazione fatta a mano sul display. Chi è davanti allo strumento può selezionare un range e vederselo scavalcare.</p>
             </div>
             <div class="card">

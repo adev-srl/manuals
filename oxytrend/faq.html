@@ -228,7 +228,7 @@
             <div class="ans">
               <p>The acceptance window is cell-specific and enforced automatically, so a failure means the cell output is outside what that cell type should give. The previous calibration is kept, and the <b>S</b> alarm appears with a warning triangle.</p>
               <ol>
-                <li>Check <code>O2 µA</code> under Diagnostic against the band: 285 to 590 µA for a ppm cell, 28 to 74 µA for a percent cell. Below it, the cell is exhausted or poisoned.</li>
+                <li>Check <code>O2 µA</code> under Diagnostic against the band for the cell actually fitted, listed on the <a href="cells.html">sensor cells</a> page. A ppm cell should deliver 285 to 590 µA; the percent cells differ from one another, 38 to 74 µA for an A59021 but 28 to 52 µA for an A59025. Below its own band, the cell is exhausted or poisoned.</li>
                 <li>Check <a href="service/sensor-type.html">Sensor Type</a> matches the cell actually fitted. A wrong type here is a common cause of calibration failure, because the families differ by an order of magnitude in output.</li>
                 <li>Check the calibration gas is what the certificate says, and that it has reached the cell. Allow for the purge time.</li>
                 <li>Check for a leak between the bottle and the cell.</li>

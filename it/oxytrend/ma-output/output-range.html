@@ -46,7 +46,7 @@
 
     <div class="inner">
       <div class="hero">
-        <div class="eyebrow">4-20 mA output</div>
+        <div class="eyebrow">Uscita 4-20 mA</div>
         <h1>Range Uscita mA</h1>
         <p>È l’impostazione che decide cosa significano 4 mA e 20 mA. Diciotto range predefiniti, più un range personalizzato che definisci tu e una modalità automatica.</p>
       </div>
@@ -66,7 +66,7 @@
         </section>
 
         <section id="select">
-          <h2>Selecting a range</h2>
+          <h2>Selezionare un range</h2>
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd> in questo ordine. A ogni tasto corretto compare un segno di spunta, e al terzo si apre il menu principale.</li>
             <li>Scorri fino a <b>Uscita mA</b> e premi <kbd>DESTRO</kbd>.</li>
@@ -76,7 +76,7 @@
           </ol>
           <div class="lcdrow">
             <div class="lcd">
-              <div class="bar">mA Output Range &nbsp; 3/4</div>
+              <div class="bar">Range Uscita mA &nbsp; 3/4</div>
               <div class="rows">
                 <div class="r"><span class="cur"></span><span class="lb">0-2%</span><span class="vl">R11</span></div>
                 <div class="r"><span class="cur">&gt;</span><span class="lb">0-5%</span><span class="vl">R12</span></div>
@@ -98,7 +98,7 @@
           <p class="lede">Cinque righe per schermata, quattro schermate. Personalizzato è la quarta riga dell’ultima schermata.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Screen</th><th>Rows</th></tr></thead>
+              <thead><tr><th>Schermata</th><th>Righe</th></tr></thead>
               <tbody>
                 <tr><td>1/4</td><td>0-10 <b>R01</b> &middot; 0-20 <b>R02</b> &middot; 0-50 <b>R03</b> &middot; 0-100 <b>R04</b> &middot; 0-200 ppm <b>R05</b></td></tr>
                 <tr><td>2/4</td><td>0-500 <b>R06</b> &middot; 0-1000 <b>R07</b> &middot; 0-2000 <b>R08</b> &middot; 0-5000 ppm <b>R09</b> &middot; 0-1% <b>R10</b></td></tr>
@@ -142,7 +142,7 @@
           </div>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Mode</th><th>Meaning</th></tr></thead>
+              <thead><tr><th>Modalità</th><th>Significato</th></tr></thead>
               <tbody>
                 <tr><td>AutoRange (full)</td><td>Attivo su tutti i range presenti nel menu.</td></tr>
                 <tr><td>AutoRange (user)</td><td>Attivo solo su un insieme limitato di range, scelti e configurati al momento dell’ordine dello strumento. Quali siano è indicato sul certificato fornito con lo strumento.</td></tr>
@@ -187,11 +187,11 @@
           <h2>Via ModBus</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Register</th><th>Type</th><th>Value</th></tr></thead>
+              <thead><tr><th>Registro</th><th>Tipo</th><th>Valore</th></tr></thead>
               <tbody>
-                <tr><td>HR 11</td><td>Integer</td><td>Output range selector. <b>18</b> selects Custom.</td></tr>
-                <tr><td>HR 73</td><td>Float, 2 words</td><td>Custom range begin</td></tr>
-                <tr><td>HR 75</td><td>Float, 2 words</td><td>Custom range end</td></tr>
+                <tr><td>HR 11</td><td>Intero</td><td>Selettore del range di uscita. <b>18</b> seleziona Custom.</td></tr>
+                <tr><td>HR 73</td><td>Float, 2 word</td><td>Inizio del range personalizzato</td></tr>
+                <tr><td>HR 75</td><td>Float, 2 word</td><td>Fine del range personalizzato</td></tr>
               </tbody>
             </table>
           </div>

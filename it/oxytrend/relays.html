@@ -59,9 +59,9 @@
             <table>
               <thead><tr><th>Codice</th><th>Che cos’è</th></tr></thead>
               <tbody>
-                <tr><td><b>A50045</b></td><td>DIN-rail I/O module</td></tr>
-                <tr><td><b>A44114</b></td><td>External I/O board, IP65, safe area</td></tr>
-                <tr><td><b>A44116</b></td><td>Ex-Proof I/O board, Zone 1 / 21</td></tr>
+                <tr><td><b>A50045</b></td><td>Modulo I/O da barra DIN</td></tr>
+                <tr><td><b>A44114</b></td><td>Scheda I/O esterna, IP65, area sicura</td></tr>
+                <tr><td><b>A44116</b></td><td>Scheda I/O Ex-Proof, Zona 1 / 21</td></tr>
               </tbody>
             </table>
           </div>
@@ -73,7 +73,7 @@
           <p>Ciascuno degli otto relè è uno degli otto allarmi, configurati in <a href="settings/alarms.html">Impostazioni &rarr; Allarmi</a>.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Type</th><th>Il contatto dice al sistema di supervisione che</th></tr></thead>
+              <thead><tr><th>Tipo</th><th>Il contatto dice al sistema di supervisione che</th></tr></thead>
               <tbody>
                 <tr><td><b>HIGH</b></td><td>l’ossigeno è salito sopra la soglia che hai impostato</td></tr>
                 <tr><td><b>LOW</b></td><td>l’ossigeno è sceso sotto la soglia che hai impostato</td></tr>
@@ -81,8 +81,8 @@
                 <tr><td>Temp &gt; / Temp &lt;</td><td>la temperatura è sopra o sotto la sua soglia</td></tr>
                 <tr><td><b>On CAL</b></td><td>è in corso una calibrazione</td></tr>
                 <tr><td><b>StsERR</b></td><td>errore cumulativo: si è verificato uno o più degli eventi precedenti</td></tr>
-                <tr><td><b>Range contact</b></td><td>quale range di misura è attualmente selezionato. Si può assegnare a uno o più range.</td></tr>
-                <tr><td>Disabled</td><td>niente. L’allarme risulta sempre OFF.</td></tr>
+                <tr><td><b>Contatto di range</b></td><td>quale range di misura è attualmente selezionato. Si può assegnare a uno o più range.</td></tr>
+                <tr><td>Disabilitato</td><td>niente. L’allarme risulta sempre OFF.</td></tr>
               </tbody>
             </table>
           </div>
@@ -92,12 +92,12 @@
           <h2>Tempi e isteresi</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Parameter</th><th>Meaning</th><th>Default</th></tr></thead>
+              <thead><tr><th>Parametro</th><th>Significato</th><th>Predefinito</th></tr></thead>
               <tbody>
-                <tr><td>Threshold</td><td>Valore di intervento. Solo per PwrS&gt;, PwrS&lt;, Temp&gt;, Temp&lt;, HIGH, LOW. L’unità segue <a href="display/range.html">Visualizzazione Range O2</a>.</td><td>&mdash;</td></tr>
-                <tr><td>Hysteresis</td><td>In percentuale della soglia inserita. Evita che un relè sfarfalli su una lettura ferma sul punto di intervento.</td><td>5%</td></tr>
-                <tr><td>Attack</td><td>Ritardo di eccitazione del relè, in unità da 100 ms. Impostalo per lasciar passare escursioni brevi su cui non vuoi intervenire.</td><td>0</td></tr>
-                <tr><td>Release</td><td>Ritardo di diseccitazione del relè, in unità da 100 ms.</td><td>10, so 1 s</td></tr>
+                <tr><td>Soglia</td><td>Valore di intervento. Solo per PwrS&gt;, PwrS&lt;, Temp&gt;, Temp&lt;, HIGH, LOW. L’unità segue <a href="display/range.html">Visualizzazione Range O2</a>.</td><td>&mdash;</td></tr>
+                <tr><td>Isteresi</td><td>In percentuale della soglia inserita. Evita che un relè sfarfalli su una lettura ferma sul punto di intervento.</td><td>5%</td></tr>
+                <tr><td>Attacco</td><td>Ritardo di eccitazione del relè, in unità da 100 ms. Impostalo per lasciar passare escursioni brevi su cui non vuoi intervenire.</td><td>0</td></tr>
+                <tr><td>Rilascio</td><td>Ritardo di diseccitazione del relè, in unità da 100 ms.</td><td>10, so 1 s</td></tr>
               </tbody>
             </table>
           </div>

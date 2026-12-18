@@ -68,7 +68,7 @@
           <div class="note crit">
             <div class="tag">Dal manuale</div>
             <h3>Montare una cella di tipo diverso senza cambiare questa impostazione provoca errori di calibrazione</h3>
-            <p>Celle diverse danno correnti di uscita <b>molto</b> diverse. Una cella ppm lavora fra 285 e 590 µA; una cella percento fra 28 e 74 µA, all’incirca un decimo. Lo strumento interpreta la corrente in base al tipo dichiarato qui.</p>
+            <p>Celle diverse danno correnti di uscita <b>molto</b> diverse. Una cella ppm lavora fra 285 e 590 µA; una cella percento all’incirca un decimo, fra 28 e 74 µA a seconda di quale sia. Lo strumento interpreta la corrente in base al tipo dichiarato qui.</p>
             <p>Se viene installata una cella di tipo diverso da quella in uso, è <b>estremamente importante</b> selezionare il nuovo tipo in questo menu.</p>
           </div>
           <p>Sostituire una cella esaurita con <b>una dello stesso tipo</b>, che è il caso normale quando il processo non è cambiato, non richiede alcuna modifica qui.</p>
@@ -78,7 +78,7 @@
           <h2>Come si imposta</h2>
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
-            <li>Apri <b>Service</b>, poi <b>Sensor Type</b>.</li>
+            <li>Apri <b>Service</b>, poi <b>Tipo Sensore</b>.</li>
             <li>Scegli con <kbd>SU</kbd> e <kbd>GIÙ</kbd>, conferma con <kbd>DESTRO</kbd>. L’asterisco <code>*</code> indica il tipo in vigore.</li>
             <li><kbd>SINISTRO</kbd> leaves it alone.</li>
           </ol>
@@ -89,17 +89,17 @@
           <h2>I nove tipi</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Code</th><th>Family</th><th>Application</th><th>ModBus value</th></tr></thead>
+              <thead><tr><th>Codice</th><th>Famiglia</th><th>Applicazione</th><th>Valore ModBus</th></tr></thead>
               <tbody>
-                <tr><td>A59014</td><td>Trace ppm</td><td>Range minimo 0-10 ppm, la maggior parte delle applicazioni industriali</td><td>0</td></tr>
-                <tr><td>A59013</td><td>Trace ppm</td><td>Minimum range 0-10 ppm, acid streams (CO<sub>2</sub> &gt; 0.1%)</td><td>1</td></tr>
-                <tr><td>A59021</td><td>Percent</td><td>General O<sub>2</sub>, detection limit 1000 ppm, long life</td><td>2</td></tr>
-                <tr><td>A59022</td><td>Percent</td><td>General O<sub>2</sub>, acid streams</td><td>3</td></tr>
-                <tr><td>A59023</td><td>Hybrid</td><td>Dalle tracce a 40 ppm e fino al 25%, tollera l’esposizione periodica all’aria</td><td>4</td></tr>
-                <tr><td>A59002</td><td>Trace ppm</td><td>Ultra low trace, minimum range 0-1 ppm</td><td>5</td></tr>
-                <tr><td>A59003</td><td>Trace ppm</td><td>Ultra low trace, minimum range 0-1 ppm, acid streams</td><td>6</td></tr>
-                <tr><td>A59025</td><td>Purity</td><td>High O<sub>2</sub> measurements, 21.0% to 100%</td><td>7</td></tr>
-                <tr><td>A59031</td><td>Trace ppm</td><td>Range minimo 0-1 ppm, gas naturale con H<sub>2</sub>S fino a 500 ppm</td><td>8</td></tr>
+                <tr><td>A59014</td><td>Tracce ppm</td><td>Range minimo 0-10 ppm, la maggior parte delle applicazioni industriali</td><td>0</td></tr>
+                <tr><td>A59013</td><td>Tracce ppm</td><td>Range minimo 0-10 ppm, flussi acidi (CO<sub>2</sub> &gt; 0,1%)</td><td>1</td></tr>
+                <tr><td>A59021</td><td>Percento</td><td>Misure generiche di O<sub>2</sub>, limite di rilevabilità 1000 ppm, lunga durata</td><td>2</td></tr>
+                <tr><td>A59022</td><td>Percento</td><td>Misure generiche di O<sub>2</sub>, flussi acidi</td><td>3</td></tr>
+                <tr><td>A59023</td><td>Ibrida</td><td>Dalle tracce a 40 ppm e fino al 25%, tollera l’esposizione periodica all’aria</td><td>4</td></tr>
+                <tr><td>A59002</td><td>Tracce ppm</td><td>Tracce ultra basse, range minimo 0-1 ppm</td><td>5</td></tr>
+                <tr><td>A59003</td><td>Tracce ppm</td><td>Tracce ultra basse, range minimo 0-1 ppm, flussi acidi</td><td>6</td></tr>
+                <tr><td>A59025</td><td>Purezza</td><td>Misure di O<sub>2</sub> elevate, dal 21,0% al 100%</td><td>7</td></tr>
+                <tr><td>A59031</td><td>Tracce ppm</td><td>Range minimo 0-1 ppm, gas naturale con H<sub>2</sub>S fino a 500 ppm</td><td>8</td></tr>
               </tbody>
             </table>
           </div>
@@ -116,7 +116,7 @@
             <li>Imposta un range che la nuova cella possa davvero garantire, in <a href="../ma-output/output-range.html">Range Uscita mA</a>, e azzera il contatore in <a href="../calibration/life.html">Vita Sensore</a>.</li>
           </ol>
           <div class="note info">
-            <div class="tag">Worth checking</div>
+            <div class="tag">Vale la pena controllare</div>
             <h3>Un range sotto il minimo della cella non funzionerà mai come si deve</h3>
             <p>A59014 e A59013 hanno un range minimo di specifica di <b>0-10 ppm</b>. Chiedere a una delle due un fondo scala 0-3 o 0-5 ppm sta sotto quello per cui la cella è specificata; quell’applicazione richiede una A59002 o A59003, il cui minimo è 0-1 ppm.</p>
           </div>

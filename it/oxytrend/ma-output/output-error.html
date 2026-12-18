@@ -46,7 +46,7 @@
 
     <div class="inner">
       <div class="hero">
-        <div class="eyebrow">4-20 mA output</div>
+        <div class="eyebrow">Uscita 4-20 mA</div>
         <h1>Errore Uscita mA</h1>
         <p>Cosa fa la corrente di uscita quando la misura esce dal range selezionato. Lo scopo di questa impostazione è rendere impossibile scambiare una condizione anomala per una lettura normale.</p>
       </div>
@@ -84,7 +84,7 @@
         <section id="setting">
           <h2>L’impostazione di fabbrica</h2>
           <div class="note info">
-            <div class="tag">Default</div>
+            <div class="tag">Predefinito</div>
             <h3>NAMUR NE43</h3>
             <p>Sotto i 4 mA l’uscita viene tenuta a <b>3,6 mA</b> fissi. Sopra i 20 mA viene tenuta a <b>21 mA</b> fissi. Entrambi i valori stanno fuori dalla banda di misura 4-20 mA, ed è esattamente l’idea.</p>
           </div>
@@ -97,13 +97,13 @@
           <p class="lede">Le opzioni percentuali spostano l’uscita di quella percentuale rispetto all’estremo, in modo simmetrico. NAMUR NE43 non è simmetrica.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Option</th><th>Below range</th><th>Above range</th><th>ModBus value</th></tr></thead>
+              <thead><tr><th>Opzione</th><th>Sotto range</th><th>Sopra range</th><th>Valore ModBus</th></tr></thead>
               <tbody>
-                <tr><td>None</td><td>resta a 4 mA</td><td>resta a 20 mA</td><td>1</td></tr>
+                <tr><td>Nessuna</td><td>resta a 4 mA</td><td>resta a 20 mA</td><td>1</td></tr>
                 <tr><td>5%</td><td>3.8 mA</td><td>21 mA</td><td>2</td></tr>
                 <tr><td>10%</td><td>3.6 mA</td><td>22 mA</td><td>3</td></tr>
                 <tr><td>15%</td><td>3.4 mA</td><td>23 mA</td><td>4</td></tr>
-                <tr><td><b>NAMUR NE43</b> <span style="color:#6b7280">factory</span></td><td><b>3.6 mA</b></td><td><b>21 mA</b></td><td>5</td></tr>
+                <tr><td><b>NAMUR NE43</b> <span style="color:#6b7280">di fabbrica</span></td><td><b>3.6 mA</b></td><td><b>21 mA</b></td><td>5</td></tr>
               </tbody>
             </table>
           </div>
@@ -112,10 +112,10 @@
         </section>
 
         <section id="how">
-          <h2>Changing it</h2>
+          <h2>Come si cambia</h2>
           <ol class="steps">
             <li>Dalla pagina di misura premi <kbd>GIÙ</kbd>, <kbd>SINISTRO</kbd>, <kbd>DESTRO</kbd>.</li>
-            <li>Apri <b>Uscita mA</b>, poi <b>mA Output Error</b>.</li>
+            <li>Apri <b>Uscita mA</b>, poi <b>Errore Uscita mA</b>.</li>
             <li>Usa <kbd>SU</kbd> e <kbd>GIÙ</kbd> per scegliere l’opzione, poi <kbd>DESTRO</kbd> per confermare. L’asterisco <code>*</code> indica l’opzione in vigore.</li>
             <li><kbd>SINISTRO</kbd> esce senza cambiare niente.</li>
           </ol>
@@ -124,7 +124,7 @@
         <section id="alarm">
           <h2>Cosa vedi sullo strumento</h2>
           <div class="note crit">
-            <div class="tag">Alarm R</div>
+            <div class="tag">Allarme R</div>
             <h3>Sulla pagina di misura compaiono una R e un triangolo di avviso</h3>
             <p>Ogni volta che la misura è fuori dal range selezionato, l’allarme <b>R</b> compare nell’area messaggi della pagina di misura insieme all’icona triangolare di avviso.</p>
             <p>Resta lì finché la lettura non rientra nel range, oppure finché il range non viene cambiato con uno che la contiene. Non va tacitato, e non si spegne da solo finché la condizione persiste.</p>

@@ -95,14 +95,19 @@
           <p class="lede">The single most useful number for judging whether a cell is healthy.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Family</th><th>Current out of the cell</th></tr></thead>
+              <thead><tr><th>Cell</th><th>Current out of the cell</th></tr></thead>
               <tbody>
-                <tr><td>ppm cells</td><td><b>285 to 590 µA</b></td></tr>
-                <tr><td>percent cells</td><td><b>28 to 74 µA</b></td></tr>
+                <tr><td>A59014, A59013</td><td><b>285 to 590 µA</b></td></tr>
+                <tr><td>A59002, A59003</td><td><b>285 to 590 µA</b></td></tr>
+                <tr><td>A59023 hybrid</td><td><b>285 to 590 µA</b></td></tr>
+                <tr><td>A59021</td><td><b>38 to 74 µA</b></td></tr>
+                <tr><td>A59022</td><td><b>34 to 63 µA</b></td></tr>
+                <tr><td>A59025</td><td><b>28 to 52 µA</b></td></tr>
+                <tr><td>A59031</td><td>not published</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Read it as <code>O2 µA</code> on the <a href="service/diagnostic.html">Diagnostic</a> page. Below the band means an exhausted or poisoned cell. The order of magnitude between the two families is also why <a href="service/sensor-type.html">Sensor Type</a> must be set correctly after a change of family.</p>
+          <p>Read it as <code>O2 µA</code> on the <a href="service/diagnostic.html">Diagnostic</a> page. Below the band means an exhausted or poisoned cell. <b>Check against the row for the cell actually fitted, not against the widest band:</b> an A59021 reading 30 µA is inside the range of the percent family taken together, and well below its own floor of 38 µA. The order of magnitude between the ppm and percent families is also why <a href="service/sensor-type.html">Sensor Type</a> must be set correctly after a change of family.</p>
         </section>
 
         <section id="life">

@@ -56,17 +56,17 @@
           <h2>Le nove celle</h2>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Family</th><th>Code</th><th>Application</th><th>Expected life</th><th>Temp. rating</th><th>T90</th></tr></thead>
+              <thead><tr><th>Famiglia</th><th>Codice</th><th>Applicazione</th><th>Vita attesa</th><th>Campo di temperatura</th><th>T90</th></tr></thead>
               <tbody>
-                <tr><td>Trace (ppm)</td><td><b>A59014</b></td><td>Range minimo 0-10 ppm, la maggior parte delle applicazioni industriali</td><td>24 months</td><td>0 to 50 °C</td><td>13 s</td></tr>
-                <tr><td>Trace (ppm)</td><td><b>A59013</b></td><td>Minimum range 0-10 ppm, acid streams (CO<sub>2</sub> &gt; 0.1%)</td><td>24 months</td><td>&minus;20 to 50 °C</td><td>13 s</td></tr>
-                <tr><td>Trace (ppm)</td><td><b>A59002</b></td><td>Ultra low trace, minimum range <b>0-1 ppm</b></td><td>24 months</td><td>0 to 50 °C</td><td>7 s</td></tr>
-                <tr><td>Trace (ppm)</td><td><b>A59003</b></td><td>Ultra low trace, minimum range <b>0-1 ppm</b>, acid streams</td><td>24 months</td><td>&minus;20 to 50 °C</td><td>7 s</td></tr>
-                <tr><td>Percent</td><td><b>A59021</b></td><td>General O<sub>2</sub>, detection limit 1000 ppm, long life</td><td>60 months</td><td>0 to 50 °C</td><td>13 s</td></tr>
-                <tr><td>Percent</td><td><b>A59022</b></td><td>General O<sub>2</sub>, acid streams</td><td>24 months</td><td>&minus;20 to 50 °C</td><td>13 s</td></tr>
-                <tr><td>Hybrid</td><td><b>A59023</b></td><td>Dalle tracce a 40 ppm e fino al 25%, tollera senza danni l’esposizione periodica all’aria</td><td>12 to 15 months</td><td>0 to 50 °C</td><td>13 s</td></tr>
-                <tr><td>Purity</td><td><b>A59025</b></td><td>High O<sub>2</sub> measurements, 21.0% to 100%</td><td>120 months</td><td>0 to 50 °C</td><td>13 s</td></tr>
-                <tr><td>Trace (ppm)</td><td><b>A59031</b></td><td>Range minimo 0-1 ppm, gas naturale con H<sub>2</sub>S fino a 500 ppm</td><td>15 months</td><td>0 to 50 °C</td><td>13 s</td></tr>
+                <tr><td>Tracce (ppm)</td><td><b>A59014</b></td><td>Range minimo 0-10 ppm, la maggior parte delle applicazioni industriali</td><td>24 mesi</td><td>0 to 50 °C</td><td>13 s</td></tr>
+                <tr><td>Tracce (ppm)</td><td><b>A59013</b></td><td>Range minimo 0-10 ppm, flussi acidi (CO<sub>2</sub> &gt; 0,1%)</td><td>24 mesi</td><td>&minus;20 to 50 °C</td><td>13 s</td></tr>
+                <tr><td>Tracce (ppm)</td><td><b>A59002</b></td><td>Tracce ultra basse, range minimo <b>0-1 ppm</b></td><td>24 mesi</td><td>0 to 50 °C</td><td>7 s</td></tr>
+                <tr><td>Tracce (ppm)</td><td><b>A59003</b></td><td>Tracce ultra basse, range minimo <b>0-1 ppm</b>, flussi acidi</td><td>24 mesi</td><td>&minus;20 to 50 °C</td><td>7 s</td></tr>
+                <tr><td>Percento</td><td><b>A59021</b></td><td>Misure generiche di O<sub>2</sub>, limite di rilevabilità 1000 ppm, lunga durata</td><td>60 mesi</td><td>0 to 50 °C</td><td>13 s</td></tr>
+                <tr><td>Percento</td><td><b>A59022</b></td><td>Misure generiche di O<sub>2</sub>, flussi acidi</td><td>24 mesi</td><td>&minus;20 to 50 °C</td><td>13 s</td></tr>
+                <tr><td>Ibrida</td><td><b>A59023</b></td><td>Dalle tracce a 40 ppm e fino al 25%, tollera senza danni l’esposizione periodica all’aria</td><td>12/15 mesi</td><td>0 to 50 °C</td><td>13 s</td></tr>
+                <tr><td>Purezza</td><td><b>A59025</b></td><td>Misure di O<sub>2</sub> elevate, dal 21,0% al 100%</td><td>120 mesi</td><td>0 to 50 °C</td><td>13 s</td></tr>
+                <tr><td>Tracce (ppm)</td><td><b>A59031</b></td><td>Range minimo 0-1 ppm, gas naturale con H<sub>2</sub>S fino a 500 ppm</td><td>15 mesi</td><td>0 to 50 °C</td><td>13 s</td></tr>
               </tbody>
             </table>
           </div>
@@ -91,14 +91,19 @@
         </section>
 
         <section id="current">
-          <h2>Output current bands</h2>
+          <h2>Bande di corrente in uscita</h2>
           <p class="lede">Il numero più utile in assoluto per giudicare se una cella è sana.</p>
           <div class="wrap-x">
             <table>
-              <thead><tr><th>Famiglia</th><th>Corrente in uscita dalla cella</th></tr></thead>
+              <thead><tr><th>Cella</th><th>Corrente in uscita dalla cella</th></tr></thead>
               <tbody>
-                <tr><td>ppm cells</td><td><b>285 to 590 µA</b></td></tr>
-                <tr><td>percent cells</td><td><b>28 to 74 µA</b></td></tr>
+                <tr><td>A59014, A59013</td><td><b>285 ÷ 590 µA</b></td></tr>
+                <tr><td>A59002, A59003</td><td><b>285 ÷ 590 µA</b></td></tr>
+                <tr><td>A59023 ibrida</td><td><b>285 ÷ 590 µA</b></td></tr>
+                <tr><td>A59021</td><td><b>38 ÷ 74 µA</b></td></tr>
+                <tr><td>A59022</td><td><b>34 ÷ 63 µA</b></td></tr>
+                <tr><td>A59025</td><td><b>28 ÷ 52 µA</b></td></tr>
+                <tr><td>A59031</td><td>non pubblicata</td></tr>
               </tbody>
             </table>
           </div>
@@ -109,8 +114,8 @@
           <h2>Cosa accorcia la vita</h2>
           <p>La vita della cella è <b>inversamente proporzionale</b> a concentrazione di ossigeno, pressione e temperatura. I valori nominali qui sopra presuppongono le condizioni indicate nella nota; una cella che vede più ossigeno, più calda o a pressione più alta non li raggiunge.</p>
           <div class="note crit">
-            <div class="tag">Storage</div>
-            <h3>Temperature limits apply to storage as well as operation</h3>
+            <div class="tag">Stoccaggio</div>
+            <h3>I limiti di temperatura valgono per lo stoccaggio oltre che per il funzionamento</h3>
             <p>Sotto 0 °C per le celle standard, o sotto &minus;20 °C per quelle per flussi acidi, l’elettrolita può <b>cristallizzare</b>. Sopra 50 °C può <b>evaporare parzialmente</b>. In entrambi i casi si ha perdita di efficienza, vita più breve, o tutte e due.</p>
             <p>Nota che il manuale dà la vita attesa <b>in funzionamento</b>. Non indica una durata a magazzino, quindi un’affermazione su come si comporta una cella dopo un periodo a scaffale non è sostenibile col manuale alla mano e non andrebbe messa per iscritto senza verificare.</p>
           </div>
@@ -130,7 +135,7 @@
             <li>Azzera il contatore dei giorni in <a href="calibration/life.html">Vita Sensore</a>. Non si azzera da solo.</li>
             <li>Lava, aspetta il tempo di recupero, poi <a href="calibration/span.html">calibra</a>.</li>
           </ol>
-          <p>Cell holder spares: <b>A42237</b> safe area, <b>A42267</b> ATEX, <b>A42289</b> KF40. Sealing O-rings <b>A36113</b> NBR, <b>A36107</b> Viton, <b>A36106</b> EPDM.</p>
+          <p>Ricambi porta-cella: <b>A42237</b> area sicura, <b>A42267</b> ATEX, <b>A42289</b> KF40. O-ring di tenuta <b>A36113</b> NBR, <b>A36107</b> Viton, <b>A36106</b> EPDM.</p>
         </section>
         <div class="seq">
           <a href="relays.html"><div class="d">Precedente</div><div class="t">Uscite relè</div></a>
