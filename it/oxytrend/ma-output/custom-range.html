@@ -57,12 +57,12 @@
           <h2>Guarda prima il video</h2>
           <p class="lede">Un esempio svolto: un cliente ha bisogno di 0-5 ppm sull’uscita 4-20 mA.</p>
           <figure class="clip">
-            <img src="../../../assets/media/oxytrend-ma-custom-range.gif"
+            <img src="../../../assets/media/it-oxytrend-ma-custom-range.gif"
                  alt="Animazione con tutte le pressioni di tasto necessarie a definire un range personalizzato 0-5 ppm sull’OxyTrend e poi ad attivarlo."
                  width="640" height="560" loading="lazy">
             <figcaption><b>Impostare e attivare un range personalizzato 0-5 ppm.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sezioni 6.3, 6.7.1 e 6.7.3.</figcaption>
           </figure>
-          <p class="getclip"><a href="../../../assets/media/oxytrend-ma-custom-range.gif" download>Scarica questa animazione</a> da allegare a una mail.</p>
+          <p class="getclip"><a href="../../../assets/media/it-oxytrend-ma-custom-range.gif" download>Scarica questa animazione</a> da allegare a una mail.</p>
         </section>
 
         <section id="define">
@@ -88,7 +88,7 @@
           <p>Mentre un valore è in modifica viene evidenziata l’<b>etichetta</b>, non tutta la riga. È il segnale che i tasti adesso cambiano un numero invece di spostare un cursore.</p>
           <div class="note info">
             <div class="tag">Unità di misura</div>
-            <h4>L’unità di questa schermata non la imposti tu</h4>
+            <h3>L’unità di questa schermata non la imposti tu</h3>
             <p>Segue l’impostazione <a href="../display/range.html">Visualizzazione Range O2</a>. Con l’impostazione di fabbrica <b>Auto ppm/%</b>, inizio e fine sono espressi in ppm sotto 5000 ppm di O<sub>2</sub> e in percento sopra. Cambia quell’impostazione del display e i numeri che hai scritto qui cambiano unità insieme a lei.</p>
           </div>
         </section>
@@ -97,7 +97,7 @@
           <h2>Activating it</h2>
           <div class="note crit">
             <div class="tag">Il passaggio che quasi tutti saltano</div>
-            <h4>Definire il range non lo seleziona</h4>
+            <h3>Definire il range non lo seleziona</h3>
             <p>Dopo aver impostato BEGIN e END, l’uscita è ancora sul range su cui stava prima. Hai scritto una definizione; non l’hai scelta.</p>
             <p>Torna in <a href="output-range.html">Range Uscita mA</a>, sfoglia fino alla schermata <b>4/4</b>, porta il cursore su <b>Custom R19</b> e premi <kbd>DESTRO</kbd>. L’asterisco <code>*</code> ci si sposta sopra. Solo adesso il nuovo range è in uso, e la riga in basso della pagina di misura lo mostrerà.</p>
           </div>
@@ -124,7 +124,7 @@
           <h2>Verifica che la cella ce la faccia</h2>
           <div class="note crit">
             <div class="tag">Hardware limit</div>
-            <h4>Un range stretto si imposta via software ma lo deve garantire la cella</h4>
+            <h3>Un range stretto si imposta via software ma lo deve garantire la cella</h3>
             <p>Le celle <code>A59014</code> e <code>A59013</code> sono specificate a partire da un range minimo di <b>0-10 ppm</b>. Inserire 5,00 come Range END su una di quelle viene accettato dal menu, ma la misura sottostante non lo regge.</p>
             <p>Fondi scala di pochi ppm richiedono <code>A59002</code> o <code>A59003</code>, specificate a partire da 0-1 ppm. Controlla cosa è montato, e che <a href="../service/sensor-type.html">Service &rarr; Tipo Sensore</a> corrisponda.</p>
           </div>

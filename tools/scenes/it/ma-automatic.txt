@@ -1,0 +1,12 @@
+﻿TITLE=ADEV OxyTrend  -  Uscita Automatica
+
+measure | ticks=0 | val=4.120 | range=0-10ppm | pct=41 | msg=OUT LOCK | d=250 | cap=OUT LOCK sulla pagina di misura vuol dire che l'uscita non sta seguendo la lettura. Ecco come rimetterla a posto.
+measure | ticks=1 | val=4.120 | range=0-10ppm | pct=41 | msg=OUT LOCK | key=DOWN | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO.
+measure | ticks=2 | val=4.120 | range=0-10ppm | pct=41 | msg=OUT LOCK | key=LEFT | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO.
+measure | ticks=3 | val=4.120 | range=0-10ppm | pct=41 | msg=OUT LOCK | key=RIGHT | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | key=RIGHT | d=90 | cap=Apri Uscita mA. Manuale e Automatica si scelgono direttamente da questa pagina di menu.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=0 | star=3 | d=160 | cap=L'asterisco è su Uscita Manuale, ed è per questo che l'uscita è tenuta ferma.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=4 | key=DOWN | star=3 | d=120 | cap=Scendi su Uscita Automatica.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=4 | key=RIGHT | star=3 | d=80 | cap=DESTRO conferma.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=4 | star=4 | d=250 | cap=L'asterisco si sposta su Uscita Automatica. È l'impostazione di fabbrica è l'unica corretta per il funzionamento normale.
+measure | ticks=0 | val=4.120 | range=0-10ppm | pct=41 | d=280 | cap=OUT LOCK è sparito. L'uscita 4-20 mA è di nuovo proporzionale al range selezionato e segue la misura.

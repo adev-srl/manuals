@@ -1,0 +1,11 @@
+﻿TITLE=ADEV OxyTrend  -  Reg. Contrasto
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=1 | key=RIGHT | d=90 | cap=Apri Display, poi Regola Contrasto.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=0 | d=70 | cap=Apri Display, poi Regola Contrasto.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=3 | key=DOWN | d=70 | cap=Apri Display, poi Regola Contrasto.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=3 | key=RIGHT | d=70 | cap=Apri Display, poi Regola Contrasto.
+bigval | title=Reg. Contrasto | val=50 | unit=% | hint=Su/giu per regolare | sl=< Esci | sr=Imposta > | d=250 | cap=L'impostazione di fabbrica è circa il 50%, che va bene per quasi tutte le installazioni. Lo schermo risponde mentre ti muovi, quindi vedi il risultato prima di confermarlo.
+bigval | title=Reg. Contrasto | val=58 | unit=% | hint=Su/giu per regolare | sl=< Esci | sr=Imposta > | key=UP | d=70 | cap=Spostalo poco alla volta. Esagerare in un colpo solo è il modo abituale di ritrovarsi con uno schermo troppo illeggibile per correggerlo.
+bigval | title=Reg. Contrasto | val=66 | unit=% | hint=Su/giu per regolare | sl=< Esci | sr=Imposta > | key=UP | d=70 | cap=Spostalo poco alla volta. Esagerare in un colpo solo è il modo abituale di ritrovarsi con uno schermo troppo illeggibile per correggerlo.
+bigval | title=Reg. Contrasto | val=66 | unit=% | hint=Su/giu per regolare | sl=< Esci | sr=Imposta > | key=RIGHT | d=80 | cap=DESTRO conferma, SINISTRO lascia tutto com’è.
+bigval | title=Reg. Contrasto | val=25 | unit=% | hint=Su/giu per regolare | sl=< Esci | sr=Imposta > | key=DOWN | d=230 | cap=Verso il basso lo strumento si ferma al 25% della barra e non scende oltre, di proposito, perché lo schermo resti sempre leggibile. Verso l'alto arriva al 100%, dove però è quasi illeggibile.

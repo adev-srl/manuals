@@ -175,7 +175,7 @@
           <h2>Setting registers</h2>
           <div class="note crit">
             <div class="tag">Read before writing</div>
-            <h4>These registers can compromise the instrument as easily as configure it</h4>
+            <h3>These registers can compromise the instrument as easily as configure it</h3>
             <p>The manual is explicit: read/write registers let you exploit the versatility of the instrument and also impair its operation. A <a href="service/defaults.html">factory restore</a> always brings the settings back.</p>
           </div>
           <div class="wrap-x">
@@ -213,7 +213,7 @@
           </div>
           <div class="note info">
             <div class="tag">Two that get confused</div>
-            <h4>Register 251 is what you asked for; register 24 is what is happening</h4>
+            <h3>Register 251 is what you asked for; register 24 is what is happening</h3>
             <p>Holding register <b>251</b> holds the value set for the <a href="ma-output/manual-output.html">manual output</a>. Float input register <b>24</b> holds the current the instrument is <b>actually</b> generating, whether it is in automatic or manual mode. Reading 251 to check the loop tells you nothing.</p>
           </div>
           <p>Custom range values in registers 73 and 75 are only used for the conversion once <b>Custom</b> has been selected in register 11. Setting the values does not activate them.</p>

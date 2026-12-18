@@ -1,0 +1,10 @@
+﻿TITLE=ADEV OxyTrend  -  Carica Imp. Fabbrica
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=4 | key=RIGHT | d=90 | cap=Apri Service, poi Carica Impostazioni di Fabbrica.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=0 | d=70 | cap=Apri Service, poi Carica Impostazioni di Fabbrica.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=3 | key=DOWN | d=70 | cap=Apri Service, poi Carica Impostazioni di Fabbrica.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=3 | key=RIGHT | d=70 | cap=Apri Service, poi Carica Impostazioni di Fabbrica.
+msg | title=Carica Imp. Fabbrica | msg=CARICO IMPOST.;DI FABBRICA?;DESTRO = SÌ | d=300 | cap=Tutto quello che è stato configurato in campo torna come lo strumento ha lasciato la fabbrica: range, allarmi, smorzamento, lingua, indirizzo ModBus.
+msg | title=Carica Imp. Fabbrica | msg=CARICO IMPOST.;DI FABBRICA?;DESTRO = SÌ | key=RIGHT | d=80 | cap=DESTRO conferma. SINISTRO esce a questo punto e non cambia niente.
+msg | title=Carica Imp. Fabbrica | msg=CARICAMENTO;IMPOSTAZIONI... | d=220 | cap=Lo strumento si riavvia e torna con le impostazioni con cui era stato fornito.
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | d=280 | cap=Vale la pena farlo quando uno strumento è stato configurato da più persone e nessuno sa con certezza com'e impostato. Annota prima quello che dovrai rimettere.

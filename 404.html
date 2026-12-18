@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — ADEV</title>
+<meta name="description" content="The address was not found on the ADEV instruction manuals. Every page is still reachable from the links on this page.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
@@ -14,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body data-root="" data-page="404">
+<body data-root="." data-lang="en" data-page="404">
 
 <header class="masthead">
   <div class="in">
@@ -73,8 +74,64 @@
 <script>
   /* Show people the address that failed, so a mistyped link is obvious. */
   (function () {
-    var el = document.getElementById('nf-url');
+    var el = document.getElementById("nf-url");
     if (el) el.textContent = location.pathname + location.search;
+
+    /* Cloudflare serves this one page for every address that is not found,
+       the Italian ones included, so an Italian visitor would otherwise be
+       answered in English. The path says which language was asked for. */
+    if (!/^\/it(\/|$)/.test(location.pathname)) return;
+
+    document.documentElement.lang = "it";
+    document.body.setAttribute("data-lang", "it");
+    document.title = "Pagina non trovata \u2014 ADEV";
+
+    var t = {
+      ".brand .sub":  "Manuali di istruzioni",
+      "h1":           "Questa pagina non c\u2019\u00e8",
+      ".nf-lede":     "L\u2019indirizzo potrebbe essere stato scritto male, oppure la pagina pu\u00f2 essere stata rinominata dopo che il link \u00e8 stato inviato. Non si \u00e8 perso niente: ogni pagina del manuale resta raggiungibile dai link qui sotto.",
+      ".nf-was":      "Hai chiesto ",
+      ".nf-go":       "Apri il manuale OxyTrend",
+      ".nf-alt":      "Manuali di istruzioni ADEV"
+    };
+    for (var sel in t) {
+      if (!t.hasOwnProperty(sel)) continue;
+      var n = document.querySelector(sel);
+      if (!n) continue;
+      if (sel === ".nf-was") { n.firstChild.nodeValue = t[sel]; continue }
+      n.textContent = t[sel];
+    }
+
+    var heads = document.querySelectorAll(".nf-cols h2");
+    if (heads[0]) heads[0].textContent = "Per menu";
+    if (heads[1]) heads[1].textContent = "Riferimento";
+
+    var names = {
+      "/oxytrend/menu-access":      "Accedere ai menu",
+      "/oxytrend/calibration/":     "Calibrazione",
+      "/oxytrend/display/":         "Display",
+      "/oxytrend/ma-output/":       "Uscita mA",
+      "/oxytrend/settings/":        "Impostazioni",
+      "/oxytrend/service/":         "Service",
+      "/oxytrend/wiring":           "Collegamenti elettrici",
+      "/oxytrend/diagrams":         "Schemi di collegamento",
+      "/oxytrend/gas-flow":         "Collegamenti gas e portata",
+      "/oxytrend/cells":            "Celle di misura",
+      "/oxytrend/modbus-registers": "Mappa registri ModBus",
+      "/oxytrend/faq":              "Domande frequenti"
+    };
+
+    /* Every link moves into the Italian tree, so the visitor lands on the
+       Italian page rather than being sent back to the English one. */
+    var a = document.querySelectorAll("a[href^=\"/\"]");
+    for (var i = 0; i < a.length; i++) {
+      var h = a[i].getAttribute("href");
+      if (names[h]) a[i].textContent = names[h];
+      a[i].setAttribute("href", h === "/" ? "/it/" : "/it" + h);
+    }
+
+    var f = document.querySelector(".foot span");
+    if (f) f.textContent = "ADEV srl \u2014 strumentazione per l\u2019analisi dei gas";
   })();
 </script>
 </body>

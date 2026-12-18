@@ -1,0 +1,19 @@
+﻿TITLE=ADEV OxyTrend  -  Selezionare il range di uscita mA
+
+measure | ticks=0 | val=2.187 | range=0-100ppm | pct=2 | d=170 | cap=La riga in basso mostra il range su cui è scalata l'uscita 4-20 mA. Qui 20 mA vogliono dire 100 ppm.
+measure | ticks=1 | val=2.187 | range=0-100ppm | pct=2 | key=DOWN | d=60 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+measure | ticks=2 | val=2.187 | range=0-100ppm | pct=2 | key=LEFT | d=60 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+measure | ticks=3 | val=2.187 | range=0-100ppm | pct=2 | key=RIGHT | d=60 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | d=90 | cap=Apri Uscita mA, poi Range Uscita mA.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | key=RIGHT | d=70 | cap=Apri Uscita mA, poi Range Uscita mA.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=0 | d=80 | cap=Apri Uscita mA, poi Range Uscita mA.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=0 | key=RIGHT | d=70 | cap=Apri Uscita mA, poi Range Uscita mA.
+list | title=Range Uscita mA | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=3 | arrows=down | d=190 | cap=Cinque righe per schermata, quattro schermate. L'asterisco segna il range in uso, oggi 0-100 ppm su R04.
+list | title=Range Uscita mA | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=3 | arrows=down | key=DOWN | d=55 | cap=SU e GIÙ spostano il cursore. Oltre l'ultima riga la lista passa alla schermata successiva.
+list | title=Range Uscita mA | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=1 | star=3 | arrows=down | key=DOWN | d=55 | cap=SU e GIÙ spostano il cursore. Oltre l'ultima riga la lista passa alla schermata successiva.
+list | title=Range Uscita mA | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=3 | arrows=down | key=UP | d=140 | cap=Per un processo che non supera mai qualche ppm, 0-10 ppm su R01 distribuisce sedici milliampere su tutto il campo di lavoro invece di una frazione di uno.
+list | title=Range Uscita mA | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=3 | arrows=down | key=RIGHT | d=80 | cap=Premi DESTRO. L'asterisco si sposta sul nuovo range, ed è questo che lo rende attivo.
+list | title=Range Uscita mA | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=0 | arrows=down | d=190 | cap=Premi DESTRO. L'asterisco si sposta sul nuovo range, ed è questo che lo rende attivo.
+list | title=Range Uscita mA | tr=1/4 | rows=0-10ppm:R01;0-20ppm:R02;0-50ppm:R03;0-100ppm:R04;0-200ppm:R05 | cur=0 | star=0 | arrows=down | key=LEFT | d=70 | cap=SINISTRO due volte riporta alla pagina di misura.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=0 | key=LEFT | d=70 | cap=SINISTRO due volte riporta alla pagina di misura.
+measure | ticks=0 | val=2.187 | range=0-10ppm | pct=22 | d=230 | cap=La riga in basso conferma la modifica. Ricordati di riscalare il PLC sugli stessi estremi, altrimenti ogni valore sull'HMI sarà sbagliato.

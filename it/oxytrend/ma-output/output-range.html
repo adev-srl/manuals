@@ -57,12 +57,12 @@
           <h2>Guarda prima il video</h2>
           <p class="lede">Aprire il menu, sfogliare l’elenco e spostare l’asterisco su un range diverso.</p>
           <figure class="clip">
-            <img src="../../../assets/media/oxytrend-ma-output-range.gif"
+            <img src="../../../assets/media/it-oxytrend-ma-output-range.gif"
                  alt="Animazione che mostra come selezionare un range di uscita 4-20 mA diverso sull’OxyTrend."
                  width="640" height="560" loading="lazy">
             <figcaption><b>Cambiare il range di uscita da 0-100 ppm a 0-10 ppm.</b> Display e menu riprodotti dal manuale utente mnOxyTrend rel. 2.4, sezioni 6.3 e 6.7.1.</figcaption>
           </figure>
-          <p class="getclip"><a href="../../../assets/media/oxytrend-ma-output-range.gif" download>Scarica questa animazione</a> da allegare a una mail.</p>
+          <p class="getclip"><a href="../../../assets/media/it-oxytrend-ma-output-range.gif" download>Scarica questa animazione</a> da allegare a una mail.</p>
         </section>
 
         <section id="select">
@@ -88,7 +88,7 @@
           </div>
           <div class="note info">
             <div class="tag">Da dove arriva</div>
-            <h4>Il range con cui il tuo strumento è arrivato sta sul suo certificato</h4>
+            <h3>Il range con cui il tuo strumento è arrivato sta sul suo certificato</h3>
             <p>Il range di default viene impostato in fabbrica sul valore indicato nell’ordine, ed è riportato sul certificato fornito con lo strumento. Puoi cambiarlo quando vuoi; il certificato resta la traccia di quanto concordato.</p>
           </div>
         </section>
@@ -137,7 +137,7 @@
           <p>Con AutoRange selezionato il trasmettitore riscala dinamicamente l’uscita 4-20 mA, scegliendo il range che giudica migliore per la lettura del momento. Il sistema di controllo riceve quindi una corrente il cui significato cambia nel tempo.</p>
           <div class="note crit">
             <div class="tag">Da usare con cautela</div>
-            <h4>AutoRange è sconsigliato senza una scheda I/O esterna</h4>
+            <h3>AutoRange è sconsigliato senza una scheda I/O esterna</h3>
             <p>Se al sistema di acquisizione non viene detto quale range è in uso, tramite i relè di una delle schede I/O esterne, una data corrente non è interpretabile. 12 mA potrebbero essere metà di 10 ppm oppure metà di 100%.</p>
           </div>
           <div class="wrap-x">
@@ -168,7 +168,7 @@
           </div>
           <div class="note info">
             <div class="tag">Fuori range</div>
-            <h4>Oltre gli estremi della scala</h4>
+            <h3>Oltre gli estremi della scala</h3>
             <p>Con l’impostazione di fabbrica <b>NAMUR NE43</b>, l’uscita viene portata a <b>21 mA</b> fissi sopra il fondo scala e a <b>3,6 mA</b> fissi sotto lo zero, e sulla pagina di misura compare l’allarme <b>R</b>. Vedi <a href="output-error.html">Errore Uscita mA</a>.</p>
           </div>
         </section>
@@ -177,7 +177,7 @@
           <h2>Prima di scegliere un range stretto</h2>
           <div class="note crit">
             <div class="tag">Controlla la cella</div>
-            <h4>Un fondo scala di pochi ppm richiede una cella ultra-bassa</h4>
+            <h3>Un fondo scala di pochi ppm richiede una cella ultra-bassa</h3>
             <p>Le celle <code>A59014</code> e <code>A59013</code> sono specificate a partire da un range minimo di <b>0-10 ppm</b>. Un fondo scala di 3 o 5 ppm sta sotto il loro minimo di specifica. Range così stretti richiedono <code>A59002</code> o <code>A59003</code>, specificate a partire da 0-1 ppm.</p>
             <p>Verifica il codice della cella montata, e che <a href="../service/sensor-type.html">Service &rarr; Tipo Sensore</a> sia impostato sullo stesso codice. La tabella completa è nella pagina <a href="../cells.html">Celle di misura</a>.</p>
           </div>

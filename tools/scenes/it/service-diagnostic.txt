@@ -1,0 +1,10 @@
+﻿TITLE=ADEV OxyTrend  -  Diagnostica
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=4 | key=RIGHT | d=90 | cap=Apri Service, poi Diagnostica.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=0 | key=RIGHT | d=80 | cap=Apri Service, poi Diagnostica.
+list | title=DIAGNOSTICA | tr=1/2 | rows=O2 uA:412.6;Usc. uA:9847;Usc. ppm:2.187;Temp C:21.4;Res.temp.ohm:10842 | cur=0 | arrows=down | d=300 | cap=Un quadro di controllo, non un'impostazione. Qui non si può cambiare niente.
+list | title=DIAGNOSTICA | tr=1/2 | rows=O2 uA:412.6;Usc. uA:9847;Usc. ppm:2.187;Temp C:21.4;Res.temp.ohm:10842 | cur=0 | arrows=down | d=250 | cap=O2 uA è la corrente grezza della cella, prima di qualsiasi correzione. Su una cella ppm deve stare fra 285 e 590 uA.
+list | title=DIAGNOSTICA | tr=1/2 | rows=O2 uA:412.6;Usc. uA:9847;Usc. ppm:2.187;Temp C:21.4;Res.temp.ohm:10842 | cur=2 | key=DOWN | arrows=both | d=250 | cap=Usc. uA è quello che l'anello sta davvero portando, in microampere. 9847 vuol dire 9,847 mA.
+list | title=DIAGNOSTICA | tr=1/2 | rows=O2 uA:412.6;Usc. uA:9847;Usc. ppm:2.187;Temp C:21.4;Res.temp.ohm:10842 | cur=4 | key=DOWN | arrows=down | d=70 | cap=Scorri alla seconda schermata.
+list | title=DIAGNOSTICA | tr=2/2 | rows=Guadagno:1.004;Sensore O2:A59002;Tens. Alim.:23.8;Link ModBUS:Off;Stato CALIB:OK | cur=0 | arrows=up | d=300 | cap=La seconda schermata indica il tipo di cella che lo strumento crede montata, e la tensione di alimentazione ai suoi morsetti.
+list | title=DIAGNOSTICA | tr=2/2 | rows=Guadagno:1.004;Sensore O2:A59002;Tens. Alim.:23.8;Link ModBUS:Off;Stato CALIB:OK | cur=4 | key=DOWN | arrows=up | d=280 | cap=Stato CALIB dice se le ultime calibrazioni di zero e span sono riuscite. Fotografa queste due schermate prima di chiamare l'assistenza.

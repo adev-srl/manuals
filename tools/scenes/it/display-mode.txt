@@ -1,0 +1,10 @@
+﻿TITLE=ADEV OxyTrend  -  Modo Display
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=1 | key=RIGHT | d=90 | cap=Apri Display, poi Modo Display.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=0 | d=70 | cap=Apri Display, poi Modo Display.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=0 | key=RIGHT | d=70 | cap=Apri Display, poi Modo Display.
+list | title=Modo Display | rows=Vis. VALORE;Vis. TREND | cur=0 | star=0 | d=250 | cap=Due modi di leggere la stessa misura. L'impostazione di fabbrica è VALORE, la cifra grande.
+list | title=Modo Display | rows=Vis. VALORE;Vis. TREND | cur=1 | key=DOWN | star=0 | d=90 | cap=TREND traccia la lettura nel tempo. Sceglilo quando sta succedendo qualcosa che il numero non ti fa vedere.
+list | title=Modo Display | rows=Vis. VALORE;Vis. TREND | cur=1 | key=RIGHT | star=0 | d=80 | cap=DESTRO conferma. SINISTRO lascia tutto com’è.
+list | title=Modo Display | rows=Vis. VALORE;Vis. TREND | cur=1 | star=1 | d=220 | cap=L'asterisco si sposta. Non cambia niente oltre allo schermo: l'uscita 4-20 mA e i valori ModBus restano intatti.
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | d=260 | cap=L'asse verticale è il fondo scala selezionato in quel momento. Finito il periodo, il grafico riparte da sinistra e sovrascrive la traccia precedente.

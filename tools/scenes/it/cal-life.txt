@@ -1,0 +1,11 @@
+﻿TITLE=ADEV OxyTrend  -  Vita Sensore
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=0 | key=RIGHT | d=90 | cap=Apri Calibrazione, poi Vita Sensore.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=0 | d=70 | cap=Apri Calibrazione, poi Vita Sensore.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=2 | key=DOWN | d=70 | cap=Apri Calibrazione, poi Vita Sensore.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=2 | key=RIGHT | d=70 | cap=Apri Calibrazione, poi Vita Sensore.
+bigval | title=Vita Sensore | val=418 | unit=giorni | hint=Destro per azzerare | sl=< Esci | sr=Azzera > | d=280 | cap=Il numero di giorni da cui la cella è in servizio. Leggilo rispetto alla vita attesa di quel tipo di cella prima di decidere qualsiasi cosa.
+bigval | title=Vita Sensore | val=418 | unit=giorni | hint=Destro per azzerare | sl=< Esci | sr=Azzera > | key=RIGHT | d=80 | cap=DESTRO chiede l'azzeramento. Fallo solo quando una cella è stata davvero sostituita.
+msg | title=Vita Sensore | msg=CONFERMI;AZZERAMENTO?;DESTRO = SÌ | d=260 | cap=Lo strumento chiede una seconda volta, perché il contatore non si può riportare indietro una volta azzerato.
+msg | title=Vita Sensore | msg=CONFERMI;AZZERAMENTO?;DESTRO = SÌ | key=RIGHT | d=80 | cap=DESTRO di nuovo conferma. SINISTRO, in una qualsiasi delle due schermate, lascia stare il contatore.
+bigval | title=Vita Sensore | val=0 | unit=giorni | hint=Destro per azzerare | sl=< Esci | sr=Azzera > | d=280 | cap=Il contatore riparte da zero. Non si azzera da solo quando si cambia la cella, quindi questo passo tocca a te.

@@ -1,0 +1,11 @@
+﻿TITLE=ADEV OxyTrend  -  Smorzamento
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=3 | key=RIGHT | d=90 | cap=Apri Impostazioni, poi Smorzamento.
+list | title=IMPOSTAZIONI | rows=Allarmi;Lingua;Smorzamento;ModBUS | cur=0 | d=70 | cap=Apri Impostazioni, poi Smorzamento.
+list | title=IMPOSTAZIONI | rows=Allarmi;Lingua;Smorzamento;ModBUS | cur=2 | key=DOWN | d=70 | cap=Apri Impostazioni, poi Smorzamento.
+list | title=IMPOSTAZIONI | rows=Allarmi;Lingua;Smorzamento;ModBUS | cur=2 | key=RIGHT | d=70 | cap=Apri Impostazioni, poi Smorzamento.
+bigval | title=Smorzamento | val=30 | unit=coeff | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | d=280 | cap=L'impostazione di fabbrica è 30, che dà circa 9,74 secondi per raggiungere il 63% di un gradino. È un filtro IIR passa-basso sulla lettura.
+bigval | title=Smorzamento | val=20 | unit=coeff | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=DOWN | d=90 | cap=Più basso vuol dire più veloce e più rumoroso: 20 dà circa 6,38 s, 10 circa 3,98 s, 1 circa 2,15 s.
+bigval | title=Smorzamento | val=10 | unit=coeff | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=DOWN | d=90 | cap=Più basso vuol dire più veloce e più rumoroso: 20 dà circa 6,38 s, 10 circa 3,98 s, 1 circa 2,15 s.
+bigval | title=Smorzamento | val=10 | unit=coeff | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=RIGHT | d=80 | cap=DESTRO conferma, SINISTRO lascia tutto com’è.
+measure | ticks=0 | val=1.907 | range=0-10ppm | pct=19 | d=280 | cap=Il filtro agisce insieme sulla lettura visualizzata e sull'uscita. Alzalo se il sistema di controllo vede rumore, abbassalo se un'escursione vera arriva troppo tardi per poterci fare qualcosa.

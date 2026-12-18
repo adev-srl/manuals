@@ -1,0 +1,17 @@
+﻿TITLE=ADEV OxyTrend  -  Calibrazione Span
+
+measure | ticks=0 | val=1835.14 | range=0-5000ppm | pct=37 | d=170 | cap=Il gas di span sta fluendo e la lettura si è assestata. In questo esempio la bombola certificata è a 2000 ppm di O2 in azoto.
+measure | ticks=1 | val=1835.14 | range=0-5000ppm | pct=37 | key=DOWN | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO.
+measure | ticks=2 | val=1835.14 | range=0-5000ppm | pct=37 | key=LEFT | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO.
+measure | ticks=3 | val=1835.14 | range=0-5000ppm | pct=37 | key=RIGHT | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=0 | key=RIGHT | d=80 | cap=Apri Calibrazione.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=0 | d=90 | cap=Scendi su Calibrazione Span e premi DESTRO.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=1 | key=DOWN | d=70 | cap=Scendi su Calibrazione Span e premi DESTRO.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=1 | key=RIGHT | d=70 | cap=Scendi su Calibrazione Span e premi DESTRO.
+bigval | title=Calibrazione Span | val=1835.14 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | d=170 | cap=Quello che lo strumento legge adesso. Il lavoro consiste nel far coincidere questa cifra con la concentrazione certificata del gas.
+bigval | title=Calibrazione Span | val=1902.60 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=UP | d=45 | cap=Tieni premuto SU finché il display legge 2000.00 ppm, il valore sul certificato della bombola.
+bigval | title=Calibrazione Span | val=1968.35 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=UP | d=45 | cap=Tieni premuto SU finché il display legge 2000.00 ppm, il valore sul certificato della bombola.
+bigval | title=Calibrazione Span | val=2000.00 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=UP | d=150 | cap=Tieni premuto SU finché il display legge 2000.00 ppm, il valore sul certificato della bombola.
+bigval | title=Calibrazione Span | val=2000.00 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=RIGHT | d=70 | cap=DESTRO conferma. Se i tasti smettono di cambiare la cifra, hai raggiunto il limite che la cella accetta, e il problema è la cella, non l'impostazione.
+msg | title=Calibrazione Span | msg=CALIBRAZIONE;SALVATA | d=210 | cap=Fatto. In caso di fallimento viene mantenuta la calibrazione precedente e sulla pagina di misura compare l'allarme S con il triangolo di avviso.
+measure | ticks=0 | val=2000.00 | range=0-5000ppm | pct=40 | d=200 | cap=Tornati alla pagina di misura, la lettura ora coincide con il gas di span.

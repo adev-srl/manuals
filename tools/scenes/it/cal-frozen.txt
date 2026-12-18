@@ -1,0 +1,15 @@
+﻿TITLE=ADEV OxyTrend  -  Uscita Bloccata in CAL
+
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | d=170 | cap=Deciderlo prima della prima calibrazione su un'unità cablata in un impianto in marcia, non durante.
+measure | ticks=1 | val=1.842 | range=0-10ppm | pct=18 | key=DOWN | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO.
+measure | ticks=2 | val=1.842 | range=0-10ppm | pct=18 | key=LEFT | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO.
+measure | ticks=3 | val=1.842 | range=0-10ppm | pct=18 | key=RIGHT | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=0 | key=RIGHT | d=90 | cap=Apri Calibrazione, poi Uscita Bloccata in CAL.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=0 | d=70 | cap=Apri Calibrazione, poi Uscita Bloccata in CAL.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=3 | key=DOWN | d=70 | cap=Apri Calibrazione, poi Uscita Bloccata in CAL.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=3 | key=RIGHT | d=70 | cap=Apri Calibrazione, poi Uscita Bloccata in CAL.
+list | title=Uscita Bloc. in CAL | rows=no;30 s;60 s;2 min;5 min | cur=0 | star=0 | d=250 | cap=Cinque opzioni. L'asterisco segna quella in vigore. Di fabbrica è no: l'uscita resta viva durante la calibrazione.
+list | title=Uscita Bloc. in CAL | rows=no;30 s;60 s;2 min;5 min | cur=3 | key=DOWN | star=0 | d=90 | cap=Scegli un blocco abbastanza lungo da coprire tutta la procedura. Due minuti bastano per uno span di routine.
+list | title=Uscita Bloc. in CAL | rows=no;30 s;60 s;2 min;5 min | cur=3 | key=RIGHT | star=0 | d=80 | cap=DESTRO conferma. SINISTRO lascia stare l'impostazione.
+list | title=Uscita Bloc. in CAL | rows=no;30 s;60 s;2 min;5 min | cur=3 | star=3 | d=250 | cap=L'asterisco si sposta. D'ora in poi l'uscita tiene l'ultimo valore letto prima della calibrazione, per due minuti.
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | msg=OUT LOCK | d=280 | cap=Mentre il blocco è attivo la pagina di misura mostra OUT LOCK. Attenzione: per tutto quel tempo gli allarmi sono inattivi.

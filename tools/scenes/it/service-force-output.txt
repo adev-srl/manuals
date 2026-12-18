@@ -1,0 +1,13 @@
+﻿TITLE=ADEV OxyTrend  -  Forza Uscita
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=4 | key=RIGHT | d=90 | cap=Apri Service, poi Forza Uscita.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=0 | d=70 | cap=Apri Service, poi Forza Uscita.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=2 | key=DOWN | d=70 | cap=Apri Service, poi Forza Uscita.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=2 | key=RIGHT | d=70 | cap=Apri Service, poi Forza Uscita.
+list | title=Forza Uscita | rows=Modo Normale;Forza 4 mA;Forza 20 mA | cur=0 | star=0 | d=250 | cap=Tre modalità. Modo Normale è l'impostazione di fabbrica, in cui l'uscita segue la misura.
+list | title=Forza Uscita | rows=Modo Normale;Forza 4 mA;Forza 20 mA | cur=2 | key=DOWN | star=0 | d=130 | cap=Forza 20 mA inchioda l'uscita a 20 mA fissi qualunque sia la lettura di ossigeno.
+list | title=Forza Uscita | rows=Modo Normale;Forza 4 mA;Forza 20 mA | cur=2 | key=RIGHT | star=0 | d=80 | cap=DESTRO conferma.
+list | title=Forza Uscita | rows=Modo Normale;Forza 4 mA;Forza 20 mA | cur=2 | star=2 | d=230 | cap=Adesso leggi la corrente al sistema di controllo. Se non vede 20 mA, il guasto è nell'anello, non nella misura.
+measure | ticks=0 | val=1.842 | range=0-10ppm | pct=18 | msg=OUT LOCK | d=250 | cap=La pagina di misura mostra OUT LOCK per tutto il tempo in cui l'uscita è forzata. Leggilo come un promemoria, non come un guasto.
+list | title=Forza Uscita | rows=Modo Normale;Forza 4 mA;Forza 20 mA | cur=0 | key=UP | star=2 | d=130 | cap=Finita la prova, torna in Modo Normale. Lasciala forzata e il sistema di controllo sta leggendo un numero che nessuno sta misurando.
+list | title=Forza Uscita | rows=Modo Normale;Forza 4 mA;Forza 20 mA | cur=0 | star=0 | key=RIGHT | d=250 | cap=L'asterisco è di nuovo su Modo Normale e OUT LOCK sparisce dalla pagina di misura.

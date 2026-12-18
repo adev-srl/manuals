@@ -1,0 +1,17 @@
+﻿TITLE=ADEV OxyTrend  -  Uscita Manuale e Automatica
+
+measure | ticks=0 | val=2.187 | range=0-100ppm | pct=2 | d=170 | cap=Sintomo: il display legge correttamente ma il sistema di controllo mostra un valore che non lo segue. Si parte da qui.
+measure | ticks=1 | val=2.187 | range=0-100ppm | pct=2 | key=DOWN | d=60 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+measure | ticks=2 | val=2.187 | range=0-100ppm | pct=2 | key=LEFT | d=60 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+measure | ticks=3 | val=2.187 | range=0-100ppm | pct=2 | key=RIGHT | d=60 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | d=90 | cap=Apri Uscita mA.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | key=RIGHT | d=70 | cap=Apri Uscita mA.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=0 | star=3 | d=230 | cap=Guarda le ultime due righe. L'asterisco è su Uscita Manuale, quindi la corrente che esce dal trasmettitore è un valore fisso e ignora la misura.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=1 | star=3 | key=DOWN | d=50 | cap=Porta il cursore su Uscita Automatica.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=2 | star=3 | key=DOWN | d=50 | cap=Porta il cursore su Uscita Automatica.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=3 | star=3 | key=DOWN | d=50 | cap=Porta il cursore su Uscita Automatica.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=4 | star=3 | key=DOWN | d=120 | cap=Porta il cursore su Uscita Automatica.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=4 | star=3 | key=RIGHT | d=80 | cap=Premi DESTRO. L'asterisco si sposta su Uscita Automatica e la corrente ricomincia a seguire la misura.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=4 | star=4 | d=230 | cap=Premi DESTRO. L'asterisco si sposta su Uscita Automatica e la corrente ricomincia a seguire la misura.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=4 | star=4 | key=LEFT | d=70 | cap=È qui che l'asterisco deve restare per il funzionamento normale. Lascialo su Uscita Automatica.
+measure | ticks=0 | val=2.187 | range=0-100ppm | pct=2 | d=230 | cap=È qui che l'asterisco deve restare per il funzionamento normale. Lascialo su Uscita Automatica.

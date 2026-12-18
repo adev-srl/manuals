@@ -1,0 +1,24 @@
+﻿TITLE=ADEV OxyTrend  -  Allarmi
+
+measure | ticks=0 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | d=150 | cap=Impostare un allarme di alta concentrazione a 200 ppm.
+measure | ticks=1 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | key=DOWN | d=55 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+measure | ticks=2 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | key=LEFT | d=55 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+measure | ticks=3 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | key=RIGHT | d=55 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=3 | key=RIGHT | d=80 | cap=Apri Impostazioni, poi Allarmi.
+list | title=IMPOSTAZIONI | rows=Allarmi;Lingua;Smorzamento;ModBUS | cur=0 | key=RIGHT | d=80 | cap=Apri Impostazioni, poi Allarmi.
+list | title=ALLARMI | tr=1/2 | rows=Allarme 1:OFF;Allarme 2:OFF;Allarme 3:OFF;Allarme 4:OFF;Allarme 5:OFF | cur=0 | arrows=down | d=180 | cap=Otto allarmi su due schermate. OFF qui vuol dire che l'evento non si è verificato, oppure che l'allarme non è assegnato a niente.
+list | title=ALLARMI | tr=1/2 | rows=Allarme 1:OFF;Allarme 2:OFF;Allarme 3:OFF;Allarme 4:OFF;Allarme 5:OFF | cur=1 | key=DOWN | arrows=down | d=70 | cap=Scegli l'allarme 2 e premi DESTRO.
+list | title=ALLARMI | tr=1/2 | rows=Allarme 1:OFF;Allarme 2:OFF;Allarme 3:OFF;Allarme 4:OFF;Allarme 5:OFF | cur=1 | key=RIGHT | arrows=down | d=70 | cap=Scegli l'allarme 2 e premi DESTRO.
+list | title=ALLARME 2 | rows=Tipo:Disabilit.;Soglia:---;Isteresi:5%;Attacco:0;Rilascio:10 | cur=0 | d=140 | cap=Quattro parametri. Premi DESTRO su Tipo per cominciare a modificarlo.
+list | title=ALLARME 2 | rows=Tipo:Disabilit.;Soglia:---;Isteresi:5%;Attacco:0;Rilascio:10 | cur=0 | edit=0 | key=RIGHT | d=90 | cap=L'etichetta diventa blu. Adesso SU e GIÙ cambiano il valore.
+list | title=ALLARME 2 | rows=Tipo:StsERR;Soglia:---;Isteresi:5%;Attacco:0;Rilascio:10 | cur=0 | edit=0 | key=UP | d=55 | cap=L'etichetta diventa blu. Adesso SU e GIÙ cambiano il valore.
+list | title=ALLARME 2 | rows=Tipo:LOW;Soglia:---;Isteresi:5%;Attacco:0;Rilascio:10 | cur=0 | edit=0 | key=UP | d=55 | cap=L'etichetta diventa blu. Adesso SU e GIÙ cambiano il valore.
+list | title=ALLARME 2 | rows=Tipo:HIGH;Soglia:0.000ppm;Isteresi:5%;Attacco:0;Rilascio:10 | cur=0 | edit=0 | key=UP | d=120 | cap=HIGH e LOW sono gli unici due tipi che compaiono anche sul display.
+list | title=ALLARME 2 | rows=Tipo:HIGH;Soglia:0.000ppm;Isteresi:5%;Attacco:0;Rilascio:10 | cur=0 | key=RIGHT | d=70 | cap=Premi di nuovo DESTRO per rilasciare il campo, poi scendi su Soglia.
+list | title=ALLARME 2 | rows=Tipo:HIGH;Soglia:0.000ppm;Isteresi:5%;Attacco:0;Rilascio:10 | cur=1 | key=DOWN | d=70 | cap=Premi di nuovo DESTRO per rilasciare il campo, poi scendi su Soglia.
+list | title=ALLARME 2 | rows=Tipo:HIGH;Soglia:0.000ppm;Isteresi:5%;Attacco:0;Rilascio:10 | cur=1 | edit=1 | key=RIGHT | d=70 | cap=Imposta la soglia a 200 ppm. L'unità arriva dal menu Display, non si imposta qui.
+list | title=ALLARME 2 | rows=Tipo:HIGH;Soglia:63.400ppm;Isteresi:5%;Attacco:0;Rilascio:10 | cur=1 | edit=1 | key=UP | d=50 | cap=Imposta la soglia a 200 ppm. L'unità arriva dal menu Display, non si imposta qui.
+list | title=ALLARME 2 | rows=Tipo:HIGH;Soglia:181.200ppm;Isteresi:5%;Attacco:0;Rilascio:10 | cur=1 | edit=1 | key=UP | d=50 | cap=Imposta la soglia a 200 ppm. L'unità arriva dal menu Display, non si imposta qui.
+list | title=ALLARME 2 | rows=Tipo:HIGH;Soglia:200.000ppm;Isteresi:5%;Attacco:0;Rilascio:10 | cur=1 | edit=1 | key=UP | d=130 | cap=Imposta la soglia a 200 ppm. L'unità arriva dal menu Display, non si imposta qui.
+list | title=ALLARME 2 | rows=Tipo:HIGH;Soglia:200.000ppm;Isteresi:5%;Attacco:0;Rilascio:10 | cur=1 | key=RIGHT | d=110 | cap=DESTRO rilascia il campo. SINISTRO torna alla lista allarmi.
+list | title=ALLARMI | tr=1/2 | rows=Allarme 1:OFF;Allarme 2:OFF;Allarme 3:OFF;Allarme 4:OFF;Allarme 5:OFF | cur=1 | key=LEFT | arrows=down | d=180 | cap=L'allarme 2 resta OFF finché l'ossigeno sta sotto i 200 ppm, e passa a ON sopra quella soglia.

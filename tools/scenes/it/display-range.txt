@@ -1,0 +1,20 @@
+﻿TITLE=ADEV OxyTrend  -  Vis. Range O2
+
+measure | ticks=0 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | d=170 | cap=La lettura è 2,187 ppm. Questo menu decide l'unità in cui viene mostrata, e nient'altro.
+measure | ticks=1 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | key=DOWN | d=60 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+measure | ticks=2 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | key=LEFT | d=60 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+measure | ticks=3 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | key=RIGHT | d=60 | cap=Premi GIÙ, SINISTRO, DESTRO per aprire il menu.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=0 | d=70 | cap=Spostati su Display e premi DESTRO.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=1 | key=DOWN | d=70 | cap=Spostati su Display e premi DESTRO.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=1 | key=RIGHT | d=70 | cap=Spostati su Display e premi DESTRO.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=0 | d=70 | cap=Apri Visualizzazione Range O2, la seconda voce.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=1 | key=DOWN | d=70 | cap=Apri Visualizzazione Range O2, la seconda voce.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=1 | key=RIGHT | d=70 | cap=Apri Visualizzazione Range O2, la seconda voce.
+list | title=Vis. Range O2 | rows=Auto ppm/%;Solo ppm;Solo % | cur=0 | star=0 | d=200 | cap=Tre opzioni. L'asterisco è su Auto ppm/%, l'impostazione di fabbrica: ppm sotto i 5000 ppm di O2, percento sopra.
+list | title=Vis. Range O2 | rows=Auto ppm/%;Solo ppm;Solo % | cur=1 | star=0 | key=DOWN | d=55 | cap=Per vedere cosa produce la scelta sbagliata, scendi su Solo % e conferma.
+list | title=Vis. Range O2 | rows=Auto ppm/%;Solo ppm;Solo % | cur=2 | star=0 | key=DOWN | d=70 | cap=Per vedere cosa produce la scelta sbagliata, scendi su Solo % e conferma.
+list | title=Vis. Range O2 | rows=Auto ppm/%;Solo ppm;Solo % | cur=2 | star=0 | key=RIGHT | d=70 | cap=Per vedere cosa produce la scelta sbagliata, scendi su Solo % e conferma.
+list | title=Vis. Range O2 | rows=Auto ppm/%;Solo ppm;Solo % | cur=2 | star=2 | d=170 | cap=L'asterisco si sposta su Solo %.
+list | title=Vis. Range O2 | rows=Auto ppm/%;Solo ppm;Solo % | cur=2 | star=2 | key=LEFT | d=70 | cap=Si torna alla pagina di misura.
+measure | ticks=0 | val=0.00 | unit=% | range=0-100ppm | pct=2 | d=260 | cap=2,187 ppm espressi in percento fanno 0,0002 percento, e il display ha due decimali. Legge 0,00. La misura non è cambiata, ma l'operatore non la vede più.
+measure | ticks=0 | val=2.187 | unit=ppm | range=0-100ppm | pct=2 | d=230 | cap=Ecco perché l'impostazione di fabbrica è Auto ppm/%. Lasciala lì a meno che tu non abbia un motivo preciso per non farlo.

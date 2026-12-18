@@ -1,0 +1,9 @@
+﻿TITLE=ADEV OxyTrend  -  menu
+# One frame per menu, used as the static picture on each section page.
+# 0 main, 1 calibration, 2 display, 3 mA output, 4 settings, 5 service
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=0
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=0
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=0
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=0 | star=4
+list | title=IMPOSTAZIONI | rows=Allarmi;Lingua;Smorzamento;ModBUS | cur=0
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. di Fabbrica;Info Hardware | cur=0

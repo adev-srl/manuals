@@ -1,0 +1,18 @@
+﻿TITLE=ADEV OxyTrend  -  Accedere ai menu
+
+measure | ticks=0 | pct=2 | range=0-100ppm | d=150 | cap=Questa è la pagina di misura. Al menu si arriva con tre tasti premuti in un ordine fisso, attraverso il vetro.
+measure | ticks=1 | key=DOWN | d=70 | cap=Premi GIÙ. In alto a sinistra compare un trattino, che conferma il primo tasto.
+measure | ticks=1 | d=45 | cap=Premi GIÙ. In alto a sinistra compare un trattino, che conferma il primo tasto.
+measure | ticks=2 | key=LEFT | d=70 | cap=Premi SINISTRO. Accanto al primo compare un secondo trattino.
+measure | ticks=2 | d=45 | cap=Premi SINISTRO. Accanto al primo compare un secondo trattino.
+measure | ticks=3 | key=RIGHT | d=70 | cap=Premi DESTRO. Il terzo trattino completa la sequenza e si apre il menu principale.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=0 | d=150 | cap=Il menu principale. Cinque voci, le stesse cinque su ogni OxyTrend.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=1 | key=DOWN | d=55 | cap=SU e GIÙ spostano il cursore lungo la lista.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | key=DOWN | d=55 | cap=SU e GIÙ spostano il cursore lungo la lista.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | d=50 | cap=SU e GIÙ spostano il cursore lungo la lista.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | key=RIGHT | d=70 | cap=DESTRO apre la voce sotto il cursore. DESTRO è il tasto di invio.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=0 | d=150 | cap=DESTRO apre la voce sotto il cursore. DESTRO è il tasto di invio.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=0 | key=LEFT | d=70 | cap=SINISTRO torna indietro di un livello. SINISTRO è il tasto di uscita.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | d=120 | cap=SINISTRO torna indietro di un livello. SINISTRO è il tasto di uscita.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | key=LEFT | d=70 | cap=SINISTRO ancora riporta alla pagina di misura. Lo strumento ci torna comunque da solo dopo dieci minuti senza che si prema un tasto.
+measure | ticks=0 | pct=2 | range=0-100ppm | d=200 | cap=SINISTRO ancora riporta alla pagina di misura. Lo strumento ci torna comunque da solo dopo dieci minuti senza che si prema un tasto.

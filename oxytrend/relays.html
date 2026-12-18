@@ -108,7 +108,7 @@
           <p>Each measuring range carries a code, R01 to R18, listed under <a href="ma-output/output-range.html">mA Output Range</a>. A relay assigned as a range contact tells the acquisition system <b>which range is currently selected</b>.</p>
           <div class="note info">
             <div class="tag">The reason</div>
-            <h4>Without it, 12 mA is ambiguous</h4>
+            <h3>Without it, 12 mA is ambiguous</h3>
             <p>The 4-20 mA signal carries a percentage of full scale, not a concentration. On a 0-100 ppm range, 12 mA is 50 ppm; on a 0-1000 ppm range, the same 12 mA is 500 ppm. If anyone can change the range at the instrument, the control system needs to be told, or it will scale the current wrongly and report a confident, wrong number.</p>
           </div>
           <p>This is also what makes <b>AutoRange</b> usable. In AutoRange the instrument rescales the output dynamically to whichever range suits the current reading, so the control system cannot know the scaling unless relays tell it. The manual advises against AutoRange without one of the external I/O boards for exactly this reason.</p>

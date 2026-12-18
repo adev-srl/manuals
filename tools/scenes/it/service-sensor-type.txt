@@ -1,0 +1,11 @@
+﻿TITLE=ADEV OxyTrend  -  Tipo Sensore
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=4 | key=RIGHT | d=90 | cap=Apri Service, poi Tipo Sensore.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=0 | d=70 | cap=Apri Service, poi Tipo Sensore.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=1 | key=DOWN | d=70 | cap=Apri Service, poi Tipo Sensore.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=1 | key=RIGHT | d=70 | cap=Apri Service, poi Tipo Sensore.
+list | title=TIPO SENSORE | tr=1/2 | rows=A59014;A59013;A59021;A59022;A59023 | cur=0 | star=0 | arrows=down | d=250 | cap=Nove tipi di cella. L'asterisco segna quella che lo strumento crede montata, impostata in fabbrica secondo l'ordine.
+list | title=TIPO SENSORE | tr=1/2 | rows=A59014;A59013;A59021;A59022;A59023 | cur=4 | key=DOWN | star=0 | arrows=down | d=80 | cap=Poniamo che la cella sia passata da una A59014 a una A59002 per un range più basso.
+list | title=TIPO SENSORE | tr=2/2 | rows=A59002;A59003;A59025;A59031 | cur=0 | key=DOWN | arrows=up | d=140 | cap=Poniamo che la cella sia passata da una A59014 a una A59002 per un range più basso.
+list | title=TIPO SENSORE | tr=2/2 | rows=A59002;A59003;A59025;A59031 | cur=0 | key=RIGHT | arrows=up | d=80 | cap=Seleziona il tipo davvero installato e conferma con DESTRO.
+list | title=TIPO SENSORE | tr=2/2 | rows=A59002;A59003;A59025;A59031 | cur=0 | star=0 | arrows=up | d=280 | cap=L'asterisco si sposta. Salta questo passo dopo aver cambiato cella con una di tipo diverso e la calibrazione sarà sbagliata, perché le due celle danno correnti molto diverse.

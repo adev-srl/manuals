@@ -18,6 +18,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Globalization;
 using System.IO;
+using System.Text;
 
 public static class OxyGif
 {
@@ -69,7 +70,7 @@ public static class OxyGif
         var L = new List<F>();
         string lastCap = null;
         int step = 0;
-        foreach (var rawLine in File.ReadAllLines(path))
+        foreach (var rawLine in File.ReadAllLines(path, new UTF8Encoding(false)))
         {
             string line = rawLine.Trim();
             if (line.Length == 0 || line.StartsWith("#")) continue;

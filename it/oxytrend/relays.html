@@ -108,7 +108,7 @@
           <p>Ogni range di misura porta un codice, da R01 a R18, elencato in <a href="ma-output/output-range.html">Range Uscita mA</a>. Un relè assegnato come contatto di range dice al sistema di acquisizione <b>quale range è selezionato in quel momento</b>.</p>
           <div class="note info">
             <div class="tag">Il motivo</div>
-            <h4>Senza, 12 mA sono ambigui</h4>
+            <h3>Senza, 12 mA sono ambigui</h3>
             <p>Il segnale 4-20 mA porta una percentuale di fondo scala, non una concentrazione. Su un range 0-100 ppm, 12 mA sono 50 ppm; su un range 0-1000 ppm, gli stessi 12 mA sono 500 ppm. Se qualcuno può cambiare il range sullo strumento, al sistema di controllo va detto, altrimenti scalerà male la corrente e riporterà un numero sicuro di sé e sbagliato.</p>
           </div>
           <p>È anche ciò che rende utilizzabile <b>AutoRange</b>. In AutoRange lo strumento riscala dinamicamente l’uscita sul range che si adatta alla lettura del momento, quindi il sistema di controllo non può conoscere la scalatura se non glielo dicono i relè. Il manuale sconsiglia AutoRange senza una delle schede I/O esterne esattamente per questo motivo.</p>

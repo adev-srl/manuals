@@ -1,0 +1,11 @@
+﻿TITLE=ADEV OxyTrend  -  Unità Mis. Temp.
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=1 | key=RIGHT | d=90 | cap=Apri Display, poi Unità Misura Temperatura.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=0 | d=70 | cap=Apri Display, poi Unità Misura Temperatura.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=2 | key=DOWN | d=70 | cap=Apri Display, poi Unità Misura Temperatura.
+list | title=DISPLAY | rows=Modo Display;Vis. Range O2;Unità Mis. Temp.;Reg. Contrasto | cur=2 | key=RIGHT | d=70 | cap=Apri Display, poi Unità Misura Temperatura.
+list | title=Unità Mis. Temp. | rows=Celsius;Fahrenheit | cur=0 | star=0 | d=250 | cap=L'unità della temperatura nell'angolo della pagina di misura. Di fabbrica è gradi Celsius.
+list | title=Unità Mis. Temp. | rows=Celsius;Fahrenheit | cur=1 | key=DOWN | star=0 | d=90 | cap=Scegli con SU e GIÙ, conferma con DESTRO.
+list | title=Unità Mis. Temp. | rows=Celsius;Fahrenheit | cur=1 | key=RIGHT | star=0 | d=80 | cap=Scegli con SU e GIÙ, conferma con DESTRO.
+list | title=Unità Mis. Temp. | rows=Celsius;Fahrenheit | cur=1 | star=1 | d=230 | cap=L'asterisco si sposta. Nient'altro nello strumento ne risente, e la compensazione in sé resta invariata.
+measure | ticks=0 | val=1.842 | temp=73.4 F | range=0-10ppm | pct=18 | d=260 | cap=Quella temperatura arriva dal termistore dentro il porta-cella, quindi è la temperatura del gas sulla cella.

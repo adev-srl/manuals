@@ -88,7 +88,7 @@
           <p>While a value is being edited the <b>label</b> is highlighted, not the whole row. That is the cue that the keys are now changing a number rather than moving a cursor.</p>
           <div class="note info">
             <div class="tag">Unit of measure</div>
-            <h4>The unit on this screen is not yours to set</h4>
+            <h3>The unit on this screen is not yours to set</h3>
             <p>It follows the <a href="../display/range.html">O2 Range Display</a> setting. With the factory setting <b>Auto ppm/%</b>, begin and end are expressed in ppm below 5000 ppm O<sub>2</sub> and in percent above it. Change that display setting and the numbers you typed here change unit with it.</p>
           </div>
         </section>
@@ -97,7 +97,7 @@
           <h2>Activating it</h2>
           <div class="note crit">
             <div class="tag">The step most people miss</div>
-            <h4>Defining the range does not select it</h4>
+            <h3>Defining the range does not select it</h3>
             <p>After setting BEGIN and END, the output is still on whatever range it was on before. You have written a definition; you have not chosen it.</p>
             <p>Go back to <a href="output-range.html">mA Output Range</a>, page to screen <b>4/4</b>, put the cursor on <b>Custom R19</b> and press <kbd>RIGHT</kbd>. The asterisk <code>*</code> moves onto it. Only now is the new range in use, and the bottom line of the measurement page will show it.</p>
           </div>
@@ -124,7 +124,7 @@
           <h2>Check the cell can do it</h2>
           <div class="note crit">
             <div class="tag">Hardware limit</div>
-            <h4>A narrow range is set in software but delivered by the cell</h4>
+            <h3>A narrow range is set in software but delivered by the cell</h3>
             <p>Cells <code>A59014</code> and <code>A59013</code> are specified from a minimum range of <b>0-10 ppm</b>. Entering 5.00 as Range END on one of those is accepted by the menu, but the measurement underneath will not support it.</p>
             <p>Full scales of a few ppm need <code>A59002</code> or <code>A59003</code>, specified from 0-1 ppm. Check what is fitted, and that <a href="../service/sensor-type.html">Service &rarr; Sensor Type</a> matches it.</p>
           </div>

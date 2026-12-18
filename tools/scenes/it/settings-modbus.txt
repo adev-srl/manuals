@@ -1,0 +1,11 @@
+﻿TITLE=ADEV OxyTrend  -  ModBUS
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=3 | key=RIGHT | d=90 | cap=Apri Impostazioni, poi ModBUS.
+list | title=IMPOSTAZIONI | rows=Allarmi;Lingua;Smorzamento;ModBUS | cur=0 | d=70 | cap=Apri Impostazioni, poi ModBUS.
+list | title=IMPOSTAZIONI | rows=Allarmi;Lingua;Smorzamento;ModBUS | cur=3 | key=DOWN | d=70 | cap=Apri Impostazioni, poi ModBUS.
+list | title=IMPOSTAZIONI | rows=Allarmi;Lingua;Smorzamento;ModBUS | cur=3 | key=RIGHT | d=70 | cap=Apri Impostazioni, poi ModBUS.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=0 | star=0 | d=230 | cap=Tre impostazioni. L'asterisco segna quella in vigore. Off è l'impostazione di fabbrica su uno strumento fornito senza scheda I/O esterna.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=1 | star=0 | key=DOWN | d=65 | cap=Slave è quello che si seleziona per far leggere lo strumento a un sistema di controllo.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=1 | star=0 | key=RIGHT | d=70 | cap=Slave è quello che si seleziona per far leggere lo strumento a un sistema di controllo.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=1 | star=1 | d=200 | cap=L'asterisco si sposta. Adesso lo strumento risponde a un master ModBus a 38400 baud, nessuna parità, indirizzo 1.
+list | title=ModBUS | rows=ModBUS Off;ModBUS Slave;ModBUS Master | cur=2 | star=1 | key=DOWN | d=200 | cap=Master non serve per un sistema di controllo. Esiste solo per pilotare una scheda I/O esterna ADEV, ed è l'impostazione di fabbrica quando ne è stata fornita una.

@@ -1,0 +1,8 @@
+﻿TITLE=ADEV OxyTrend  -  Info Hardware
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=4 | key=RIGHT | d=90 | cap=Apri Service, poi Info Hardware.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=0 | d=70 | cap=Apri Service, poi Info Hardware.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=4 | key=DOWN | d=70 | cap=Apri Service, poi Info Hardware.
+list | title=SERVICE | rows=Diagnostica;Tipo Sensore;Forza Uscita;Carica Imp. Fabbrica;Info Hardware | cur=4 | key=RIGHT | d=70 | cap=Apri Service, poi Info Hardware.
+list | title=Info Hardware | rows=ADEV srl;Via Trieste 11;20060 Pessano - IT;;www.adev.it | cur=-1 | d=250 | cap=Una pagina di sola lettura. Qui non si può cambiare niente.
+list | title=Info Hardware | rows=Modello:OxyTrend;Ver. FW:x.xx;Ver. HW:x.xx;Matricola:--------;Prodotto:--/---- | cur=-1 | d=320 | cap=La versione firmware e hardware, il numero di matricola e la data di produzione. Il tuo strumento qui mostra i propri dati. Sono quelli da citare quando chiedi ad ADEV di un'unità, insieme al certificato fornito con essa.

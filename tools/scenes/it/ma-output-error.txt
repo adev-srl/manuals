@@ -1,0 +1,12 @@
+﻿TITLE=ADEV OxyTrend  -  Errore Uscita mA
+
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=2 | key=RIGHT | d=90 | cap=Apri Uscita mA, poi Errore Uscita mA.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=0 | d=70 | cap=Apri Uscita mA, poi Errore Uscita mA.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=1 | key=DOWN | d=70 | cap=Apri Uscita mA, poi Errore Uscita mA.
+list | title=USCITA mA | rows=Range Uscita mA;Errore Uscita mA;Range Personalizzato;Uscita Manuale;Uscita Automatica | cur=1 | key=RIGHT | d=70 | cap=Apri Uscita mA, poi Errore Uscita mA.
+list | title=Errore Uscita mA | rows=Nessuno;5%;10%;15%;NAMUR NE43 | cur=4 | star=4 | d=280 | cap=Cinque opzioni, e quella di fabbrica è l'ultima. L'asterisco segna quella in vigore.
+list | title=Errore Uscita mA | rows=Nessuno;5%;10%;15%;NAMUR NE43 | cur=0 | key=UP | star=4 | d=200 | cap=Con Nessuno l'uscita si ferma semplicemente al fondo scala. Il sistema di controllo vede gli stessi 20 mA al 10% di O2 che vedrebbe al 20,9%, e non sa distinguerli.
+list | title=Errore Uscita mA | rows=Nessuno;5%;10%;15%;NAMUR NE43 | cur=2 | key=DOWN | star=4 | d=160 | cap=Le opzioni percentuali scostano l'uscita di quella percentuale dell'estremo, simmetricamente sopra e sotto.
+list | title=Errore Uscita mA | rows=Nessuno;5%;10%;15%;NAMUR NE43 | cur=4 | key=DOWN | star=4 | d=200 | cap=NAMUR NE43 non è simmetrico: 3,6 mA sotto range, 21 mA sopra. Stanno tutti e due fuori dalla banda di misura 4-20 mA, ed è proprio questo il punto.
+list | title=Errore Uscita mA | rows=Nessuno;5%;10%;15%;NAMUR NE43 | cur=4 | key=RIGHT | star=4 | d=80 | cap=Lascialo su NAMUR NE43 a meno che il sistema ricevente davvero non accetti una corrente fuori da 4-20 mA.
+measure | ticks=0 | val=20.94 | unit=% | range=0-10%O2 | pct=100 | d=280 | cap=Aria su un range 0-10%. Con NE43 l'uscita va a 21 mA e compare l'allarme R: la condizione viene segnalata invece che nascosta.

@@ -1,0 +1,18 @@
+﻿TITLE=ADEV OxyTrend  -  Calibrazione Zero
+
+measure | ticks=0 | val=0.032 | range=0-10ppm | pct=0.3 | d=170 | cap=Prima di cominciare: il sensore deve essere stato lavato con azoto puro per circa 24 ore, e la lettura deve essere stabile e sotto i 3 ppm.
+measure | ticks=1 | val=0.032 | range=0-10ppm | pct=0.3 | key=DOWN | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO. Per ogni tasto compare un trattino.
+measure | ticks=2 | val=0.032 | range=0-10ppm | pct=0.3 | key=LEFT | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO. Per ogni tasto compare un trattino.
+measure | ticks=3 | val=0.032 | range=0-10ppm | pct=0.3 | key=RIGHT | d=60 | cap=Dalla pagina di misura premi GIÙ, SINISTRO, DESTRO. Per ogni tasto compare un trattino.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=0 | d=110 | cap=Calibrazione è la prima voce. Premi DESTRO per aprirla.
+list | title=MENU PRINCIPALE | rows=Calibrazione;Display;Uscita mA;Impostazioni;Service | cur=0 | key=RIGHT | d=70 | cap=Calibrazione è la prima voce. Premi DESTRO per aprirla.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=0 | d=140 | cap=Quattro voci. Calibrazione Zero è la prima. Premi DESTRO.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=0 | key=RIGHT | d=70 | cap=Quattro voci. Calibrazione Zero è la prima. Premi DESTRO.
+bigval | title=Calibrazione Zero | val=0.032 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | d=170 | cap=La lettura attuale sul gas di zero. Con azoto puro che fluisce dovrebbe essere già molto vicina a zero.
+bigval | title=Calibrazione Zero | val=0.024 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=DOWN | d=45 | cap=Tieni premuto GIÙ per portare il valore a zero. Un tocco singolo sposta di una cifra, tenendo premuto va più veloce.
+bigval | title=Calibrazione Zero | val=0.016 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=DOWN | d=45 | cap=Tieni premuto GIÙ per portare il valore a zero. Un tocco singolo sposta di una cifra, tenendo premuto va più veloce.
+bigval | title=Calibrazione Zero | val=0.008 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=DOWN | d=45 | cap=Tieni premuto GIÙ per portare il valore a zero. Un tocco singolo sposta di una cifra, tenendo premuto va più veloce.
+bigval | title=Calibrazione Zero | val=0.000 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=DOWN | d=130 | cap=Tieni premuto GIÙ per portare il valore a zero. Un tocco singolo sposta di una cifra, tenendo premuto va più veloce.
+bigval | title=Calibrazione Zero | val=0.000 | unit=ppm | hint=Su/giu per cambiare | sl=< Esci | sr=Imposta > | key=RIGHT | d=70 | cap=DESTRO conferma. SINISTRO lascerebbe la calibrazione invariata.
+msg | title=Calibrazione Zero | msg=CALIBRAZIONE;SALVATA | d=210 | cap=Lo strumento accetta la correzione. Se lo scostamento richiesto è troppo grande risponde CALIBRATION FAILED e mantiene la calibrazione precedente.
+list | title=CALIBRAZIONE | rows=Calibrazione Zero;Calibrazione Span;Vita Sensore;Uscita Bloccata in CAL | cur=0 | d=140 | cap=In entrambi i casi lo strumento torna qui. La calibrazione di zero si fa una volta sola, su un sensore nuovo. Poi viene lo span.
