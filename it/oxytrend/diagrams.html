@@ -55,26 +55,26 @@
         <section id="blocks">
           <h2>Disposizione dei morsetti</h2>
           <figure class="schem">
-            <svg viewBox="0 0 720 300" role="img" aria-label="Layout of the three OxyTrend terminal blocks: J71 power and analog output, J70 RS485 serial, J108 cell holder.">
+            <svg viewBox="0 0 720 300" role="img" aria-label="Disposizione delle tre morsettiere dell’OxyTrend: J71 alimentazione e uscita analogica, J70 seriale RS485, J108 porta-cella.">
               <rect class="body" x="60" y="26" width="600" height="248" rx="14"/>
-              <text class="t-lbl" x="88" y="58">OxyTrend &mdash; terminal blocks, seen from the back of the PCB assembly</text>
+              <text class="t-lbl" x="88" y="58">OxyTrend &mdash; le morsettiere, viste dal retro del gruppo scheda</text>
 
               <text class="t-blk" x="88" y="92">J71 PWR</text>
-              <text class="t-ext" x="88" y="110">Supply and analog output</text>
+              <text class="t-ext" x="88" y="110">Alimentazione e uscita analogica</text>
               <rect class="pad" x="300" y="78" width="54" height="30" rx="5"/><text class="t-pad" x="327" y="99" text-anchor="middle">+</text>
               <rect class="pad" x="362" y="78" width="54" height="30" rx="5"/><text class="t-pad" x="389" y="99" text-anchor="middle">&minus;</text>
               <rect class="pad" x="424" y="78" width="54" height="30" rx="5"/><text class="t-pad" x="451" y="99" text-anchor="middle">W&minus;</text>
 
               <text class="t-blk" x="88" y="166">J70 COM</text>
-              <text class="t-ext" x="88" y="184">RS485 ModBus serial</text>
+              <text class="t-ext" x="88" y="184">Seriale RS485 ModBus</text>
               <rect class="pad" x="300" y="152" width="54" height="30" rx="5"/><text class="t-pad" x="327" y="173" text-anchor="middle">Sh</text>
               <rect class="pad" x="362" y="152" width="54" height="30" rx="5"/><text class="t-pad" x="389" y="173" text-anchor="middle">D&minus;</text>
               <rect class="pad" x="424" y="152" width="54" height="30" rx="5"/><text class="t-pad" x="451" y="173" text-anchor="middle">D+</text>
 
               <text class="t-blk" x="88" y="238">J108</text>
-              <text class="t-ext" x="88" y="256">To the cell holder</text>
+              <text class="t-ext" x="88" y="256">Al porta-cella</text>
               <rect class="pad off" x="300" y="224" width="178" height="30" rx="5"/>
-              <text class="t-w" x="389" y="244" text-anchor="middle">factory wired</text>
+              <text class="t-w" x="389" y="244" text-anchor="middle">cablata in fabbrica</text>
             </svg>
             <figcaption><b>Le tre morsettiere.</b> Morsetti a vite estraibili, passo 5,08 mm, conduttori fino a 2,5 mm². Ridisegnato dalla fig. 3.11 del manuale utente mnOxyTrend rel. 2.4.</figcaption>
           </figure>
@@ -87,7 +87,7 @@
         <section id="type1">
           <h2>Tipo 1 &mdash; anello di corrente 4-20 mA, due fili</h2>
           <figure class="schem">
-            <svg viewBox="0 0 720 230" role="img" aria-label="Two-wire connection: loop plus to terminal plus, loop minus to terminal minus, W minus unused.">
+            <svg viewBox="0 0 720 230" role="img" aria-label="Collegamento a due fili: anello più sul morsetto più, anello meno sul morsetto meno, W meno non usato.">
               <rect class="body" x="30" y="30" width="250" height="170" rx="12"/>
               <text class="t-lbl" x="52" y="58">OxyTrend</text>
               <text class="t-blk" x="52" y="78">J71 PWR</text>
@@ -98,14 +98,14 @@
               <path class="w" d="M264 106 H 470"/>
               <path class="w" d="M264 142 H 470"/>
               <circle class="dot" cx="264" cy="106" r="3.5"/><circle class="dot" cx="264" cy="142" r="3.5"/>
-              <text class="t-w" x="330" y="98">Loop +</text>
-              <text class="t-w" x="330" y="162">Loop &minus;</text>
-              <text class="t-note" x="330" y="190">W&minus; not used</text>
+              <text class="t-w" x="330" y="98">Anello +</text>
+              <text class="t-w" x="330" y="162">Anello &minus;</text>
+              <text class="t-note" x="330" y="190">W&minus; non usato</text>
 
               <rect class="ext" x="470" y="62" width="220" height="118" rx="10"/>
               <text class="t-lbl" x="580" y="108" text-anchor="middle">PLC / DCS</text>
-              <text class="t-ext" x="580" y="130" text-anchor="middle">16.5 to 30 VDC supply</text>
-              <text class="t-ext" x="580" y="150" text-anchor="middle">+ 4-20 mA input</text>
+              <text class="t-ext" x="580" y="130" text-anchor="middle">alimentazione da 16,5 a 30 VDC</text>
+              <text class="t-ext" x="580" y="150" text-anchor="middle">+ ingresso 4-20 mA</text>
             </svg>
             <figcaption><b>L’anello passivo a due fili.</b> Lo strumento prende alimentazione dagli stessi due fili che portano il segnale. La resistenza massima dell’anello dipende dalla tensione di alimentazione: circa 325 Ω a 24 V.</figcaption>
           </figure>
@@ -114,7 +114,7 @@
         <section id="type2">
           <h2>Tipo 2 &mdash; solo RS485, quattro fili</h2>
           <figure class="schem">
-            <svg viewBox="0 0 720 320" role="img" aria-label="Four-wire connection: supply to plus and minus with a jumper between minus and W minus, serial to D minus and D plus.">
+            <svg viewBox="0 0 720 320" role="img" aria-label="Collegamento a quattro fili: alimentazione su più e meno con un ponticello fra meno e W meno, seriale su D meno e D più.">
               <rect class="body" x="30" y="26" width="250" height="268" rx="12"/>
               <text class="t-lbl" x="52" y="54">OxyTrend</text>
               <text class="t-blk" x="52" y="74">J71 PWR</text>
@@ -124,7 +124,7 @@
 
               <path class="w red" d="M206 138 H 190 V 174 H 206"/>
               <path class="w red" d="M212 138 H 206 M212 174 H 206"/>
-              <text class="t-note" x="52" y="208">jumper &minus; to W&minus;</text>
+              <text class="t-note" x="52" y="208">ponticello &minus; su W&minus;</text>
 
               <text class="t-blk" x="52" y="240">J70 COM</text>
               <rect class="pad" x="212" y="226" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="246" text-anchor="middle">D&minus;</text>
@@ -135,18 +135,18 @@
               <path class="w" d="M264 240 H 470"/>
               <path class="w" d="M264 272 H 470"/>
               <circle class="dot" cx="300" cy="102" r="3.5"/>
-              <text class="t-w" x="330" y="94">supply +</text>
-              <text class="t-w" x="330" y="124">supply &minus;</text>
-              <text class="t-w" x="330" y="232">serial &minus;</text>
-              <text class="t-w" x="330" y="292">serial +</text>
+              <text class="t-w" x="330" y="94">alim. +</text>
+              <text class="t-w" x="330" y="124">alim. &minus;</text>
+              <text class="t-w" x="330" y="232">seriale &minus;</text>
+              <text class="t-w" x="330" y="292">seriale +</text>
 
               <rect class="ext" x="470" y="70" width="220" height="70" rx="10"/>
-              <text class="t-lbl" x="580" y="100" text-anchor="middle">Power supply</text>
-              <text class="t-ext" x="580" y="122" text-anchor="middle">16.5 to 30 VDC</text>
+              <text class="t-lbl" x="580" y="100" text-anchor="middle">Alimentatore</text>
+              <text class="t-ext" x="580" y="122" text-anchor="middle">da 16,5 a 30 VDC</text>
 
               <rect class="ext" x="470" y="212" width="220" height="80" rx="10"/>
               <text class="t-lbl" x="580" y="244" text-anchor="middle">RS485 master</text>
-              <text class="t-ext" x="580" y="266" text-anchor="middle">PLC / DCS / converter</text>
+              <text class="t-ext" x="580" y="266" text-anchor="middle">PLC / DCS / convertitore</text>
             </svg>
             <figcaption><b>Solo seriale.</b> Nota il ponticello fra <code>&minus;</code> e <code>W&minus;</code>, disegnato in rosso. Senza di esso lo strumento in questa configurazione non funziona, ed è l’errore di cablaggio più frequente sull’OxyTrend.</figcaption>
           </figure>
@@ -164,14 +164,14 @@
         <section id="type3">
           <h2>Tipo 3 &mdash; 4-20 mA e RS485 insieme, cinque fili</h2>
           <figure class="schem">
-            <svg viewBox="0 0 720 320" role="img" aria-label="Five-wire connection: plus, minus and W minus all wired with no jumper, plus serial D minus and D plus.">
+            <svg viewBox="0 0 720 320" role="img" aria-label="Collegamento a cinque fili: più, meno e W meno tutti cablati senza ponticello, più la seriale D meno e D più.">
               <rect class="body" x="30" y="26" width="250" height="268" rx="12"/>
               <text class="t-lbl" x="52" y="54">OxyTrend</text>
               <text class="t-blk" x="52" y="74">J71 PWR</text>
               <rect class="pad" x="212" y="88" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="108" text-anchor="middle">+</text>
               <rect class="pad" x="212" y="124" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="144" text-anchor="middle">&minus;</text>
               <rect class="pad" x="212" y="160" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="180" text-anchor="middle">W&minus;</text>
-              <text class="t-note" x="52" y="208">no jumper</text>
+              <text class="t-note" x="52" y="208">nessun ponticello</text>
 
               <text class="t-blk" x="52" y="240">J70 COM</text>
               <rect class="pad" x="212" y="226" width="52" height="28" rx="5"/><text class="t-pad" x="238" y="246" text-anchor="middle">D&minus;</text>
@@ -185,17 +185,17 @@
               <text class="t-w" x="300" y="94">+</text>
               <text class="t-w" x="300" y="130">&minus;</text>
               <text class="t-w" x="300" y="166">W&minus;</text>
-              <text class="t-w" x="330" y="232">serial &minus;</text>
-              <text class="t-w" x="330" y="292">serial +</text>
+              <text class="t-w" x="330" y="232">seriale &minus;</text>
+              <text class="t-w" x="330" y="292">seriale +</text>
 
               <rect class="ext" x="470" y="62" width="220" height="110" rx="10"/>
               <text class="t-lbl" x="580" y="100" text-anchor="middle">PLC / DCS</text>
-              <text class="t-ext" x="580" y="122" text-anchor="middle">supply + 4-20 mA input</text>
-              <text class="t-ext" x="580" y="144" text-anchor="middle">three conductors</text>
+              <text class="t-ext" x="580" y="122" text-anchor="middle">alim. + ingresso 4-20 mA</text>
+              <text class="t-ext" x="580" y="144" text-anchor="middle">tre conduttori</text>
 
               <rect class="ext" x="470" y="212" width="220" height="80" rx="10"/>
               <text class="t-lbl" x="580" y="244" text-anchor="middle">RS485 master</text>
-              <text class="t-ext" x="580" y="266" text-anchor="middle">PLC / DCS / converter</text>
+              <text class="t-ext" x="580" y="266" text-anchor="middle">PLC / DCS / convertitore</text>
             </svg>
             <figcaption><b>Entrambe le uscite insieme.</b> Tutti e tre i morsetti di alimentazione sono cablati e il ponticello <b>non</b> c’è. Se l’uscita analogica e quella seriale vengono portate in punti lontani dell’impianto, usa due cavi separati attraverso i due ingressi 1/2" NPT-F.</figcaption>
           </figure>
@@ -204,7 +204,7 @@
         <section id="bus">
           <h2>Bus RS485 e terminazione</h2>
           <figure class="schem">
-            <svg viewBox="0 0 720 230" role="img" aria-label="RS485 bus with a master and three OxyTrend units in parallel, with a 120 ohm termination resistor at the last unit.">
+            <svg viewBox="0 0 720 230" role="img" aria-label="Bus RS485 con un master e tre OxyTrend in parallelo, con una resistenza di terminazione da 120 ohm sull’ultimo strumento.">
               <rect class="ext" x="24" y="76" width="130" height="72" rx="10"/>
               <text class="t-lbl" x="89" y="108" text-anchor="middle">Master</text>
               <text class="t-ext" x="89" y="128" text-anchor="middle">PLC / DCS</text>
@@ -218,25 +218,25 @@
                 <path class="w" d="M250 100 V 160 M274 124 V 160"/>
                 <circle class="dot" cx="250" cy="100" r="3.5"/><circle class="dot" cx="274" cy="124" r="3.5"/>
                 <rect class="body" x="214" y="160" width="96" height="48" rx="8"/>
-                <text class="t-w" x="262" y="190" text-anchor="middle">addr 1</text>
+                <text class="t-w" x="262" y="190" text-anchor="middle">ind. 1</text>
               </g>
               <g>
                 <path class="w" d="M410 100 V 160 M434 124 V 160"/>
                 <circle class="dot" cx="410" cy="100" r="3.5"/><circle class="dot" cx="434" cy="124" r="3.5"/>
                 <rect class="body" x="374" y="160" width="96" height="48" rx="8"/>
-                <text class="t-w" x="422" y="190" text-anchor="middle">addr 2</text>
+                <text class="t-w" x="422" y="190" text-anchor="middle">ind. 2</text>
               </g>
               <g>
                 <path class="w" d="M570 100 V 160 M594 124 V 160"/>
                 <circle class="dot" cx="570" cy="100" r="3.5"/><circle class="dot" cx="594" cy="124" r="3.5"/>
                 <rect class="body" x="534" y="160" width="96" height="48" rx="8"/>
-                <text class="t-w" x="582" y="190" text-anchor="middle">addr 3</text>
+                <text class="t-w" x="582" y="190" text-anchor="middle">ind. 3</text>
               </g>
 
               <path class="w red" d="M676 100 V 124"/>
               <rect x="664" y="100" width="24" height="24" fill="#fdf2f4" stroke="#c8102e" stroke-width="2"/>
               <text class="t-note" x="676" y="70" text-anchor="middle">120 Ω</text>
-              <text class="t-note" x="676" y="52" text-anchor="middle">last unit only</text>
+              <text class="t-note" x="676" y="52" text-anchor="middle">solo sull’ultimo</text>
             </svg>
             <figcaption><b>Più strumenti su una sola linea.</b> Stessa velocità e stessa parità su ogni unità, un indirizzo diverso per ciascuna, un solo master. La terminazione di norma non serve; oltre i 5 metri circa la linea può richiedere una resistenza da 120 Ω (120 ohm) ai morsetti della sola ultima unità.</figcaption>
           </figure>
@@ -246,29 +246,29 @@
         <section id="io">
           <h2>Scheda I/O esterna</h2>
           <figure class="schem">
-            <svg viewBox="0 0 720 210" role="img" aria-label="OxyTrend set as ModBus master driving an external 8RO4DI board with eight relays and four digital inputs.">
+            <svg viewBox="0 0 720 210" role="img" aria-label="OxyTrend impostato come master ModBus che pilota una scheda esterna 8RO4DI con otto relè e quattro ingressi digitali.">
               <rect class="body" x="24" y="54" width="180" height="104" rx="12"/>
               <text class="t-lbl" x="114" y="94" text-anchor="middle">OxyTrend</text>
               <text class="t-w" x="114" y="118" text-anchor="middle">ModBUS Master</text>
-              <text class="t-w" x="114" y="138" text-anchor="middle">addr 20 on the board</text>
+              <text class="t-w" x="114" y="138" text-anchor="middle">ind. 20 sulla scheda</text>
 
               <path class="w" d="M204 94 H 300" /><path class="w" d="M204 118 H 300"/>
               <text class="t-w" x="252" y="86" text-anchor="middle">RS485</text>
 
               <rect class="ext" x="300" y="40" width="190" height="132" rx="10"/>
               <text class="t-lbl" x="395" y="76" text-anchor="middle">8RO4DI</text>
-              <text class="t-ext" x="395" y="100" text-anchor="middle">8 relay outputs</text>
-              <text class="t-ext" x="395" y="122" text-anchor="middle">4 digital inputs</text>
-              <text class="t-ext" x="395" y="148" text-anchor="middle">38400, none, addr 20</text>
+              <text class="t-ext" x="395" y="100" text-anchor="middle">8 uscite relè</text>
+              <text class="t-ext" x="395" y="122" text-anchor="middle">4 ingressi digitali</text>
+              <text class="t-ext" x="395" y="148" text-anchor="middle">38400, nessuna, ind. 20</text>
 
               <path class="w" d="M490 86 H 600"/>
               <path class="w dash" d="M600 132 H 490"/>
-              <text class="t-w" x="545" y="78" text-anchor="middle">relays out</text>
-              <text class="t-w" x="545" y="152" text-anchor="middle">5 to 30 VDC in</text>
+              <text class="t-w" x="545" y="78" text-anchor="middle">uscite relè</text>
+              <text class="t-w" x="545" y="152" text-anchor="middle">ingresso da 5 a 30 VDC</text>
 
               <rect class="ext" x="600" y="54" width="96" height="104" rx="10"/>
               <text class="t-lbl" x="648" y="104" text-anchor="middle">PLC</text>
-              <text class="t-ext" x="648" y="124" text-anchor="middle">supervision</text>
+              <text class="t-ext" x="648" y="124" text-anchor="middle">supervisione</text>
             </svg>
             <figcaption><b>Come viene pilotato il modulo relè.</b> Lo strumento fa da <b>master</b> ModBus sulla linea RS485 e la scheda va configurata a 38400 baud, nessuna parità, indirizzo 20. Vedi <a href="relays.html">uscite relè</a> e <a href="digital-inputs.html">ingressi digitali</a>.</figcaption>
           </figure>

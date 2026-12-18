@@ -112,7 +112,7 @@
             <p>The 4-20 mA signal carries a percentage of full scale, not a concentration. On a 0-100 ppm range, 12 mA is 50 ppm; on a 0-1000 ppm range, the same 12 mA is 500 ppm. If anyone can change the range at the instrument, the control system needs to be told, or it will scale the current wrongly and report a confident, wrong number.</p>
           </div>
           <p>This is also what makes <b>AutoRange</b> usable. In AutoRange the instrument rescales the output dynamically to whichever range suits the current reading, so the control system cannot know the scaling unless relays tell it. The manual advises against AutoRange without one of the external I/O boards for exactly this reason.</p>
-          <p>At order time the AutoRange set can be limited to a chosen few ranges, for example 5 of the 18, so that a relay can be assigned to each and the acquisition system always knows which is in measurement. The set is recorded on the instrument certificate.</p>
+          <p>At order time the AutoRange set can be limited to a chosen few ranges, for example 5 of the 18, so that a relay can be assigned to each and the acquisition system always knows which is in measurement. The board carries eight relays and there are eighteen ranges, so <b>at most eight</b> of them can be in the set. The set is recorded on the instrument certificate.</p>
         </section>
 
         <section id="oncal">
